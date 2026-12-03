@@ -9,7 +9,7 @@
 ![DuckDB](https://img.shields.io/badge/DuckDB-SQL-FFF000?logo=duckdb&logoColor=black)
 ![Matplotlib](https://img.shields.io/badge/Matplotlib-Visualization-11557C)
 [![Dataset](https://img.shields.io/badge/Dataset-REES46-087E8B)](https://rees46.com/en/datasets)
-![Status](https://img.shields.io/badge/Analysis-Step_02_Completed-25665B)
+![Status](https://img.shields.io/badge/Analysis-Step_04_Completed-25665B)
 
 [Overview](#overview) · [Results](#results) · [Business questions](#business-questions) · [Definitions and limitations](#definitions-and-limitations) · [Dataset](#dataset) · [Script guide](#script-guide) · [Run locally](#run-locally)
 
@@ -23,15 +23,19 @@ This project uses anonymized event data from an online cosmetics store, publishe
 
 Python and DuckDB are used to inspect and analyze the data, with numbered scripts and CSV reports that make the calculations reproducible. The analysis will distinguish between event activity, session-level conversion and individual user behavior, rather than treating every recorded interaction as a separate visitor.
 
-The first two stages cover source inspection and data quality. The five monthly files contain **20,692,840 recorded events** and **4,536,272 valid user-session pairs**. Only 4,598 events (0.0222%) have a problem in one of the checked core fields, and all of those records lack a session identifier. The observed timestamps and event labels pass the corresponding consistency checks.
+The first four stages cover source inspection, data quality, event preparation and session feature engineering. The five monthly files contain **20,692,840 recorded events** and **4,536,272 valid user-session pairs**. Only 4,598 events (0.0222%) have a problem in one of the checked core fields, and all of those records lack a session identifier. The observed timestamps and event labels pass the corresponding consistency checks.
 
 The quality assessment also identifies **1,109,098 extra identical records (5.36%)**, incomplete product attributes, 14,228 sessions spanning more than one monthly file, and groups of events with identical timestamps. These are important distinctions for conversion analysis: an identical record is not necessarily a logging error, a missing brand is not a missing event, and a session identifier alone is not always unique to a user.
 
-The first two stages provide the basis for preparation and subsequent conversion analysis. The results below are drawn from the actual stage 02 exports; no conversion rates or purchase totals have been calculated yet.
+Event preparation produces a compressed Parquet dataset with **19,583,742 distinct source records and 47 fields**, while preserving all **20,692,840 raw events** through an explicit multiplicity column. Of the original events, **20,688,242 (99.98%)** are eligible for session-level analysis. All **161 preparation validation checks** pass, including reconciliation against the stage 02 quality reports.
+
+Session feature engineering brings the eligible events together into **4,536,272 sessions** belonging to **1,639,151 users**. Of these sessions, 155,617 contain a recorded purchase, giving an overall session purchase rate of **3.43%**. The highest monthly rate is 3.86% in November, whereas January has the most sessions. In total, 75.66% of sessions contain only product-view events. The session dataset has 44 fields and passes all 156 validation checks.
+
+The results below are based on the actual stage 02, 03 and 04 exports. Session presence, engagement and recorded purchase-event value are now measured. An ordered conversion funnel, product-specific paths, user-level purchase rates and retention remain separate analyses.
 
 ## Results
 
-The quality assessment covers all five monthly source files. The following results come from the exported reports and describe the raw event population before preparation or removal of any records.
+The quality assessment, event preparation and session feature engineering cover all five monthly source files. The table summarizes the observed source data and the validated event- and session-level datasets. Raw activity and distinct prepared records are reported separately throughout.
 
 | Business question | Result | Detail |
 |:--|:--|:--|
@@ -47,6 +51,15 @@ The quality assessment covers all five monthly source files. The following resul
 | Can all events in a session be ordered unambiguously? | **1,263,603 same-timestamp groups**, including 12,757 groups containing different event types. | [Session checks](reports/tables/02_session_checks.csv) |
 | Are recorded prices usable for subsequent analysis? | No missing or nonnumeric/non-finite prices; **131 negative prices** and **104,157 zero prices** require separate treatment. | [Quality checks](reports/tables/02_quality_checks.csv) |
 | Is the zero-price pattern consistent across months? | February accounts for **71,254 zero-price events (68.41% of all zero-price events)**, with a monthly rate of 1.71%. | [Quality checks](reports/tables/02_quality_checks.csv) |
+| What is the size of the prepared dataset? | **19,583,742 distinct records**, with all 20,692,840 raw events recoverable using event weights. | [Preparation summary](reports/tables/03_preparation_summary.csv) |
+| How much activity is eligible for session analysis? | **20,688,242 raw events (99.98%)** and 19,579,657 distinct prepared records. | [Preparation summary](reports/tables/03_preparation_summary.csv) |
+| Which event type is most affected by identical copies? | **24.92%** of raw cart-removal events are extra copies, accounting for 89.43% of all extra identical records. | [Event type counts](reports/tables/03_event_type_counts.csv) |
+| Does the prepared dataset reconcile with the source checks? | **161 of 161 checks passed**, with zero reported differences. | [Validation](reports/tables/03_validation.csv) |
+| How many users and sessions are represented in the session dataset? | **1,639,151 users** with 4,536,272 eligible sessions. | [Session summary](reports/tables/04_session_summary.csv) |
+| How often does a session contain a recorded purchase? | **155,617 sessions (3.43%)**; November has the highest monthly rate at 3.86%. | [Session summary](reports/tables/04_session_summary.csv) · [Monthly sessions](reports/tables/04_monthly_sessions.csv) |
+| What does typical session engagement look like? | **64.15%** have zero observed duration; 63.65% contain one raw event. | [Duration](reports/tables/04_session_duration.csv) · [Activity](reports/tables/04_session_activity.csv) |
+| How often do sessions contain cart additions but no purchase? | **859,529 of 985,813 cart sessions (87.19%)** have no purchase recorded in the same session. | [Event presence](reports/tables/04_session_event_presence.csv) |
+| Does the session dataset reconcile with eligible prepared events? | **156 of 156 validation checks passed**; count checks reconcile exactly. | [Session validation](reports/tables/04_validation.csv) |
 
 ### Source coverage and initial inspection
 
@@ -61,7 +74,7 @@ The dataset is distributed as five monthly files, and the reported run used thei
 | `2020-Feb.csv` | February 2020 | 4,156,682 | 1,055 | 0.02538% |
 | | **Total** | **20,692,840** | **4,598** | **0.02222%** |
 
-November contains the highest raw event count, while December contains the lowest. These are event-record counts, not counts of visitors, purchases or revenue. The actual first and last timestamps and the number of distinct users and products can be obtained from the stage 01 reports; those figures are not reproduced here because the corresponding exports were not included in the results reviewed for this version.
+November contains the highest raw event count, while December contains the lowest. These are event-record counts, not counts of visitors, purchases or revenue. The actual source-level date bounds and total distinct users and products can be obtained from the stage 01 reports; those figures are not reproduced here because the corresponding exports were not included in the results reviewed for this version. The stage 04 user count refers specifically to users with an eligible session.
 
 The stage 01 Python script processes the available files one month at a time. Both inspection stages accept compressed and extracted CSV files; if both copies of a month are present, the compressed file takes precedence.
 
@@ -73,14 +86,17 @@ Distinct counts from individual files cannot be added to obtain global totals, b
 
 ### Event distribution
 
-| Event | Interpretation |
-|:--|:--|
-| `view` | The user viewed a product |
-| `cart` | The user added a product to the shopping cart |
-| `remove_from_cart` | The user removed a product from the shopping cart |
-| `purchase` | A product purchase event was recorded |
+| Event | Interpretation | Raw events | Share of raw events | Distinct records |
+|:--|:--|--:|--:|--:|
+| `view` | The user viewed a product | 9,657,821 | 46.67% | 9,656,790 |
+| `cart` | The user added a product to the shopping cart | 5,768,333 | 27.88% | 5,652,991 |
+| `remove_from_cart` | The user removed a product from the shopping cart | 3,979,679 | 19.23% | 2,987,859 |
+| `purchase` | A product purchase event was recorded | 1,287,007 | 6.22% | 1,286,102 |
+| **Total** | | **20,692,840** | **100.00%** | **19,583,742** |
 
-All 20,692,840 records have an event type drawn from these four recognized labels. The stage 02 reports establish event-label validity but do not give the total count for each type; that breakdown is available from the stage 01 event-distribution script when run on the original files.
+All records contain one of the four recognized event labels. Product views account for 46.67% of raw activity; cart additions and removals together account for 47.11%. Purchases account for 6.22% of recorded events, but **this is an event share, not a conversion rate**. The stage 03 totals also show how raw frequencies change when extra identical copies are counted only once.
+
+[Event type counts](reports/tables/03_event_type_counts.csv)
 
 Raw event frequencies do not describe conversion on their own. A user can view the same product several times, add multiple products to a cart or generate several purchase events in one session. The main conversion analysis will therefore use session-level and ordered-path denominators, supported by user-level and product-level comparisons.
 
@@ -118,7 +134,7 @@ A row can be affected by more than one condition. Adding the counts across check
 
 Only **353,594 records (1.71%)** have a category code, despite all records having a category ID. Relying on category code and dropping missing labels would discard most of the available activity. Category ID provides a much more complete grouping key, although the readable names of many categories may remain unknown.
 
-There are **11,935,723 events (57.68%)** with a recorded brand. Missing-brand rates range from 40.45% in October to 43.93% in February. These proportions measure event-level attribute coverage, not the percentage of products or brands in the catalog. An unknown-brand group will preserve coverage in reports; any attempt to infer brands from other events for the same product must first establish that the recorded attribute is consistent.
+There are **11,935,723 events (57.68%)** with a recorded brand. Missing-brand rates range from 40.45% in October to 43.93% in February. These proportions measure event-level attribute coverage, not the percentage of products or brands in the catalog. The prepared dataset uses an explicit unknown-brand group to preserve coverage in reports; any attempt to infer brands from other events for the same product must first establish that the recorded attribute is consistent.
 
 The 4,598 events lacking a session label are the only records flagged by the core-field review. Their user identifiers, event types and timestamps remain available. Excluding them from session-based metrics does not require discarding those events from every other analysis.
 
@@ -141,7 +157,7 @@ The check compares all nine parsed source fields. A duplicate group contains two
 
 No identical-record group spans multiple files, and the monthly extra-copy counts reconcile exactly to the overall count. The monthly rate remains close to 5.2–5.3% for most of the observation period before reaching 5.78% in February.
 
-Removing every additional copy would reduce the raw population to 19,583,742 distinct source rows. That is a hypothetical deduplicated count, not the size of a cleaned dataset. The source provides no independent event ID, so identical records cannot automatically be classified as erroneous logging. Preparation will retain the raw multiplicity and provide a distinct-event representation for sensitivity analysis rather than silently deleting over one million observations. An exact-record comparison does not, by itself, establish the number of genuine repeated actions or purchases.
+Stage 02 established an expected distinct-record count of 19,583,742. Stage 03 confirms that count in the prepared dataset. The source provides no independent event ID, so identical records cannot automatically be classified as erroneous logging. Preparation retains the raw multiplicity and provides a distinct-record representation for sensitivity analysis rather than silently discarding over one million observations. An exact-record comparison does not, by itself, establish the number of genuine repeated actions or purchases.
 
 [Duplicate summary](reports/tables/02_duplicate_summary.csv)
 
@@ -160,7 +176,7 @@ All recorded prices pass the numeric and finite-value checks. Nevertheless, 131 
 
 February contributes 68.41% of all zero-price records, even though its event count is not the highest. The zero-price rate is more than eight times the combined rate for the other four months. This difference merits investigation by event type and product before interpreting price-related conversion or purchase-event value.
 
-The source does not establish whether a zero price represents a free product, a promotion or a different recording practice. Negative prices will be flagged and excluded from the initial monetary summaries until reviewed, while their otherwise eligible behavioral events remain available. Zero prices will be retained and reported separately. Neither condition establishes a refund, net revenue or a distinct order.
+The source does not establish whether a zero price represents a free product, a promotion or a different recording practice. Negative prices are flagged and excluded from the eligible price population, while their otherwise eligible behavioral events remain available. Zero prices are retained, flagged and reported separately. Neither condition establishes a refund, net revenue or a distinct order.
 
 [Quality checks](reports/tables/02_quality_checks.csv)
 
@@ -175,7 +191,7 @@ The source does not establish whether a zero price represents a free product, a 
 
 The difference between valid session pairs and distinct labels is not a count of duplicate sessions. It reflects the fact that some labels are associated with more than one user. A composite key, `(user_id, user_session)`, is therefore required for session-level aggregation.
 
-About 0.31% of valid session pairs appear in multiple source files. Counting or building sessions independently in each monthly file and then summing the results would risk counting those sessions more than once. Subsequent session-level preparation must group across file boundaries. Event-month summaries and session-month summaries also need separate attribution rules.
+About 0.31% of valid session pairs appear in multiple source files. Counting or building sessions independently in each monthly file and then summing the results would risk counting those sessions more than once. Stage 04 therefore groups sessions across file boundaries and assigns each session to its first observed eligible event month. Event-month summaries and session-month summaries have separate attribution rules.
 
 [Session integrity checks](reports/tables/02_session_checks.csv)
 
@@ -193,7 +209,7 @@ For conversion analysis, a strict ordered funnel will require a later timestamp 
 
 [Session integrity checks](reports/tables/02_session_checks.csv)
 
-### Implications for data preparation
+### Data preparation decisions
 
 The core fields required for behavioral analytics are largely complete, and the source files pass the tested timestamp, identifier-format and event-label checks. The largest limitations concern product descriptions, repeated records and the resolution of event ordering rather than the availability of behavioral data.
 
@@ -209,7 +225,300 @@ The core fields required for behavioral analytics are largely complete, and the 
 | Sessions spanning monthly files | Build sessions over the combined event population |
 | Equal timestamps | Compare strict and relaxed ordered funnels without asserting unobserved event order |
 
-These are preparation decisions based on the observed quality assessment; the cleaned event dataset and conversion metrics have not yet been generated.
+Stage 03 implements these data preparation decisions. The following results show how the prepared representation reconciles with the original population.
+
+### Prepared event dataset
+
+Rather than delete identical rows, the preparation groups records by all nine original source-field values within each monthly file and stores the number of records in each group as `event_multiplicity`. The source filename remains part of the analytical grain. The Parquet file is written with Zstandard compression, and the original CSV files remain unchanged.
+
+| Preparation measure | Result |
+|:--|--:|
+| Source files | 5 |
+| Original event records | 20,692,840 |
+| Distinct prepared records | 19,583,742 |
+| Extra identical copies represented by weights | 1,109,098 |
+| Raw events eligible for user-level analysis | 20,692,840 |
+| Raw events eligible for session-level analysis | 20,688,242 |
+| Distinct records eligible for session-level analysis | 19,579,657 |
+| Raw events eligible for price analysis | 20,692,709 |
+| Raw purchase events eligible for value analysis | 1,286,881 |
+| Prepared fields | 47 |
+| Parquet file size | 1,221.12 MiB |
+| Validation checks passed | 161 / 161 |
+
+The difference between raw and prepared row counts is exactly the number of extra copies identified during quality assessment. No cross-file identical groups were found in this dataset, so the per-file distinct rows also reconcile to the global distinct-record count. The analytical representation preserves parsed source-field values and counts, although it does not reconstruct the original physical CSV ordering.
+
+The 4,598 raw events without a session label correspond to 4,085 prepared records. They remain available for user-level activity but are excluded using `session_event_eligible` in session-based analysis. All 1,287,007 raw purchase events have an eligible session; 126 have a negative recorded price and are excluded from purchase-event value calculations.
+
+| Source month | Raw events | Prepared records | Extra copies |
+|:--|--:|--:|--:|
+| October 2019 | 4,102,283 | 3,889,128 | 213,155 |
+| November 2019 | 4,635,837 | 4,389,144 | 246,693 |
+| December 2019 | 3,533,286 | 3,349,426 | 183,860 |
+| January 2020 | 4,264,752 | 4,039,652 | 225,100 |
+| February 2020 | 4,156,682 | 3,916,392 | 240,290 |
+| **Total** | **20,692,840** | **19,583,742** | **1,109,098** |
+
+[Preparation summary](reports/tables/03_preparation_summary.csv) · [Dataset information](reports/tables/03_dataset_info.csv) · [Session coverage](reports/tables/03_session_coverage.csv)
+
+### Identical copies by event type
+
+![Prepared event population](assets/figures/03_prepared_population.png)
+
+| Event type | Extra copies | Share of raw events of that type |
+|:--|--:|--:|
+| `view` | 1,031 | 0.01% |
+| `cart` | 115,342 | 2.00% |
+| `remove_from_cart` | 991,820 | 24.92% |
+| `purchase` | 905 | 0.07% |
+| **All events** | **1,109,098** | **5.36%** |
+
+Cart removals account for 89.43% of all extra identical records. Nearly one in four raw cart-removal records is an extra identical copy, compared with about 2% for cart additions and less than 0.1% for views or purchases.
+
+This concentration matters for interpreting shopping-cart behavior. Raw event frequencies may overstate removal activity if repeated records are caused by tracking duplication; counting only distinct records may understate it if they represent genuine repeated actions. Both representations will therefore be retained when comparing cart activity. Session-level cart abandonment will be assessed from observed session behavior, rather than from the ratio of removal events to cart additions.
+
+[Event type counts](reports/tables/03_event_type_counts.csv)
+
+### Zero-price observations by event type
+
+![Zero-price events by type and month](assets/figures/03_zero_price_by_event.png)
+
+| Event type | January zero-price rate | February zero-price rate | February zero-price events |
+|:--|--:|--:|--:|
+| `view` | 0.2661% | 0.2679% | 5,234 |
+| `cart` | 0.1456% | 3.7802% | 43,423 |
+| `remove_from_cart` | 0.0647% | 2.7815% | 22,597 |
+| `purchase` | 0.0004% | 0.0000% | 0 |
+| **All events** | **0.1787%** | **1.7142%** | **71,254** |
+
+Each event-type rate uses weighted raw events of that type and month as its denominator. Cart additions and removals together account for 92.65% of February's zero-price events. The view rate is nearly unchanged from January, and only one zero-price purchase event exists in the entire observation period (in January).
+
+The increase is therefore concentrated in cart activity rather than completed purchase-event records. It warrants a closer look at affected products and tracking behavior, but the available fields do not establish whether the recorded zeros represent promotions, free items or a data-recording issue. They remain flagged and available for behavioral analysis and transparent price-related sensitivity checks.
+
+[Event type counts](reports/tables/03_event_type_counts.csv) · [Quality profile](reports/tables/03_quality_profile.csv)
+
+### Preparation fields and analytical rules
+
+The prepared dataset combines the original attributes, typed values, derived time features, quality indicators and eligibility rules. The full 47-column schema is available in the exported schema report.
+
+| Field or group | Purpose |
+|:--|:--|
+| `source_file`, `source_month` | Retain source lineage and expected file month |
+| `event_time_raw`, `event_time` | Preserve the source timestamp and its parsed UTC value |
+| `event_date`, `event_month`, `event_hour`, `day_of_week`, `is_weekend` | Calendar features; ISO weekday uses Monday = 1 and Sunday = 7 |
+| `price_raw`, `price` | Preserve the source price and its parsed numeric value |
+| `brand_group` | Represent missing brands as `Unknown` without changing the source brand field |
+| `session_key`, `session_key_valid` | Identify valid composite user-session pairs across source files |
+| `event_multiplicity`, `is_repeated_group` | Recover raw event frequencies and identify groups with extra identical copies |
+| `user_event_eligible`, `session_event_eligible` | Define valid behavioral populations for user- and session-level analysis |
+| `price_eligible`, `purchase_value_eligible` | Define usable price and purchase-event value populations |
+| `core_review` and 19 quality flags | Retain record-level quality indicators for review |
+
+The following query illustrates the two event-counting conventions:
+
+```sql
+SELECT
+    COUNT(*) AS distinct_records,
+    SUM(event_multiplicity) AS raw_events,
+    COUNT(DISTINCT session_key) FILTER (WHERE session_event_eligible) AS eligible_sessions
+FROM read_parquet('dataset/processed/events.parquet');
+```
+
+The expected result is 19,583,742 distinct records, 20,692,840 raw events and 4,536,272 valid sessions. Eligibility is applied separately for each analytical purpose; a price issue does not invalidate an otherwise eligible event, and a missing session does not invalidate an otherwise eligible user event.
+
+[Prepared schema](reports/tables/03_schema.csv) · [Quality profile](reports/tables/03_quality_profile.csv)
+
+### Preparation validation
+
+All 161 checks in the stage 03 validation export report a zero difference between expected and observed values. These include the prepared Parquet row count, weighted raw population, per-month and per-event-type reconciliation, identical-record counts, the 19 quality checks and session-integrity totals.
+
+| Reconciled measure | Expected | Observed |
+|:--|--:|--:|
+| Raw event population | 20,692,840 | 20,692,840 |
+| Distinct prepared records | 19,583,742 | 19,583,742 |
+| Extra identical copies | 1,109,098 | 1,109,098 |
+| Valid user-session pairs | 4,536,272 | 4,536,272 |
+| Cross-file user-session pairs | 14,228 | 14,228 |
+| Session labels associated with multiple users | 272 | 272 |
+
+The preparation runner validates the candidate Parquet dataset before replacing the published output, so a failed reconciliation does not overwrite an existing prepared dataset. The passing checks establish consistency with the reported source-quality baseline; they do not prove that the underlying tracking system captured every real customer action.
+
+Stage 04 uses this validated event dataset to group eligible user-session pairs across all source files. Session purchase presence can now be measured without counting multiple events in a session as separate visits.
+
+[Validation report](reports/tables/03_validation.csv)
+
+### Session feature engineering
+
+A session is represented by the composite key `(user_id, user_session)`, using the source session identifiers rather than a newly imposed inactivity threshold. The Python runner partitions eligible prepared events by a hash of this key into 16 temporary groups, so events from the same pair are aggregated together even if they appear in different monthly files. The SQL aggregation produces one row per eligible session, and the runner validates the exported Parquet before publishing it.
+
+| Session dataset measure | Result |
+|:--|--:|
+| Raw event population | 20,692,840 |
+| Session-eligible raw events | 20,688,242 |
+| Session-eligible distinct prepared records | 19,579,657 |
+| Raw events excluded from session analysis | 4,598 |
+| Distinct prepared records excluded from session analysis | 4,085 |
+| Eligible sessions | 4,536,272 |
+| Distinct users with eligible sessions | 1,639,151 |
+| Eligible sessions spanning multiple source files | 14,228 |
+| Valid pairs without any eligible events | 0 |
+| Fields in the session dataset | 44 |
+| Parquet file size | 346.24 MiB |
+| Validation checks passed | 156 / 156 |
+
+Every valid pair has at least one eligible event. The session dataset preserves both the weighted raw event count and the distinct prepared-record count, including 1,108,585 extra identical copies represented by event weights. It also retains session start and end times, calendar features, per-event-type counts, distinct product counts, the earliest timestamp of each event type, presence indicators and eligible purchase-event values.
+
+Across the observation period, users with an eligible session average **2.77 sessions per user**. Sessions average **4.56 raw events**, **4.32 distinct prepared records** and **3.05 distinct products**. These means describe the observed data, not necessarily a typical individual visit.
+
+[Session coverage](reports/tables/04_session_coverage.csv) · [Session summary](reports/tables/04_session_summary.csv) · [Dataset information](reports/tables/04_dataset_info.csv)
+
+### Monthly session activity and purchase presence
+
+The month assigned to a session is the UTC month of its first observed eligible event. Events in later months can therefore contribute to an earlier session's measures. Monthly session counts are additive, but monthly distinct user counts are not: the same user may have sessions starting in several months.
+
+![Monthly session profile](assets/figures/04_monthly_sessions.png)
+
+| First observed month | Sessions | Users with sessions | Purchase sessions | Session purchase rate | Avg. raw events per session |
+|:--|--:|--:|--:|--:|--:|
+| October 2019 | 873,984 | 399,634 | 29,743 | 3.40% | 4.94 |
+| November 2019 | 940,165 | 366,761 | 36,269 | 3.86% | 4.88 |
+| December 2019 | 837,539 | 368,444 | 28,629 | 3.42% | 4.17 |
+| January 2020 | 963,271 | 408,345 | 32,098 | 3.33% | 4.38 |
+| February 2020 | 921,313 | 388,508 | 28,878 | 3.13% | 4.42 |
+| **Overall** | **4,536,272** | **1,639,151** | **155,617** | **3.43%** | **4.56** |
+
+January records the highest session count, while November has both the highest number of purchase sessions (36,269) and the highest session purchase rate (3.86%). The decrease from November's 3.86% to February's 3.13% corresponds to **0.72 percentage points**, or an 18.75% relative decline using the unrounded rates.
+
+Between December and January, session volume increases by 15.01%, while the number of purchase sessions increases by 12.12%. The difference illustrates why traffic and purchase rate should be considered separately. It does not by itself identify what caused the change in purchasing behavior.
+
+[Monthly sessions](reports/tables/04_monthly_sessions.csv)
+
+### Session duration, engagement and purchase behavior
+
+![Session engagement distributions](assets/figures/04_session_engagement.png)
+
+Observed duration is calculated as the difference between the last and first eligible event timestamps. It is not a measurement of active time spent on the site. The distribution is strongly right-skewed.
+
+| Duration or activity measure | Result |
+|:--|--:|
+| Median observed duration | 0 seconds |
+| Mean observed duration | 4.28 hours |
+| 90th percentile | 15.23 minutes |
+| 99th percentile | 16.04 hours |
+| Maximum observed duration | 151.62 days |
+| Sessions containing one raw event | 2,887,489 (63.65%) |
+| Sessions containing one distinct record | 2,893,336 (63.78%) |
+| Sessions with zero observed duration | 2,910,244 (64.15%) |
+
+The mean is heavily influenced by long spans of recorded activity; the maximum is nearly the length of the entire observation period. This may indicate that some source session labels are reused or remain persistent for long periods. A zero duration does not establish a bounce: single-event sessions and multiple events sharing a timestamp can both produce zero observed duration. In fact, 16,908 of the zero-duration sessions contain more than one distinct prepared record.
+
+The source session identifiers are retained as the baseline. A sensitivity analysis using an inactivity-gap rule would help determine how strongly duration and ordered conversion results depend on that definition. Long sessions should be investigated rather than silently removed.
+
+| Observed duration | Sessions | Share of sessions | Purchase sessions | Session purchase rate |
+|:--|--:|--:|--:|--:|
+| 0 sec | 2,910,244 | 64.15% | 15,746 | 0.54% |
+| (0, 10] sec | 65,679 | 1.45% | 36 | 0.05% |
+| (10, 60] sec | 313,597 | 6.91% | 965 | 0.31% |
+| (1, 5] min | 457,734 | 10.09% | 22,808 | 4.98% |
+| (5, 15] min | 331,401 | 7.31% | 39,817 | 12.01% |
+| (15, 30] min | 169,114 | 3.73% | 28,624 | 16.93% |
+| >30 min | 288,503 | 6.36% | 47,621 | 16.51% |
+
+Purchase presence is higher among sessions with longer observed spans. The 15–30-minute group has the highest purchase rate (16.93%), followed by sessions lasting more than 30 minutes (16.51%). Overall, 74.58% of purchase sessions have a duration longer than five minutes. This is an observational association: purchasing may itself lengthen a session, and session duration is known only after the events have occurred.
+
+Grouping by raw event count rather than distinct records produces relatively small changes in the session-level activity distribution. For example, 63.65% of sessions have one raw event versus 63.78% with one distinct record. The share with 21 or more events is 4.69% under raw weighting and 4.37% under distinct-record counting.
+
+[Session duration](reports/tables/04_session_duration.csv) · [Session activity](reports/tables/04_session_activity.csv)
+
+### Event combinations and preliminary cart behavior
+
+![Session event presence](assets/figures/04_session_event_presence.png)
+
+| Event present in session | Sessions | Share of all eligible sessions |
+|:--|--:|--:|
+| View | 4,281,001 | 94.37% |
+| Cart addition | 985,813 | 21.73% |
+| Cart removal | 484,259 | 10.68% |
+| Purchase | 155,617 | 3.43% |
+
+These groups overlap. The following exact combinations are mutually exclusive, but they describe presence, not the chronological order of events.
+
+| Exact event combination | Sessions | Share of sessions |
+|:--|--:|--:|
+| View | 3,431,995 | 75.66% |
+| View + Cart | 431,004 | 9.50% |
+| View + Cart + Remove | 250,918 | 5.53% |
+| Cart | 130,530 | 2.88% |
+| View + Cart + Remove + Purchase | 77,764 | 1.71% |
+| View + Remove | 50,679 | 1.12% |
+| Cart + Remove | 47,077 | 1.04% |
+| Remove | 38,452 | 0.85% |
+| View + Cart + Purchase | 28,753 | 0.63% |
+| Purchase | 15,797 | 0.35% |
+| Cart + Remove + Purchase | 11,344 | 0.25% |
+| Cart + Purchase | 8,423 | 0.19% |
+| View + Purchase | 5,511 | 0.12% |
+| View + Remove + Purchase | 4,377 | 0.10% |
+| Remove + Purchase | 3,648 | 0.08% |
+| **Total** | **4,536,272** | **100.00%** |
+
+Three findings stand out:
+
+- 3,431,995 sessions (75.66%) contain only product-view events. They provide a useful population for investigating product discovery and the transition to cart activity.
+- Of purchase sessions, 39,212 (25.20%) have no recorded view and 29,333 (18.85%) have no recorded cart addition. Only 106,517 purchase sessions (68.45%) contain all three view, cart and purchase event types. Even these are not necessarily ordered paths or journeys involving the same product.
+- Of purchase sessions, 97,133 (62.42%) also contain at least one cart removal. Removal is not necessarily a terminal event or evidence of abandoning the entire cart.
+
+Among the 985,813 sessions with cart additions, 126,284 (12.81%) also contain a purchase, while 859,529 (87.19%) contain no purchase. The latter is a **session-level cart-without-purchase proxy**. It does not establish whether the same product was purchased, whether a cart remained open or whether the user purchased in a later session. These questions require ordered and product-specific analyses.
+
+[Event presence](reports/tables/04_session_event_presence.csv)
+
+### Recorded purchase-event value
+
+| Measure | Result |
+|:--|--:|
+| Raw purchase events in eligible sessions | 1,287,007 |
+| Raw purchase events with eligible prices | 1,286,881 |
+| Distinct purchase records with eligible prices | 1,285,983 |
+| Weighted recorded purchase-event value | 6,351,830.29 |
+| Distinct-record purchase-event value | 6,348,267.70 |
+| Difference between counting conventions | 3,562.59 |
+| Difference relative to the weighted value | 0.0561% |
+
+All raw purchase events belong to eligible sessions. Of these, 126 contain negative prices and are excluded from value calculations but retained for behavioral analysis. One zero-price purchase event remains eligible. The weighted estimate and distinct-record estimate are close, indicating that identical copies have little effect on the recorded purchase-event value in this dataset, despite their considerable impact on cart-removal counts.
+
+The amounts use the recorded price units. They are not verified revenue, order totals or net sales. No order ID or quantity field is available to independently establish a basket's value.
+
+[Session summary](reports/tables/04_session_summary.csv) · [Event type counts](reports/tables/03_event_type_counts.csv)
+
+### Session dataset features and validation
+
+The session table stores the following groups of fields. Full field names and types are available in the schema report.
+
+| Feature group | Examples |
+|:--|:--|
+| Identifiers | `user_id`, `user_session`, `session_key` |
+| Session timing | `first_event_time`, `last_event_time`, `duration_seconds`, `session_date`, `session_month`, `session_hour`, `day_of_week`, `is_weekend` |
+| Source coverage | `source_file_count`, `spans_source_files` |
+| Event activity | `raw_events`, `distinct_records`, `extra_events`, weighted and distinct counts for all four event types |
+| Product activity | `distinct_products`, `viewed_products`, `carted_products`, `purchased_products` |
+| Event timing and presence | `first_view_time`, `first_cart_time`, `first_remove_time`, `first_purchase_time`, the four presence flags and `cart_without_purchase` |
+| Price and purchase-value eligibility | Eligible, zero-price and negative-price event counts; weighted and distinct counts and values of eligible purchase events |
+
+The earliest timestamps describe occurrence, not necessarily a qualifying sequence. For example, a later cart event may follow a view even if the first cart occurred before the first view. Ordered funnels should use eligible event histories rather than comparing only the earliest timestamps in the session table.
+
+| Reconciled measure | Expected | Observed |
+|:--|--:|--:|
+| Eligible sessions | 4,536,272 | 4,536,272 |
+| Eligible raw events | 20,688,242 | 20,688,242 |
+| Eligible distinct records | 19,579,657 | 19,579,657 |
+| Eligible cross-file sessions | 14,228 | 14,228 |
+| Duplicate user-session pairs | 0 | 0 |
+| Invalid session times or event counts | 0 | 0 |
+| Invalid presence flags | 0 | 0 |
+
+All 156 checks pass. Counts reconcile exactly; four purchase-value checks have absolute differences below 0.000001 due to floating-point arithmetic, within the runner's numerical tolerance. The validation also reconciles monthly summaries, duration and activity distributions, price eligibility and exact event-combination counts.
+
+[Session schema](reports/tables/04_session_schema.csv) · [Session validation](reports/tables/04_validation.csv)
 
 ## Business questions
 
@@ -241,18 +550,19 @@ These are preparation decisions based on the observed quality assessment; the cl
 
 ### Data grain
 
-The source has an event-level grain. A single user can be associated with multiple sessions; a session can contain several events for different products.
+The source has an event-level grain. A single user can be associated with multiple sessions; a session can contain several events for different products. The prepared event dataset stores one row per identical source-field group per source file, with the original group size recorded in `event_multiplicity`. The stage 04 session dataset stores one row for each valid user-session pair with at least one eligible event.
 
 | Grain | Analytical unit | Main use |
 |:--|:--|:--|
-| Event | One source record | Activity counts, event mix and timestamp inspection |
+| Raw event | One source record (represented by `event_multiplicity`) | Activity counts and event mix |
+| Prepared record | Identical nine-field source group within one file | Quality flags and distinct-record sensitivity analysis |
 | User | `user_id` | Unique users, returning behavior and retention |
-| Session | `(user_id, user_session)` | Session engagement and purchase conversion |
+| Session | `(user_id, user_session)` with eligible observed activity | Session engagement and purchase presence |
 | Session-product | `(user_id, user_session, product_id)` | Product-specific purchase paths |
 | Product | `product_id` | Product performance and demand |
 | Cohort | First observed period of activity | Retention and repeat behavior over time |
 
-Using the correct grain is especially important when comparing a monthly event count with a distinct count or joining product information to session-level summaries.
+Using the correct grain is especially important when comparing a monthly event count with a distinct count or joining product information to session-level summaries. On the prepared data, raw frequencies use `SUM(event_multiplicity)`, whereas distinct prepared-record frequencies use `COUNT(*)`. Session and user denominators use distinct eligible keys, not event weights. On the session dataset, `COUNT(*)` counts sessions and `SUM(raw_events)` counts the eligible weighted raw events represented by those sessions.
 
 ### Conversion funnel
 
@@ -271,19 +581,24 @@ An ordered session funnel requires a qualifying cart event after a view and a qu
 
 ### Metric definitions
 
-The following definitions establish the intended denominators and scope for subsequent analyses. All rates require a nonzero denominator and clearly identified observation periods.
+The following definitions establish the denominators and scope for the reported and subsequent analyses. All rates require a nonzero denominator and clearly identified observation periods.
 
 | Metric | Definition | Grain |
 |:--|:--|:--|
 | Active users | Distinct users with eligible observed activity in the period | User |
-| Total sessions | Distinct observed user-session pairs | Session |
-| Events per session | Eligible session-attributed events divided by distinct eligible sessions | Session |
+| Total sessions | Distinct user-session pairs with at least one eligible observed event | Session |
+| Sessions per user | Eligible sessions divided by distinct users with eligible sessions | User / session |
+| Observed session duration | Last eligible event timestamp minus first eligible event timestamp | Session |
+| Session start month | UTC calendar month of the first observed eligible event | Session |
+| Events per session | Sum of eligible session event weights divided by distinct eligible sessions; distinct-record count reported separately for sensitivity | Session |
 | Session purchase rate | Sessions with at least one purchase event divided by all eligible sessions | Session |
+| Event presence rate | Sessions containing the specified event type divided by all eligible sessions | Session |
+| Recorded purchase-event value | Sum of eligible purchase-event prices multiplied by `event_multiplicity`; compare with unweighted record value | Event |
 | View-to-cart rate | Sessions with a qualifying view followed by a cart event divided by sessions with a qualifying view | Ordered session |
 | Cart-to-purchase rate | Sessions completing the ordered view-cart-purchase path divided by sessions reaching its cart stage | Ordered session |
 | Overall funnel conversion | Sessions completing the ordered path divided by sessions entering it | Ordered session |
 | Cart-to-purchase drop-off | Sessions reaching the ordered cart stage without a qualifying subsequent purchase divided by sessions reaching that stage | Ordered session |
-| Cart abandonment proxy | Sessions with a cart addition but no observed purchase in that session divided by sessions with a cart addition | Session |
+| Cart abandonment proxy | Sessions with a cart addition but no observed purchase in that session divided by sessions with a cart addition; no ordering or same-product requirement | Session |
 | Time to purchase | Elapsed time between the specified qualifying event and subsequent purchase | Ordered session / product |
 | Repeat purchase rate | Users purchasing in at least two distinct sessions divided by observed buyers | User |
 | Retention rate | Users from a cohort active in a later period divided by the original eligible cohort size | User cohort |
@@ -294,6 +609,8 @@ Session purchase rate and overall funnel conversion answer different questions. 
 
 - The observation period is finite. A user's first recorded event is not necessarily their first visit, and a user with no later activity is not necessarily lost.
 - Some sessions may begin before or end after the observed data window. Apparent cart abandonment and retention must therefore be interpreted within the available follow-up period.
+- Observed duration measures the span of recorded eligible events, not active time or a verified visit length. Source session identifiers can span long periods; zero duration is not a bounce-rate measure. Inactivity-based session definitions warrant sensitivity testing.
+- Monthly session statistics use the first observed eligible event month, while monthly event statistics use the event month. Monthly distinct user totals cannot be summed to obtain the overall distinct user count.
 - The source does not identify a separate checkout step, payment errors, acquisition channels, device types or experimental assignments.
 - The dataset does not contain a verified order ID. Multiple purchase events should not be counted as separate orders without supporting evidence.
 - Summed purchase-event prices can be reported as recorded purchase-event value, but they are not independently verified revenue, order value, profit or net sales.
@@ -306,7 +623,7 @@ Session purchase rate and overall funnel conversion answer different questions. 
 
 **eCommerce Events History in Cosmetics Shop**
 
-The original dataset was collected by REES46 and published on Kaggle. The provider describes approximately 20 million anonymized events recorded over five months. The stage 02 run on all five monthly files confirms an exact total of 20,692,840 raw event records, with no parsed timestamps outside their respective file months.
+The original dataset was collected by REES46 and published on Kaggle. The provider describes approximately 20 million anonymized events recorded over five months. The stage 02 run on all five monthly files confirms an exact total of 20,692,840 raw event records, with no parsed timestamps outside their respective file months. Stage 03 prepares those files as `dataset/processed/events.parquet`, preserving source lineage, event weights and quality flags. Stage 04 creates `dataset/processed/sessions.parquet` with 4,536,272 eligible sessions, preserving the raw and distinct event counts needed for later analytics.
 
 [Original dataset on Kaggle](https://www.kaggle.com/datasets/mkechinov/ecommerce-events-history-in-cosmetics-shop) · [REES46 dataset catalog](https://rees46.com/en/datasets) · [Direct download source](https://data.rees46.com/)
 
@@ -356,6 +673,12 @@ This diagram illustrates logical analytical relationships, not separate source t
 | [02_data_quality.sql](sql/02_data_quality.sql) | Profile missing fields, safely parse timestamps and prices, validate identifiers, use grouping sets, identify identical records and inspect session-time groups | Monthly CSV.GZ files, or CSV/CSV.GZ paths supplied by the Python runner | Quality checks, duplicate summaries, session checks and diagnostic examples |
 | [02_check_data_quality.py](scripts/02_check_data_quality.py) | Execute numbered DuckDB statements, manage temporary disk storage, reconcile row counts and export CSV reports | Monthly CSV or CSV.GZ files + stage 02 SQL | [Quality summary](reports/tables/02_quality_summary.csv) · [Quality checks](reports/tables/02_quality_checks.csv) · [Session checks](reports/tables/02_session_checks.csv) |
 | [02_plot_data_quality.py](scripts/02_plot_data_quality.py) | Visualize missing attributes, essential-field coverage and identical-record rates with Matplotlib | Stage 02 CSV reports | [Missing values](assets/figures/02_missing_values.png) · [Monthly quality](assets/figures/02_monthly_quality.png) |
+| [03_prepare_events.sql](sql/03_prepare_events.sql) | Group identical source records, preserve multiplicity, derive calendar fields, use safe casts and define eligibility flags | Monthly CSV.GZ files, or CSV/CSV.GZ paths supplied by the Python runner | Prepared event view and schema |
+| [03_prepare_events.py](scripts/03_prepare_events.py) | Build and validate a compressed Parquet dataset; reconcile prepared data with the stage 02 baseline and export diagnostic summaries | Monthly source files + stage 02 reports + stage 03 SQL | `dataset/processed/events.parquet` · [Preparation summary](reports/tables/03_preparation_summary.csv) · [Validation](reports/tables/03_validation.csv) |
+| [03_plot_preparation.py](scripts/03_plot_preparation.py) | Compare weighted raw activity with distinct records and identify event-type-specific zero-price patterns | Stage 03 CSV reports | [Prepared population](assets/figures/03_prepared_population.png) · [Zero-price profile](assets/figures/03_zero_price_by_event.png) |
+| [04_session_features.sql](sql/04_session_features.sql) | Aggregate event data by composite session key, use filtered aggregates, derive elapsed times and count distinct products | Prepared event Parquet | Session features view and schema |
+| [04_build_session_features.py](scripts/04_build_session_features.py) | Partition sessions by hash, generate session features, reconcile eligible events, and summarize engagement and purchase presence | Stage 03 Parquet + stage 03 reports + stage 04 SQL | `dataset/processed/sessions.parquet` · [Session summary](reports/tables/04_session_summary.csv) · [Validation](reports/tables/04_validation.csv) |
+| [04_plot_session_features.py](scripts/04_plot_session_features.py) | Visualize monthly session counts, duration percentiles, event-count sensitivity and exact event-presence combinations | Stage 04 CSV reports | [Monthly sessions](assets/figures/04_monthly_sessions.png) · [Engagement](assets/figures/04_session_engagement.png) · [Event presence](assets/figures/04_session_event_presence.png) |
 
 ### Stage 01 — Data understanding output files
 
@@ -386,6 +709,43 @@ The Python runner executes the SQL assessment and exports six reports. The plott
 | [02_issue_examples.csv](reports/tables/02_issue_examples.csv) | Up to 50 diagnostic examples; the sample is not intended to represent the distribution of all issues |
 | [02_missing_values.png](assets/figures/02_missing_values.png) | Overall missing-value profile, with product attributes distinguished visually |
 | [02_monthly_quality.png](assets/figures/02_monthly_quality.png) | Monthly core-field review rates and extra identical-record rates |
+
+### Stage 03 — Data preparation output files
+
+The preparation runner creates a Zstandard-compressed Parquet file in `dataset/processed/` and seven small CSV reports in `reports/tables/`. The plot script generates two figures directly from those reports.
+
+| Output | Contents |
+|:--|:--|
+| `dataset/processed/events.parquet` | Validated prepared dataset, 47 fields and explicit event weights; generated locally and excluded from Git |
+| [03_preparation_summary.csv](reports/tables/03_preparation_summary.csv) | Raw and distinct counts, repeated groups, extra copies, analysis eligibility and reconciliation by file and overall |
+| [03_quality_profile.csv](reports/tables/03_quality_profile.csv) | Weighted raw and distinct prepared affected counts and percentages for all 19 checks |
+| [03_event_type_counts.csv](reports/tables/03_event_type_counts.csv) | Raw and distinct counts, extra copies, session eligibility and price observations by event type and source file |
+| [03_session_coverage.csv](reports/tables/03_session_coverage.csv) | Valid user-session pairs, distinct labels, cross-file sessions and labels shared by multiple users |
+| [03_schema.csv](reports/tables/03_schema.csv) | Prepared field names, DuckDB types and schema metadata |
+| [03_dataset_info.csv](reports/tables/03_dataset_info.csv) | Parquet filename, source coverage, row counts, file size, grain and weight column |
+| [03_validation.csv](reports/tables/03_validation.csv) | Expected and observed reconciliation values, differences and PASS/FAIL status |
+| [03_prepared_population.png](assets/figures/03_prepared_population.png) | Raw versus distinct prepared population and extra-copy rates by event type |
+| [03_zero_price_by_event.png](assets/figures/03_zero_price_by_event.png) | Weighted zero-price rates by event type and source month |
+
+### Stage 04 — Session feature engineering output files
+
+The session runner writes a Zstandard-compressed Parquet dataset, nine CSV reports and, through the plotting script, three PNG figures. Session metrics are based exclusively on eligible events.
+
+| Output | Contents |
+|:--|:--|
+| `dataset/processed/sessions.parquet` | Validated session-level dataset with 44 fields; generated locally and excluded from Git |
+| [04_session_summary.csv](reports/tables/04_session_summary.csv) | Overall session counts, distinct users, duration percentiles, event activity, purchase presence and eligible recorded purchase-event value |
+| [04_monthly_sessions.csv](reports/tables/04_monthly_sessions.csv) | Equivalent measures by first observed session month |
+| [04_session_duration.csv](reports/tables/04_session_duration.csv) | Session counts and purchase presence by observed duration band |
+| [04_session_activity.csv](reports/tables/04_session_activity.csv) | Distribution of raw and distinct event counts per session |
+| [04_session_event_presence.csv](reports/tables/04_session_event_presence.csv) | Exact combinations of the four observed event types and their session and event counts |
+| [04_session_coverage.csv](reports/tables/04_session_coverage.csv) | Input and eligible populations, excluded events, session-pair coverage, reused labels and cross-file sessions |
+| [04_session_schema.csv](reports/tables/04_session_schema.csv) | Names, types and metadata of the 44 session fields |
+| [04_dataset_info.csv](reports/tables/04_dataset_info.csv) | Dataset grain, file size, session and event counts and month attribution |
+| [04_validation.csv](reports/tables/04_validation.csv) | Expected and observed results, differences, and PASS/FAIL status |
+| [04_monthly_sessions.png](assets/figures/04_monthly_sessions.png) | Monthly session counts, median duration and the 90th percentile |
+| [04_session_engagement.png](assets/figures/04_session_engagement.png) | Duration distribution and activity-count sensitivity |
+| [04_session_event_presence.png](assets/figures/04_session_event_presence.png) | Exact event-presence combinations and their shares |
 
 ## Run locally
 
@@ -441,21 +801,42 @@ Review the quality summary, missing fields, identical-record counts and session 
 
 Then run [scripts/02_plot_data_quality.py](scripts/02_plot_data_quality.py) to generate the two PNG figures in `assets/figures/`. The plotting script requires only the stage 02 reports. No standalone SQL client or command-line arguments are required for these two Python scripts.
 
+### 6. Prepare the analytical event dataset
+
+Run [scripts/03_prepare_events.py](scripts/03_prepare_events.py) in PyCharm after completing stage 02. The runner requires the stage 02 quality summary, duplicate summary, quality checks and session checks. The set of source months must match the quality baseline; rerun stage 02 if the months change.
+
+The script groups the original records, parses timestamps and prices, derives analytical features, and writes a candidate Parquet file using DuckDB. It validates the candidate against the earlier quality reports before publishing it to `dataset/processed/events.parquet`. It uses a configurable 4 GB DuckDB memory limit and four worker threads; sufficient additional free disk space is needed for the temporary database, working data and candidate output.
+
+Review [03_validation.csv](reports/tables/03_validation.csv) before using the prepared file. The reported five-month run passes all 161 checks. Then run [scripts/03_plot_preparation.py](scripts/03_plot_preparation.py) to generate the two diagnostic PNG figures. No command-line arguments are required.
+
+The prepared Parquet file is the input to subsequent session feature engineering and funnel analysis. Keep the original data and generated Parquet locally rather than committing these large files to Git.
+
+### 7. Build the session features and generate figures
+
+Run [scripts/04_build_session_features.py](scripts/04_build_session_features.py) in PyCharm. It requires the stage 03 event Parquet, preparation summary, event-type counts, session coverage and validation report. The runner first reconciles the input with the previous stage and then partitions eligible events into 16 groups by hash of the composite session key. This avoids grouping all millions of sessions at once and keeps sessions spanning multiple files intact.
+
+The default DuckDB settings are a 4 GB memory limit and four worker threads. Keep sufficient free disk space for the temporary partition files, intermediate results and candidate output. The runner writes `dataset/processed/sessions.parquet` only after successful validation. Review [04_validation.csv](reports/tables/04_validation.csv); the reported five-month run passes all 156 checks.
+
+Then run [scripts/04_plot_session_features.py](scripts/04_plot_session_features.py). It reads the stage 04 reports and generates three figures in `assets/figures/`, without loading the complete Parquet dataset. No command-line arguments are required.
+
+The session Parquet provides the foundation for product KPIs, engagement analysis and non-ordered session presence metrics. Time-ordered and product-specific funnels continue to use the prepared event histories.
+
 ## Repository structure
 
 | Folder | Contents |
 |:--|:--|
 | `dataset/` | Original monthly event files, downloaded separately and excluded from Git |
+| `dataset/processed/` | Validated event and session datasets (`events.parquet`, `sessions.parquet`); excluded from Git |
 | `scripts/` | Numbered Python inspection and analysis scripts |
 | `sql/` | Reproducible DuckDB inspection and analysis queries |
 | `reports/tables/` | Generated CSV summaries and analysis tables |
 | `reports/notes/` | Metric definitions and analysis notes |
-| `assets/figures/` | Two stage 02 quality figures, followed by subsequent analysis charts and dashboard previews |
+| `assets/figures/` | Stage 02 quality, stage 03 preparation and stage 04 session charts, followed by subsequent analysis figures |
 | `powerbi/` | Reserved for Power BI reports |
 | `requirements.txt` | Python project dependencies |
 | `.gitignore` | Rules for excluding local source data and development artifacts |
 
-The original event files are excluded from Git. Small aggregate reports and figures can be retained alongside the analysis code so the findings can be reviewed and reproduced.
+The original event files, temporary database files and prepared Parquet datasets are excluded from Git. Small aggregate reports and figures can be retained alongside the analysis code so the findings can be reviewed and reproduced.
 
 ## Maintainer
 
