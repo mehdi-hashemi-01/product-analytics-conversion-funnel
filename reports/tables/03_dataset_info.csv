@@ -1,0 +1,2 @@
+file,source_files,raw_events,prepared_rows,file_size_mb,grain,weight_column
+events.parquet,5,20692840,19583742,1221.12,one row per identical source-field group per file,event_multiplicity
