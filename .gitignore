@@ -1,0 +1,13 @@
+dataset/*
+!dataset/.gitkeep
+__pycache__/
+*.pyc
+.idea/
+.vscode/
+.venv/
+venv/
+*.duckdb
+*.duckdb.wal
+*.pbix~
+.DS_Store
+Thumbs.db
