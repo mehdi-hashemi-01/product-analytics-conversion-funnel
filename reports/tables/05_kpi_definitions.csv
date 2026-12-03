@@ -1,0 +1,15 @@
+metric,definition,interpretation
+Active users / DAU / MAU,Distinct eligible user IDs in the selected UTC event period,user_event_eligible; missing session IDs included
+Average DAU,Sum of daily active users / calendar days,Available source months plus additional event months; no recorded eligible events = 0; not proof of complete tracking
+Average MAU,Unweighted mean of monthly active-user counts,Distinct users over the full period are reported separately
+DAU/MAU (%),Monthly average DAU / monthly active users x 100,Blank when MAU = 0; overall mean is the unweighted mean of defined monthly ratios
+User purchase rate (%),Distinct users with purchase / distinct active users x 100,"Any recorded purchase, regardless of price or session validity"
+Events per user,Weighted event count / active users,Distinct-record version is a sensitivity measure
+Purchase events per buyer,Weighted purchase events / distinct buyers,Not orders or units; distinct-record version is sensitivity
+Session purchase rate (%),Sessions with any purchase / eligible sessions x 100,Not an ordered funnel; session assigned to first observed UTC month
+Sessions per user,Eligible sessions / distinct users with eligible sessions in the same session-start period,Not divided by event-month active users
+Events per session,Weighted session events / eligible sessions,All events of sessions assigned by first observed month
+Purchase-event value,Sum(price x event_multiplicity) for value-eligible purchases,"Recorded price units; nonnegative finite prices only; not net revenue, order value or profit"
+Distinct purchase-record value,Sum(price) once per eligible distinct purchase record,Sensitivity to identical copies; not confirmed deduplicated sales
+Purchase-event value per session,Weighted purchase-event value of eligible sessions / eligible sessions,Includes sessions without purchases; separate distinct-record sensitivity
+Session-eligible event share (%),Weighted session-eligible events / weighted user-eligible events x 100,"Measures coverage, not conversion"
