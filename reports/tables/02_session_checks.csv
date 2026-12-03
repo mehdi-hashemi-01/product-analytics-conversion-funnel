@@ -1,0 +1,2 @@
+valid_session_pairs,distinct_session_labels,cross_file_session_pairs,session_labels_with_multiple_users,same_timestamp_groups,rows_in_same_timestamp_groups,mixed_event_type_tie_groups
+4536272,4535941,14228,272,1263603,3727389.0,12757
