@@ -1,0 +1,13 @@
+count_basis,bucket_order,event_count_bucket,sessions,session_pct
+raw_events,1,1,2887489,63.653348
+raw_events,2,2–3,708632,15.621462
+raw_events,3,4–5,275362,6.070227
+raw_events,4,6–10,253446,5.587099
+raw_events,5,11–20,198431,4.374319
+raw_events,6,21+,212912,4.693546
+distinct_records,1,1,2893336,63.782242
+distinct_records,2,2–3,726749,16.020843
+distinct_records,3,4–5,264804,5.837481
+distinct_records,4,6–10,255715,5.637118
+distinct_records,5,11–20,197614,4.356308
+distinct_records,6,21+,198054,4.366008

@@ -1,0 +1,16 @@
+has_view,has_cart,has_remove,has_purchase,sessions,raw_events,distinct_records,event_presence,session_pct
+True,False,False,False,3431995,5029323,5028733,View,75.656729
+True,True,False,False,431004,2846037,2817030,View + Cart,9.501282
+True,True,True,False,250918,6571426,5980405,View + Cart + Remove,5.531370
+False,True,False,False,130530,479616,473792,Cart,2.877473
+True,True,True,True,77764,3252308,3053991,View + Cart + Remove + Purchase,1.714271
+True,False,True,False,50679,489710,409093,View + Remove,1.117195
+False,True,True,False,47077,690986,595008,Cart + Remove,1.037791
+False,False,True,False,38452,269998,193060,Remove,0.847656
+True,True,False,True,28753,384129,380223,View + Cart + Purchase,0.633846
+False,False,False,True,15797,136626,136549,Purchase,0.348237
+False,True,True,True,11344,262323,246515,Cart + Remove + Purchase,0.250073
+False,True,False,True,8423,88940,87601,Cart + Purchase,0.185681
+True,False,False,True,5511,50438,50410,View + Purchase,0.121487
+True,False,True,True,4377,84211,78419,View + Remove + Purchase,0.096489
+False,False,True,True,3648,52171,48828,Remove + Purchase,0.080418

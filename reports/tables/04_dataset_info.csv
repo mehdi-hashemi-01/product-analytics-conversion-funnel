@@ -1,0 +1,2 @@
+file,sessions,fields,raw_events,distinct_records,file_size_mb,grain,month_attribution
+sessions.parquet,4536272,44,20688242,19579657,346.240000,one row per eligible user-session pair,first observed eligible event in UTC
