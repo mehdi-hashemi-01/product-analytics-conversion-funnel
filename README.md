@@ -9,7 +9,7 @@
 ![DuckDB](https://img.shields.io/badge/DuckDB-SQL-FFF000?logo=duckdb&logoColor=black)
 ![Matplotlib](https://img.shields.io/badge/Matplotlib-Visualization-11557C)
 [![Dataset](https://img.shields.io/badge/Dataset-REES46-087E8B)](https://rees46.com/en/datasets)
-![Status](https://img.shields.io/badge/Analysis-Step_04_Completed-25665B)
+![Status](https://img.shields.io/badge/Analysis-Step_06_Completed-25665B)
 
 [Overview](#overview) · [Results](#results) · [Business questions](#business-questions) · [Definitions and limitations](#definitions-and-limitations) · [Dataset](#dataset) · [Script guide](#script-guide) · [Run locally](#run-locally)
 
@@ -21,7 +21,7 @@ A store can attract a large number of visitors without converting many of them i
 
 This project uses anonymized event data from an online cosmetics store, published by REES46. The dataset covers five months, from October 2019 through February 2020, and contains approximately 20 million recorded interactions. Unlike a conventional sales dataset, it includes product views, cart additions, cart removals and purchases, together with user and session identifiers.
 
-Python and DuckDB are used to inspect and analyze the data, with numbered scripts and CSV reports that make the calculations reproducible. The analysis will distinguish between event activity, session-level conversion and individual user behavior, rather than treating every recorded interaction as a separate visitor.
+Python and DuckDB are used to inspect and analyze the data, with numbered scripts and CSV reports that make the calculations reproducible. The analysis distinguishes between event activity, session-level purchase presence and individual user behavior, rather than treating every recorded interaction as a separate visitor.
 
 The first four stages cover source inspection, data quality, event preparation and session feature engineering. The five monthly files contain **20,692,840 recorded events** and **4,536,272 valid user-session pairs**. Only 4,598 events (0.0222%) have a problem in one of the checked core fields, and all of those records lack a session identifier. The observed timestamps and event labels pass the corresponding consistency checks.
 
@@ -31,11 +31,13 @@ Event preparation produces a compressed Parquet dataset with **19,583,742 distin
 
 Session feature engineering brings the eligible events together into **4,536,272 sessions** belonging to **1,639,151 users**. Of these sessions, 155,617 contain a recorded purchase, giving an overall session purchase rate of **3.43%**. The highest monthly rate is 3.86% in November, whereas January has the most sessions. In total, 75.66% of sessions contain only product-view events. The session dataset has 44 fields and passes all 156 validation checks.
 
-The results below are based on the actual stage 02, 03 and 04 exports. Session presence, engagement and recorded purchase-event value are now measured. An ordered conversion funnel, product-specific paths, user-level purchase rates and retention remain separate analyses.
+The event-behavior analysis extends this work to the entire user-eligible population: **1,639,358 active users**, of whom **110,518 (6.74%)** have a recorded purchase. Activity is highest in November, drops sharply in December and recovers in January and February without returning to November's purchase-event intensity. Views and cart activity peak at 19:00 UTC, whereas purchase-event activity peaks at 11:00 UTC. Purchase sessions contain substantially more recorded activity, and 62.42% also contain a cart removal.
+
+The results below are based on the stage 02, 03, 04 and 06 exports. All **142 stage 06 validation checks** pass, and daily, monthly, hourly and weekday-hour event counts reconcile exactly. Stage 05 KPI calculations are part of the workflow; its dedicated exports were not available for this revision, so daily and monthly active-user metrics and stickiness are not reproduced here. Ordered conversion funnels, product-specific paths and retention remain separate analyses.
 
 ## Results
 
-The quality assessment, event preparation and session feature engineering cover all five monthly source files. The table summarizes the observed source data and the validated event- and session-level datasets. Raw activity and distinct prepared records are reported separately throughout.
+The quality assessment, event preparation, session feature engineering and event-behavior analysis cover all five monthly source files. The table summarizes the observed data, validated analytical datasets and the main behavioral findings. Raw activity and distinct prepared records are reported separately throughout.
 
 | Business question | Result | Detail |
 |:--|:--|:--|
@@ -60,6 +62,12 @@ The quality assessment, event preparation and session feature engineering cover 
 | What does typical session engagement look like? | **64.15%** have zero observed duration; 63.65% contain one raw event. | [Duration](reports/tables/04_session_duration.csv) · [Activity](reports/tables/04_session_activity.csv) |
 | How often do sessions contain cart additions but no purchase? | **859,529 of 985,813 cart sessions (87.19%)** have no purchase recorded in the same session. | [Event presence](reports/tables/04_session_event_presence.csv) |
 | Does the session dataset reconcile with eligible prepared events? | **156 of 156 validation checks passed**; count checks reconcile exactly. | [Session validation](reports/tables/04_validation.csv) |
+| How many active users have a recorded purchase? | **110,518 of 1,639,358 active users (6.74%)** across the observation period. | [Event summary](reports/tables/06_event_summary.csv) |
+| When is purchase-event activity strongest? | **November 2019**, with 322,417 purchase events and 10,747 per calendar day. | [Monthly events](reports/tables/06_monthly_events.csv) |
+| When are users most active? | Overall activity peaks at **19:00 UTC**; purchase events peak at **11:00 UTC**. | [Hourly events](reports/tables/06_hourly_events.csv) |
+| How does activity differ in purchase sessions? | **27.70 raw events per session** versus 3.74 in sessions without a recorded purchase. | [Session behavior](reports/tables/06_session_behavior.csv) |
+| Is cart removal necessarily associated with no purchase? | **62.42%** of purchase sessions contain a removal, versus 8.84% of non-purchase sessions. | [Session behavior](reports/tables/06_session_behavior.csv) |
+| Do the temporal and behavioral summaries reconcile? | **142 of 142 checks passed**, with zero reported differences. | [Event behavior validation](reports/tables/06_validation.csv) |
 
 ### Source coverage and initial inspection
 
@@ -74,7 +82,7 @@ The dataset is distributed as five monthly files, and the reported run used thei
 | `2020-Feb.csv` | February 2020 | 4,156,682 | 1,055 | 0.02538% |
 | | **Total** | **20,692,840** | **4,598** | **0.02222%** |
 
-November contains the highest raw event count, while December contains the lowest. These are event-record counts, not counts of visitors, purchases or revenue. The actual source-level date bounds and total distinct users and products can be obtained from the stage 01 reports; those figures are not reproduced here because the corresponding exports were not included in the results reviewed for this version. The stage 04 user count refers specifically to users with an eligible session.
+November contains the highest raw event count, while December contains the lowest. These are event-record counts, not counts of visitors, purchases or revenue. The original stage 01 exports were not included in the results reviewed for this version, so the exact source-level timestamp bounds and total distinct products are not reproduced here. Stage 06 establishes 1,639,358 distinct active users over the user-eligible population, while the stage 04 user count refers specifically to users with an eligible session.
 
 The stage 01 Python script processes the available files one month at a time. Both inspection stages accept compressed and extracted CSV files; if both copies of a month are present, the compressed file takes precedence.
 
@@ -520,6 +528,199 @@ All 156 checks pass. Counts reconcile exactly; four purchase-value checks have a
 
 [Session schema](reports/tables/04_session_schema.csv) · [Session validation](reports/tables/04_validation.csv)
 
+### Product KPI baseline
+
+Stage 05 separates user-level and session-level KPIs. Active users and buyers are counted from eligible events, including the otherwise valid events without a session label. Session metrics use the validated session dataset. The following overall values can be established from the reviewed stage 04 and 06 reports; the dedicated stage 05 exports are not included in this revision.
+
+| KPI | Overall result | Population |
+|:--|--:|:--|
+| Active users | 1,639,358 | Users with eligible events |
+| Observed buyers | 110,518 | Users with at least one purchase event |
+| User purchase rate | 6.74% | All active users |
+| Eligible sessions | 4,536,272 | Valid user-session pairs |
+| Users with eligible sessions | 1,639,151 | Users represented in the session dataset |
+| Purchase sessions | 155,617 | Sessions with at least one purchase event |
+| Session purchase rate | 3.43% | All eligible sessions |
+| Raw events per active user | 12.62 | User-eligible raw activity |
+| Sessions per user | 2.77 | Users with eligible sessions |
+| Raw events per session | 4.56 | Eligible sessions |
+| Raw purchase events per buyer | 11.65 | Observed buyers |
+| Weighted purchase-event value per session | 1.40 | Eligible sessions, in recorded price units |
+
+The 207-user difference between the two user populations reflects users not represented by an eligible session. The user purchase rate is measured over the full five-month window; it should not be interpreted as a daily or session conversion rate. The higher user-level rate is consistent with users having multiple opportunities to purchase over the observation period.
+
+The stage 05 workflow also calculates daily active users (DAU), monthly active users (MAU), average DAU and DAU/MAU stickiness. Those series, their figures and the stage 05 validation results are not reproduced until the corresponding exports are reviewed. Overall distinct users cannot be reconstructed by summing daily or monthly distinct counts.
+
+[Event summary](reports/tables/06_event_summary.csv) · [Session summary](reports/tables/04_session_summary.csv)
+
+### Event behavior analysis
+
+Stage 06 examines event composition, changes in activity over time, user and session reach, and differences between sessions with and without a recorded purchase. It uses the two validated Parquet datasets. Temporal summaries use the UTC timestamp of each event, while session comparisons use the full observed history of each eligible user-session pair.
+
+The analysis covers 152 calendar days from October 2019 through February 2020. All 20,692,840 raw events are eligible for user-level behavioral analysis, corresponding to 19,583,742 distinct prepared records. Session comparisons cover 20,688,242 raw events and 19,579,657 distinct records, excluding only the previously identified events without valid session identifiers.
+
+### Monthly event composition and activity
+
+![Monthly event composition and record-count sensitivity](assets/figures/06_monthly_event_mix.png)
+
+| Event month | View | Cart | Remove | Purchase | All raw events/day | Purchase events/day | Purchase event share |
+|:--|--:|--:|--:|--:|--:|--:|--:|
+| October 2019 | 1,862,164 | 1,232,385 | 762,110 | 245,624 | 132,332 | 7,923 | 5.99% |
+| November 2019 | 2,076,132 | 1,311,807 | 925,481 | 322,417 | 154,528 | 10,747 | 6.95% |
+| December 2019 | 1,728,331 | 927,124 | 664,655 | 213,176 | 113,977 | 6,877 | 6.03% |
+| January 2020 | 2,037,608 | 1,148,323 | 815,024 | 263,797 | 137,573 | 8,510 | 6.19% |
+| February 2020 | 1,953,586 | 1,148,694 | 812,409 | 241,993 | 143,334 | 8,345 | 5.82% |
+
+November has the highest total activity and the highest daily purchase-event count. Purchase events decrease from 322,417 in November to 213,176 in December, a 33.88% decline in monthly volume. Accounting for the different number of calendar days, daily purchase activity falls by 36.01%. January and February show a recovery in activity, but February still has 24.94% fewer purchase events than November. Its daily purchase-event count remains below November's as well.
+
+The purchase share of raw activity drops from 6.95% in November to 5.82% in February. Together with the decline in the session purchase rate reported in stage 04, this makes the monthly funnel comparison a useful next step. Event share alone is not a conversion rate, and the available data cannot establish whether the change is driven by traffic quality, product mix, seasonality or the shopping experience.
+
+The raw and distinct monthly compositions are broadly consistent, except for cart removals. Across the entire period, removals account for 19.23% of raw events but only 15.26% of distinct records. Each composition uses its own denominator, so both series sum to 100% within the corresponding month before rounding.
+
+[Monthly events](reports/tables/06_monthly_events.csv) · [Event summary](reports/tables/06_event_summary.csv)
+
+### Daily trends and unusual activity periods
+
+![Daily event behavior](assets/figures/06_daily_event_trends.png)
+
+Daily raw event counts and seven-day moving averages reveal short-term spikes and broader changes in activity. The distinct-record moving average provides a sensitivity comparison, especially for cart removals. A seven-day average requires seven consecutive calendar days; the first six days therefore do not have a full-window average.
+
+| Event type | Highest daily count | Date |
+|:--|--:|:--|
+| View | 111,247 | 2019-11-22 |
+| Cart | 89,124 | 2019-10-02 |
+| Remove from cart | 54,660 | 2019-11-22 |
+| Purchase | 22,780 | 2019-11-22 |
+
+November 22 has the highest combined daily activity at **270,074 raw events**. Product views, cart removals and purchases all reach their daily maxima on that date. Promotions or seasonal demand are plausible explanations, but the dataset contains no campaign or promotion calendar to verify them.
+
+December 31 has the lowest combined activity at **31,096 raw events**, and all four event types reach their daily minima on the same day. The simultaneous reduction points to a broad change in observed activity rather than an isolated purchase-stage change. Holidays, demand and tracking coverage remain possible explanations, not confirmed causes.
+
+[Daily events](reports/tables/06_daily_events.csv)
+
+### Hourly and weekday activity
+
+![Hourly activity and weekday-hour intensity](assets/figures/06_temporal_activity.png)
+
+| Event type | Peak UTC hour | Mean raw events per calendar day at that hour |
+|:--|:--|--:|
+| View | 19:00 | 4,219.44 |
+| Cart | 19:00 | 2,508.60 |
+| Remove from cart | 19:00 | 1,738.97 |
+| Purchase | 11:00 | 563.22 |
+
+Overall activity peaks at 19:00 UTC with an average of 8,970.72 raw events per calendar day in that hour. The late-day peak in browsing and cart activity differs from the purchase-event peak at 11:00 UTC. This suggests that aggregate activity and purchase intensity have different temporal profiles. It does not show that the same users browse in the evening and purchase the next morning; that requires linking events along individual journeys.
+
+| Weekday | Average raw events per calendar day of that weekday |
+|:--|--:|
+| Monday | 144,140 |
+| Thursday | 142,466 |
+| Wednesday | 141,025 |
+| Tuesday | 138,475 |
+| Friday | 133,778 |
+| Sunday | 132,256 |
+| Saturday | 121,007 |
+
+Monday averages 19.12% more recorded activity than Saturday. Sunday at 19:00 UTC has the highest weekday-hour intensity, averaging 9,666.19 events per Sunday at that hour. Weekday totals are normalized by the number of occurrences of each weekday in the available calendar, including days with no activity. All hours use UTC; the customer's local time zone is unknown.
+
+These patterns can help formulate campaign-scheduling experiments, but peak volume does not establish the best time for conversion or an incremental marketing effect.
+
+[Hourly events](reports/tables/06_hourly_events.csv) · [Weekday-hour activity](reports/tables/06_weekday_hour.csv)
+
+### User reach and session reach
+
+![Behavioral reach and purchase-session activity](assets/figures/06_behavioral_reach.png)
+
+| Event type | Distinct users | User reach | Sessions containing event | Session reach | Raw events per user with event |
+|:--|--:|--:|--:|--:|--:|
+| `view` | 1,597,754 | 97.46% | 4,281,001 | 94.37% | 6.04 |
+| `cart` | 398,308 | 24.30% | 985,813 | 21.73% | 14.48 |
+| `remove_from_cart` | 183,232 | 11.18% | 484,259 | 10.68% | 21.72 |
+| `purchase` | 110,518 | 6.74% | 155,617 | 3.43% | 11.65 |
+
+User reach uses the full population of 1,639,358 active users. Session reach uses 4,536,272 eligible sessions. The event-specific user intensity divides the raw event count by the users with that event, rather than all active users.
+
+Nearly all active users have a recorded product view (97.46%), whereas 24.30% have a cart addition and 6.74% have a purchase. At session level, 94.37% contain a view, 21.73% a cart addition and 3.43% a purchase. These are overlapping presence groups, not successive stages of a closed funnel. In particular, dividing the purchase reach by the view reach does not establish the share of viewers who subsequently purchased.
+
+[Event summary](reports/tables/06_event_summary.csv)
+
+### Purchase and non-purchase session behavior
+
+| Metric | No purchase recorded | Purchase present |
+|:--|--:|--:|
+| Eligible sessions | 4,380,655 | 155,617 |
+| Raw events | 16,377,096 | 4,311,146 |
+| Distinct records | 15,497,121 | 4,082,536 |
+| Average raw events per session | 3.74 | 27.70 |
+| Average distinct records per session | 3.54 | 26.23 |
+| Average raw view events | 1.98 | 6.33 |
+| Average raw cart events | 1.05 | 7.58 |
+| Average raw removal events | 0.71 | 5.52 |
+| Average raw purchase events | 0.00 | 8.27 |
+| Sessions with a view | 95.07% | 74.80% |
+| Sessions with a cart addition | 19.62% | 81.15% |
+| Sessions with a cart removal | 8.84% | 62.42% |
+| Sessions with a purchase | 0.00% | 100.00% |
+
+Purchase sessions record about 7.41 times as many raw events on average. Part of this difference is expected because purchase events are included in the activity count and determine group membership. Even excluding purchase events, these sessions show substantially more recorded views, additions and removals. The group assignment uses the complete observed session and must not be used as a pre-purchase prediction feature.
+
+Cart additions are present in 81.15% of purchase sessions, compared with 19.62% of non-purchase sessions. Cart removals occur in 97,133 purchase sessions (62.42%), versus 387,126 non-purchase sessions (8.84%). The removal event is therefore not a reliable standalone indicator of abandonment. A user may remove one product and purchase another, or alter a cart before completing a purchase.
+
+Recorded purchases also occur in sessions without a view or cart event. As shown in stage 04, 25.20% of purchase sessions have no recorded view and 18.85% have no recorded cart addition. These patterns make the distinction between an open presence-based comparison and an ordered, nested conversion funnel important.
+
+[Session behavior](reports/tables/06_session_behavior.csv)
+
+### Event-count sensitivity and cart behavior
+
+![Identical-record sensitivity by event type](assets/figures/06_event_count_sensitivity.png)
+
+| Event type | Extra identical copies | Share of raw events of that type | Share of all extra copies |
+|:--|--:|--:|--:|
+| View | 1,031 | 0.01% | 0.09% |
+| Cart | 115,342 | 2.00% | 10.40% |
+| Remove from cart | 991,820 | 24.92% | 89.43% |
+| Purchase | 905 | 0.07% | 0.08% |
+| **Total** | **1,109,098** | **5.36%** | **100.00%** |
+
+The raw removal-to-addition count ratio is 68.99%, compared with 52.85% using distinct records. The difference of 16.14 percentage points illustrates how strongly the interpretation of cart activity can depend on counting conventions. Neither ratio measures the fraction of products removed after a corresponding addition, and neither is a cart abandonment rate.
+
+The large concentration of extra copies in removal events warrants reporting both raw and distinct event volumes. Presence-based user and session measures count each eligible key once, so identical copies do not increase reach. The prepared multiplicity is retained; no further source cleaning is implied by these results.
+
+[Event summary](reports/tables/06_event_summary.csv) · [Metric definitions](reports/tables/06_metric_definitions.csv)
+
+### Event behavior validation
+
+All 142 validation checks in the stage 06 export pass, with zero reported differences. The daily, monthly, hourly and weekday-hour raw and distinct counts also reconcile independently to the event summary for every event type. Session behavior totals reconcile to the eligible stage 04 population.
+
+| Reconciled measure | Expected | Observed |
+|:--|--:|--:|
+| User-eligible raw events | 20,692,840 | 20,692,840 |
+| User-eligible distinct records | 19,583,742 | 19,583,742 |
+| Session-eligible raw events | 20,688,242 | 20,688,242 |
+| Session-eligible distinct records | 19,579,657 | 19,579,657 |
+| Eligible sessions | 4,536,272 | 4,536,272 |
+| Calendar days | 152 | 152 |
+| Invalid prepared event fields | 0 | 0 |
+| Source-key mismatches | 0 | 0 |
+| Failed validation checks | 0 | 0 |
+
+The checks establish consistency across the reported populations and aggregations. They do not prove that every interaction was recorded, that repeated events are errors, or that the observed differences have causal explanations.
+
+[Validation report](reports/tables/06_validation.csv)
+
+### Behavioral findings and next analytical questions
+
+| Finding | Next analytical question |
+|:--|:--|
+| Purchase activity and session purchase rate weaken after November | Which funnel stage accounts for the difference between months? |
+| Browsing and purchase events have different peak hours | How much time elapses between qualifying product views and purchases? |
+| Most sessions contain only views | Which products or categories have high reach but low downstream conversion? |
+| Cart removals are common in purchase sessions | How often is the removed product eventually purchased, in the same or a later session? |
+| Cart-removal frequency is sensitive to identical records | How robust are cart-behavior conclusions to the raw and distinct counting conventions? |
+| Some purchase sessions lack earlier recorded stages | How much do closed, open, ordered and same-product funnel definitions differ? |
+
+The next stage is **07 — Conversion Funnel Analysis**. It will compare nested event-presence stages at user, session and session-product grain. Stage 08 will then enforce event ordering and examine timestamp ties. This separation keeps the initial conversion baseline distinct from verified chronological paths.
+
 ## Business questions
 
 ### Conversion and customer journeys
@@ -586,6 +787,19 @@ The following definitions establish the denominators and scope for the reported 
 | Metric | Definition | Grain |
 |:--|:--|:--|
 | Active users | Distinct users with eligible observed activity in the period | User |
+| Daily active users (DAU) | Distinct users with eligible activity on a UTC calendar day | User / day |
+| Monthly active users (MAU) | Distinct users with eligible activity in a UTC calendar month | User / month |
+| Average DAU / MAU | Mean daily active users across the calendar month divided by that month's distinct active users | User / month |
+| User purchase rate | Distinct users with a purchase event divided by all eligible active users in the same period | User |
+| Events per active user | Weighted eligible event count divided by all eligible active users | User |
+| Purchase events per buyer | Weighted purchase-event count divided by observed buyers | User |
+| Purchase-event value per session | Eligible recorded purchase-event value divided by all eligible sessions | Session |
+| User reach | Distinct users with an event type divided by all eligible active users in the observation period | User |
+| Session reach | Sessions containing an event type divided by all eligible sessions | Session |
+| Event share | Event-type count divided by all event counts in the same time group; separate raw and distinct denominators | Event |
+| Events per calendar day | Event count divided by the number of available UTC calendar days; weekday-hour metrics use occurrences of that weekday | Event / time |
+| Event intensity within purchase group | Event count divided by all sessions in the purchase-presence group, including those without the specified event | Session |
+| Extra-record rate | Raw count minus distinct count, divided by raw count | Event |
 | Total sessions | Distinct user-session pairs with at least one eligible observed event | Session |
 | Sessions per user | Eligible sessions divided by distinct users with eligible sessions | User / session |
 | Observed session duration | Last eligible event timestamp minus first eligible event timestamp | Session |
@@ -617,6 +831,8 @@ Session purchase rate and overall funnel conversion answer different questions. 
 - Brand and category-code coverage is incomplete at 57.68% and 1.71% of raw event rows, respectively. Missing labels should not silently exclude otherwise eligible events.
 - Session labels are not universally unique to one user. Session-level calculations must use the composite user-session key and account for sessions spanning monthly files.
 - Identical records and equal timestamps do not establish true event multiplicity or a unique order of actions. Results that depend on these assumptions require sensitivity analysis.
+- Temporal activity is measured in UTC, not customer-local time. Differences in peak hours do not establish a sequence of actions by the same individual or a causal marketing opportunity.
+- Purchase-presence groups are defined over the complete observed session. Engagement measures computed after the session are descriptive, not features available before a purchase occurs.
 - Differences between user segments or products are observational associations. They do not establish that a specific interface change, price or marketing intervention caused conversion.
 
 ## Dataset
@@ -679,6 +895,12 @@ This diagram illustrates logical analytical relationships, not separate source t
 | [04_session_features.sql](sql/04_session_features.sql) | Aggregate event data by composite session key, use filtered aggregates, derive elapsed times and count distinct products | Prepared event Parquet | Session features view and schema |
 | [04_build_session_features.py](scripts/04_build_session_features.py) | Partition sessions by hash, generate session features, reconcile eligible events, and summarize engagement and purchase presence | Stage 03 Parquet + stage 03 reports + stage 04 SQL | `dataset/processed/sessions.parquet` · [Session summary](reports/tables/04_session_summary.csv) · [Validation](reports/tables/04_validation.csv) |
 | [04_plot_session_features.py](scripts/04_plot_session_features.py) | Visualize monthly session counts, duration percentiles, event-count sensitivity and exact event-presence combinations | Stage 04 CSV reports | [Monthly sessions](assets/figures/04_monthly_sessions.png) · [Engagement](assets/figures/04_session_engagement.png) · [Event presence](assets/figures/04_session_event_presence.png) |
+| [05_product_kpis.sql](sql/05_product_kpis.sql) | Calculate user and session KPIs, distinguish event-month and session-month denominators | Prepared event and session Parquet | Daily, monthly and overall KPI queries |
+| [05_analyze_product_kpis.py](scripts/05_analyze_product_kpis.py) | Calculate active users, engagement, purchase presence and stickiness; reconcile KPI totals | Stage 03 and 04 Parquet + stage 05 SQL | [KPI summary](reports/tables/05_kpi_summary.csv) · [Validation](reports/tables/05_validation.csv) |
+| [05_plot_product_kpis.py](scripts/05_plot_product_kpis.py) | Plot active users, rolling activity, monthly KPIs and session performance | Stage 05 CSV reports | Daily and monthly user and session figures |
+| [06_event_behavior.sql](sql/06_event_behavior.sql) | Aggregate weighted and distinct events by time, calculate reach and compare session groups | Prepared event and session Parquet | Event, temporal and session-behavior summaries |
+| [06_analyze_event_behavior.py](scripts/06_analyze_event_behavior.py) | Execute DuckDB behavioral queries, normalize by calendar days and reconcile event counts | Stage 03 and 04 Parquet and validation reports + stage 06 SQL | [Event summary](reports/tables/06_event_summary.csv) · [Session behavior](reports/tables/06_session_behavior.csv) · [Validation](reports/tables/06_validation.csv) |
+| [06_plot_event_behavior.py](scripts/06_plot_event_behavior.py) | Compare event mix, seven-day trends, hourly heatmaps, reach and identical-record sensitivity | Stage 06 CSV reports | Five behavioral-analysis figures |
 
 ### Stage 01 — Data understanding output files
 
@@ -746,6 +968,43 @@ The session runner writes a Zstandard-compressed Parquet dataset, nine CSV repor
 | [04_monthly_sessions.png](assets/figures/04_monthly_sessions.png) | Monthly session counts, median duration and the 90th percentile |
 | [04_session_engagement.png](assets/figures/04_session_engagement.png) | Duration distribution and activity-count sensitivity |
 | [04_session_event_presence.png](assets/figures/04_session_event_presence.png) | Exact event-presence combinations and their shares |
+
+### Stage 05 — Product KPI output files
+
+The KPI runner is designed to export six CSV reports; the plotting script generates four PNG figures. The dedicated stage 05 exports have not been independently reviewed for this README revision. The following is the output guide, not a claim that the files have been inspected.
+
+| Report or figure | Contents |
+|:--|:--|
+| [05_kpi_summary.csv](reports/tables/05_kpi_summary.csv) | Overall user and session KPIs |
+| [05_daily_user_kpis.csv](reports/tables/05_daily_user_kpis.csv) | Daily active users and purchase activity |
+| [05_monthly_user_kpis.csv](reports/tables/05_monthly_user_kpis.csv) | Monthly user activity, engagement and stickiness |
+| [05_monthly_session_kpis.csv](reports/tables/05_monthly_session_kpis.csv) | Monthly session engagement, purchase presence and recorded value |
+| [05_kpi_definitions.csv](reports/tables/05_kpi_definitions.csv) | KPI definitions and denominators |
+| [05_validation.csv](reports/tables/05_validation.csv) | KPI reconciliation and validation |
+| [05_daily_active_users.png](assets/figures/05_daily_active_users.png) | Daily active users and seven-day trend |
+| [05_monthly_user_activity.png](assets/figures/05_monthly_user_activity.png) | Monthly active users and stickiness |
+| [05_monthly_user_kpis.png](assets/figures/05_monthly_user_kpis.png) | Monthly purchase and engagement KPIs |
+| [05_monthly_session_kpis.png](assets/figures/05_monthly_session_kpis.png) | Monthly session performance |
+
+### Stage 06 — Event behavior output files
+
+The analysis runner exports eight CSV reports, and the plotting script produces five PNG figures from those reports. The reported five-month execution passes all 142 validation checks.
+
+| Report or figure | Contents |
+|:--|:--|
+| [06_event_summary.csv](reports/tables/06_event_summary.csv) | Four event-type summaries: raw and distinct volumes, user and session reach and event intensity |
+| [06_monthly_events.csv](reports/tables/06_monthly_events.csv) | 20 event-month rows with event composition and calendar-day-normalized counts |
+| [06_daily_events.csv](reports/tables/06_daily_events.csv) | 608 event-day rows, covering 152 UTC calendar days |
+| [06_hourly_events.csv](reports/tables/06_hourly_events.csv) | 96 event-hour rows with daily-normalized activity |
+| [06_weekday_hour.csv](reports/tables/06_weekday_hour.csv) | 672 weekday-hour-event combinations, normalized by weekday occurrence |
+| [06_session_behavior.csv](reports/tables/06_session_behavior.csv) | Eight purchase-group/event-type rows with event presence and activity intensity |
+| [06_metric_definitions.csv](reports/tables/06_metric_definitions.csv) | Nine metric definitions and scope notes |
+| [06_validation.csv](reports/tables/06_validation.csv) | 142 reconciliation checks and their status |
+| [06_monthly_event_mix.png](assets/figures/06_monthly_event_mix.png) | Monthly event composition under raw and distinct count conventions |
+| [06_daily_event_trends.png](assets/figures/06_daily_event_trends.png) | Daily counts and seven-day moving averages |
+| [06_temporal_activity.png](assets/figures/06_temporal_activity.png) | Hourly activity and normalized weekday-hour heatmap |
+| [06_behavioral_reach.png](assets/figures/06_behavioral_reach.png) | User and session reach; event presence by purchase group |
+| [06_event_count_sensitivity.png](assets/figures/06_event_count_sensitivity.png) | Extra identical-record rates by event type |
 
 ## Run locally
 
@@ -821,6 +1080,18 @@ Then run [scripts/04_plot_session_features.py](scripts/04_plot_session_features.
 
 The session Parquet provides the foundation for product KPIs, engagement analysis and non-ordered session presence metrics. Time-ordered and product-specific funnels continue to use the prepared event histories.
 
+### 8. Calculate product KPIs
+
+After preparing both Parquet datasets, run [scripts/05_analyze_product_kpis.py](scripts/05_analyze_product_kpis.py) in PyCharm, followed by [scripts/05_plot_product_kpis.py](scripts/05_plot_product_kpis.py). The runner uses [sql/05_product_kpis.sql](sql/05_product_kpis.sql) to calculate the overall and temporal user- and session-level measures. Review the KPI definitions and validation report before interpreting the results.
+
+### 9. Analyze event behavior and generate figures
+
+Run [scripts/06_analyze_event_behavior.py](scripts/06_analyze_event_behavior.py) using the prepared event and session Parquet datasets and the previous validation reports. The runner executes [sql/06_event_behavior.sql](sql/06_event_behavior.sql) through DuckDB and writes the eight stage 06 CSV reports to `reports/tables/`. Review [06_validation.csv](reports/tables/06_validation.csv) before proceeding; the reported run passes all 142 checks.
+
+Then run [scripts/06_plot_event_behavior.py](scripts/06_plot_event_behavior.py) to generate the five PNG figures in `assets/figures/`. The plotting script uses the CSV reports rather than rereading the complete event dataset. Both Python scripts can be run directly in PyCharm without command-line arguments or a standalone SQL client.
+
+The next analysis uses the same validated event and session populations to construct nested conversion funnels. The original source files and prepared datasets remain unchanged.
+
 ## Repository structure
 
 | Folder | Contents |
@@ -831,7 +1102,7 @@ The session Parquet provides the foundation for product KPIs, engagement analysi
 | `sql/` | Reproducible DuckDB inspection and analysis queries |
 | `reports/tables/` | Generated CSV summaries and analysis tables |
 | `reports/notes/` | Metric definitions and analysis notes |
-| `assets/figures/` | Stage 02 quality, stage 03 preparation and stage 04 session charts, followed by subsequent analysis figures |
+| `assets/figures/` | Data quality, event preparation, session features, product KPIs and event-behavior figures |
 | `powerbi/` | Reserved for Power BI reports |
 | `requirements.txt` | Python project dependencies |
 | `.gitignore` | Rules for excluding local source data and development artifacts |
