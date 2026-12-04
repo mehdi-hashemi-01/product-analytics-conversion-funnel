@@ -1,0 +1,10 @@
+metric,definition,scope
+raw_events,Sum of event_multiplicity,Eligible observed events; not unique actions
+distinct_records,Count of prepared records,Identical source records grouped within each file
+extra_record_pct,100 * (raw_events - distinct_records) / raw_events,Undefined for zero denominator
+event share,100 * count / total count in the same time group,Separate raw and distinct denominators
+user_reach_pct,100 * distinct users with event / all eligible users,Whole observation period; overlapping groups
+session_reach_pct,100 * sessions containing event / all eligible sessions,Whole observation period; not ordered funnel
+events_per_calendar_day,Event count / available source calendar days,UTC; weekday-hour uses count of that weekday
+event_session_pct,100 * sessions containing event / sessions in purchase group,Purchase presence only; groups defined over complete observed session
+events_per_session,Event count / all sessions in purchase group,Includes sessions with no such event; not causal

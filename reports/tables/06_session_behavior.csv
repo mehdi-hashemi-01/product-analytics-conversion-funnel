@@ -1,0 +1,9 @@
+purchase_group,event_type,sessions,event_sessions,raw_events,distinct_records,event_session_pct,raw_events_per_session,distinct_records_per_session,raw_events_per_event_session
+No purchase recorded,view,4380655,4164596,8672670,8671771,95.067884,1.979766,1.979560,2.082476
+No purchase recorded,cart,4380655,859529,4584950,4499590,19.621016,1.046636,1.027150,5.334259
+No purchase recorded,remove_from_cart,4380655,387126,3119476,2325760,8.837172,0.712103,0.530916,8.058038
+No purchase recorded,purchase,4380655,0,0,0,0.000000,0.000000,0.000000,
+Purchase present,view,155617,116405,985120,984988,74.802239,6.330414,6.329566,8.462867
+Purchase present,cart,155617,126284,1179607,1150056,81.150517,7.580194,7.390298,9.340906
+Purchase present,remove_from_cart,155617,97133,859412,661390,62.417988,5.522610,4.250114,8.847786
+Purchase present,purchase,155617,155617,1287007,1286102,100.000000,8.270350,8.264534,8.270350
