@@ -1,0 +1,12 @@
+metric,definition
+User,"Distinct eligible user IDs; overall across all months, monthly within event month."
+Session,Eligible user-session pairs; monthly attributed to first observed session month.
+Session-Product,Eligible user-session-product triples; monthly attributed to first observed product-event month within that session.
+View-to-cart,Units with view and cart / units with view.
+Cart-to-purchase,"Units with view, cart and purchase / units with view and cart."
+Overall conversion,"Units with view, cart and purchase / units with view."
+Purchase rate,Units with any purchase / all eligible units.
+Cart without purchase,Units with cart but no purchase / all units with cart; presence proxy only.
+Purchase paths,"Mutually exclusive purchase presence combinations, regardless of removal."
+Event counts,Raw counts use event_multiplicity; distinct counts count prepared rows. Presence is unaffected by exact copies.
+Limitations,No event ordering required. User and session levels need not involve the same product. No checkout or order ID. Zero denominators are undefined.
