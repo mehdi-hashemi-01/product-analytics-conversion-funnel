@@ -1,0 +1,73 @@
+grain,period,purchase_path,units,share_of_purchase_units_pct
+User,Overall,Strict chronological path,101672,91.995874
+User,Overall,Inclusive path only (tie-sensitive),10,0.009048
+User,Overall,"All stages present, no inclusive path",3075,2.782352
+User,Overall,Purchase without all stages present,5761,5.212726
+Session,Overall,Strict chronological path,100909,64.844458
+Session,Overall,Inclusive path only (tie-sensitive),30,0.019278
+Session,Overall,"All stages present, no inclusive path",5578,3.584441
+Session,Overall,Purchase without all stages present,49100,31.551823
+Session-Product,Overall,Strict chronological path,141485,11.085638
+Session-Product,Overall,Inclusive path only (tie-sensitive),210,0.016454
+Session-Product,Overall,"All stages present, no inclusive path",43487,3.407295
+Session-Product,Overall,Purchase without all stages present,1091109,85.490613
+User,2019-10,Strict chronological path,23133,89.795047
+User,2019-10,Inclusive path only (tie-sensitive),5,0.019408
+User,2019-10,"All stages present, no inclusive path",800,3.105349
+User,2019-10,Purchase without all stages present,1824,7.080196
+User,2019-11,Strict chronological path,28556,90.584951
+User,2019-11,Inclusive path only (tie-sensitive),2,0.006344
+User,2019-11,"All stages present, no inclusive path",974,3.089709
+User,2019-11,Purchase without all stages present,1992,6.318995
+User,2019-12,Strict chronological path,22905,89.427244
+User,2019-12,Inclusive path only (tie-sensitive),1,0.003904
+User,2019-12,"All stages present, no inclusive path",805,3.142935
+User,2019-12,Purchase without all stages present,1902,7.425917
+User,2020-01,Strict chronological path,25425,90.095677
+User,2020-01,Inclusive path only (tie-sensitive),1,0.003544
+User,2020-01,"All stages present, no inclusive path",869,3.079376
+User,2020-01,Purchase without all stages present,1925,6.821403
+User,2020-02,Strict chronological path,23063,89.533755
+User,2020-02,Inclusive path only (tie-sensitive),39,0.151403
+User,2020-02,"All stages present, no inclusive path",888,3.447339
+User,2020-02,Purchase without all stages present,1769,6.867503
+Session,2019-10,Strict chronological path,19836,66.691322
+Session,2019-10,Inclusive path only (tie-sensitive),7,0.023535
+Session,2019-10,"All stages present, no inclusive path",1066,3.584037
+Session,2019-10,Purchase without all stages present,8834,29.701106
+Session,2019-11,Strict chronological path,23394,64.501365
+Session,2019-11,Inclusive path only (tie-sensitive),3,0.008272
+Session,2019-11,"All stages present, no inclusive path",1356,3.738730
+Session,2019-11,Purchase without all stages present,11516,31.751634
+Session,2019-12,Strict chronological path,18535,64.742045
+Session,2019-12,Inclusive path only (tie-sensitive),2,0.006986
+Session,2019-12,"All stages present, no inclusive path",1044,3.646652
+Session,2019-12,Purchase without all stages present,9048,31.604317
+Session,2020-01,Strict chronological path,20733,64.592810
+Session,2020-01,Inclusive path only (tie-sensitive),7,0.021808
+Session,2020-01,"All stages present, no inclusive path",1096,3.414543
+Session,2020-01,Purchase without all stages present,10262,31.970839
+Session,2020-02,Strict chronological path,18411,63.754415
+Session,2020-02,Inclusive path only (tie-sensitive),11,0.038091
+Session,2020-02,"All stages present, no inclusive path",1016,3.518249
+Session,2020-02,Purchase without all stages present,9440,32.689244
+Session-Product,2019-10,Strict chronological path,27487,11.186492
+Session-Product,2019-10,Inclusive path only (tie-sensitive),37,0.015058
+Session-Product,2019-10,"All stages present, no inclusive path",8888,3.617184
+Session-Product,2019-10,Purchase without all stages present,209304,85.181266
+Session-Product,2019-11,Strict chronological path,33669,10.514432
+Session-Product,2019-11,Inclusive path only (tie-sensitive),62,0.019362
+Session-Product,2019-11,"All stages present, no inclusive path",11015,3.439855
+Session-Product,2019-11,Purchase without all stages present,275471,86.026351
+Session-Product,2019-12,Strict chronological path,25310,11.953113
+Session-Product,2019-12,Inclusive path only (tie-sensitive),32,0.015113
+Session-Product,2019-12,"All stages present, no inclusive path",7490,3.537290
+Session-Product,2019-12,Purchase without all stages present,178912,84.494484
+Session-Product,2020-01,Strict chronological path,29353,11.239298
+Session-Product,2020-01,Inclusive path only (tie-sensitive),32,0.012253
+Session-Product,2020-01,"All stages present, no inclusive path",8463,3.240493
+Session-Product,2020-01,Purchase without all stages present,223316,85.507957
+Session-Product,2020-02,Strict chronological path,25666,10.809012
+Session-Product,2020-02,Inclusive path only (tie-sensitive),47,0.019794
+Session-Product,2020-02,"All stages present, no inclusive path",7631,3.213729
+Session-Product,2020-02,Purchase without all stages present,204106,85.957465

@@ -1,0 +1,4 @@
+method,eligible_user_products,viewed_user_products,purchasing_user_products,raw_events,distinct_records,full_journey_units,same_session_full_units,cross_session_required_units,conversion_pct,cross_session_required_pct_of_full
+presence,10156318,6899143,1225886,20688242,19579657,454242,183643,270599,6.584035,59.571550
+relaxed,10156318,6899143,1225886,20688242,19579657,315666,140432,175234,4.575438,55.512472
+strict,10156318,6899143,1225886,20688242,19579657,315318,140222,175096,4.570394,55.529973

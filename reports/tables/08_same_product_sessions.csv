@@ -1,0 +1,4 @@
+method,full_sessions,same_product_full_sessions,no_same_product_full_sessions,same_product_pct_of_full_sessions
+presence,106517,84276,22241,79.119765
+relaxed,100939,75062,25877,74.363725
+strict,100909,74988,25921,74.312499

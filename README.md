@@ -9,7 +9,7 @@
 ![DuckDB](https://img.shields.io/badge/DuckDB-SQL-FFF000?logo=duckdb&logoColor=black)
 ![Matplotlib](https://img.shields.io/badge/Matplotlib-Visualization-11557C)
 [![Dataset](https://img.shields.io/badge/Dataset-REES46-087E8B)](https://rees46.com/en/datasets)
-![Status](https://img.shields.io/badge/Analysis-Step_07_Completed-25665B)
+![Status](https://img.shields.io/badge/Analysis-Step_08_Completed-25665B)
 
 [Overview](#overview) · [Results](#results) · [Business questions](#business-questions) · [Definitions and limitations](#definitions-and-limitations) · [Dataset](#dataset) · [Script guide](#script-guide) · [Run locally](#run-locally)
 
@@ -35,11 +35,13 @@ The event-behavior analysis extends this work to the entire user-eligible popula
 
 The conversion funnel adds a comparison across three analytical grains: user, session and session-product. Of the 4,281,001 sessions with a product view, **788,439** also contain a cart addition and **106,517** contain all three funnel event types, giving a **2.49% session-level presence-based conversion rate**. The equivalent rates are 6.56% at user grain and 2.22% at session-product grain. November has the highest monthly overall funnel conversion at all three grains. A particularly important finding is that 85.49% of purchasing session-product units lack at least one of the other two funnel event types within the same unit.
 
-The results below are based on the stage 02, 03, 04, 06 and 07 exports. All **142 stage 06 checks** and **179 stage 07 checks** pass, with exact count reconciliation. Stage 07 also supplies monthly active-user counts and monthly user purchase rates; the dedicated stage 05 exports were not available, so DAU, stickiness and its validation results are not reproduced. The current funnel measures joint event presence, not a confirmed chronological sequence. Strict and relaxed ordered funnels, cross-session product journeys and retention remain separate analyses.
+Stage 08 adds chronological ordering to the same three funnel populations. Strict overall conversion is **6.36% at user grain, 2.36% at session grain and 1.70% at session-product grain**. The strongest reduction occurs at session-product grain, where 43,697 complete presence-based units do not qualify under strict chronology (23.60%). Only 210 of those units qualify when equal timestamps are allowed. At user-product grain, 175,096 of the 315,318 strictly completed journeys require more than one observed session (55.53%).
+
+The results below are based on the stage 02, 03, 04, 06, 07 and 08 exports. All **142 stage 06 checks**, **179 stage 07 checks** and **437 stage 08 checks** pass with exact count reconciliation. Stage 07 also supplies monthly active-user counts and monthly user purchase rates; the dedicated stage 05 exports were not available, so DAU, stickiness and its validation results are not reproduced. Presence, strict chronology and inclusive sensitivity are reported separately. Product performance, explicit cart-recovery windows and retention remain distinct analyses.
 
 ## Results
 
-The quality assessment, event preparation, session feature engineering, event-behavior analysis and multi-grain conversion funnel cover all five monthly source files. The table summarizes the observed data, validated analytical datasets and the main behavioral and conversion findings. Raw activity and distinct prepared records are reported separately throughout.
+The quality assessment, event preparation, session feature engineering, event-behavior analysis and presence-based and ordered conversion funnels cover all five monthly source files. The table summarizes the observed data, validated analytical datasets and the main behavioral and conversion findings. Raw activity and distinct prepared records are reported separately throughout.
 
 | Business question | Result | Detail |
 |:--|:--|:--|
@@ -77,6 +79,12 @@ The quality assessment, event preparation, session feature engineering, event-be
 | How many purchasing session-product units lie outside the full presence funnel? | **1,091,109 of 1,276,291 (85.49%)** lack view, cart or both in the same unit. | [Purchase paths](reports/tables/07_purchase_paths.csv) |
 | How often does a carted product have no purchase recorded within the same session? | **4,211,289 of 4,838,868 carted session-product units (87.03%)**; not confirmed abandonment. | [Funnel summary](reports/tables/07_funnel_summary.csv) |
 | Does the multi-grain funnel reconcile? | **179 of 179 checks passed**, with zero reported differences. | [Funnel validation](reports/tables/07_validation.csv) |
+| How does strict chronology change overall conversion? | **6.36%** at user grain, **2.36%** at session grain and **1.70%** at session-product grain; 23.60% of complete session-product presence paths do not qualify strictly. | [Ordered funnel summary](reports/tables/08_ordered_funnel_summary.csv) |
+| Do equal timestamps explain most of the difference? | Only **210 session-product units** qualify inclusively but not strictly; 43,487 complete presence-based units have no inclusive path. | [Purchase paths](reports/tables/08_purchase_paths.csv) |
+| How many strict complete sessions also have a same-product path? | **74,988 of 100,909 (74.31%)**; 25,921 lack a same-product strict path. | [Same-product sessions](reports/tables/08_same_product_sessions.csv) |
+| How common are strict multi-session product journeys? | **175,096 of 315,318 (55.53%)** strict complete user-product units require more than one observed session. | [Cross-session journeys](reports/tables/08_cross_session_journeys.csv) |
+| Does observed session duration relate to ordered conversion? | Strict conversion is 0% for zero-duration sessions and 15.15% for sessions longer than 30 minutes. | [Duration conversion](reports/tables/08_session_duration.csv) |
+| Does the ordered funnel reconcile with stage 07? | **437 of 437 checks passed**, with zero reported differences. | [Ordered validation](reports/tables/08_validation.csv) |
 
 ### Source coverage and initial inspection
 
@@ -222,7 +230,7 @@ About 0.31% of valid session pairs appear in multiple source files. Counting or 
 
 Approximately 18.01% of all raw rows belong to a same-timestamp group. Of the 1,263,603 groups, about 1.01% contain more than one recognized event type. A group is not a session, and these counts cannot establish how many sessions have an ambiguous conversion path. Identical event copies may also contribute to the tie counts.
 
-For conversion analysis, a strict ordered funnel will require a later timestamp for each successive stage. A relaxed comparison may allow equal timestamps, but equal timestamps do not prove which action occurred first. Reporting both definitions will make the effect of timestamp resolution visible, particularly when a view and cart event or a cart and purchase event share a time.
+Stage 08 requires a later timestamp for each successive stage in the strict funnel. The relaxed comparison allows equal timestamps, but equal timestamps do not prove which action occurred first. Reporting both definitions makes the effect of timestamp resolution visible, particularly when a view and cart event or a cart and purchase event share a time.
 
 [Session integrity checks](reports/tables/02_session_checks.csv)
 
@@ -738,7 +746,7 @@ The checks establish consistency across the reported populations and aggregation
 | Cart-removal frequency is sensitive to identical records | How robust are cart-behavior conclusions to the raw and distinct counting conventions? |
 | Some purchase sessions lack earlier recorded stages | How much do closed, open, ordered and same-product funnel definitions differ? |
 
-Stage 07 addresses the first and last questions by comparing nested event-presence stages at user, session and session-product grain. Stage 08 will enforce event ordering and examine timestamp ties. This separation keeps the presence-based baseline distinct from verified chronological paths.
+Stage 07 addresses the first and last questions by comparing nested event-presence stages at user, session and session-product grain. Stage 08 enforces event ordering and examines timestamp ties, keeping the presence-based baseline distinct from observed chronological paths.
 
 ### Conversion funnel analysis
 
@@ -906,7 +914,188 @@ All stage counts are nested within each grain-period population, and the reporte
 | 85.49% of purchasing session-product units lie outside the complete presence funnel | Do earlier sessions contain qualifying views or cart additions for the purchased product? |
 | 4.21 million carted session-product units have no recorded purchase in the same session | How do cart removal, later purchases and follow-up windows affect abandonment estimates? |
 
-The next stage is **08 — Ordered Funnel Analysis**. It will compare strict and relaxed chronological definitions, evaluate timestamp ties, and measure how much the presence-based baseline changes once event order and same-product constraints are enforced.
+### Ordered funnel analysis
+
+The presence-based funnel is a useful baseline, but having a view, a cart addition and a purchase recorded in the same unit does not establish their order. Stage 08 reconstructs qualifying sequences using the prepared event histories and retains the exact same populations, analytical keys and month attribution rules as stage 07.
+
+| Ordering rule | View-to-cart condition | Complete funnel condition |
+|:--|:--|:--|
+| Presence | Both event types are present | All three event types are present |
+| Relaxed | A view timestamp is less than or equal to a cart timestamp | `view_time <= cart_time <= purchase_time` |
+| Strict | A view timestamp precedes a cart timestamp | `view_time < cart_time < purchase_time` |
+
+For each analytical unit, the SQL first identifies the earliest observed view and the latest observed purchase. It then examines all observed cart events. A strict complete path exists if at least one cart timestamp falls strictly between those two bounds. This is equivalent to finding at least one valid ordered triple, rather than requiring the first cart or first purchase to follow the first view. A later qualifying cart or purchase can therefore complete the funnel even when earlier events occurred in a different order.
+
+The inclusive rule accepts equal timestamps only as a sensitivity comparison. The strict rule is the main chronological measure. Neither definition reconstructs checkout, order identity, product quantities or the complete state of a shopping cart. A cart removal does not automatically terminate a path, and no maximum elapsed-time gap is imposed.
+
+[Metric definitions](reports/tables/08_metric_definitions.csv) · [Ordered funnel SQL](sql/08_ordered_funnel.sql)
+
+### Presence versus ordered conversion
+
+![Presence versus ordered conversion](assets/figures/08_ordered_funnel_comparison.png)
+
+| Analytical grain | View units | Presence full | Relaxed full | Strict full | Full-stage reduction (strict versus presence) |
+|:--|--:|--:|--:|--:|--:|
+| User | 1,597,754 | 104,757 | 101,682 | 101,672 | 3,085 (2.94%) |
+| Session | 4,281,001 | 106,517 | 100,939 | 100,909 | 5,608 (5.26%) |
+| Session-product | 8,324,479 | 185,182 | 141,695 | 141,485 | 43,697 (23.60%) |
+
+| Grain and rule | View-to-cart | Cart-to-purchase | Overall conversion |
+|:--|--:|--:|--:|
+| User — Presence | 22.41% | 29.26% | 6.56% |
+| User — Relaxed | 21.02% | 30.28% | 6.36% |
+| User — Strict | 21.01% | 30.29% | 6.36% |
+| Session — Presence | 18.42% | 13.51% | 2.49% |
+| Session — Relaxed | 16.93% | 13.92% | 2.36% |
+| Session — Strict | 16.92% | 13.93% | 2.36% |
+| Session-product — Presence | 14.99% | 14.84% | 2.22% |
+| Session-product — Relaxed | 11.12% | 15.31% | 1.70% |
+| Session-product — Strict | 11.10% | 15.31% | 1.70% |
+
+The strongest difference appears at session-product grain. Enforcing strict chronology reduces the full stage by 43,697 units, or 23.60% of the presence-based full population, and lowers overall conversion by 0.525 percentage points (from 2.2245% to 1.6996%). The session rate falls by 0.131 percentage points, and the user rate by 0.193 percentage points. The relatively modest change at user grain is consistent with the longer observation window, within which events from different products or sessions can form a qualifying sequence.
+
+Cart-to-purchase rates increase slightly when chronology is imposed. This does not mean more units complete the funnel. The strict definition reduces the cart-stage denominator as well as the purchase-stage numerator; the denominator falls proportionally more. Overall conversion, which uses the unchanged view population, is lower under the stricter definition at all three grains.
+
+[Ordered funnel summary](reports/tables/08_ordered_funnel_summary.csv) · [Funnel steps](reports/tables/08_ordered_funnel_steps.csv)
+
+### Ordered funnel drop-off
+
+| Analytical grain | Strict cart stage | Strict view-to-cart loss | Strict cart-to-purchase loss |
+|:--|--:|--:|--:|
+| User | 335,678 | 1,262,076 (78.99%) | 234,006 (69.71%) |
+| Session | 724,307 | 3,556,694 (83.08%) | 623,398 (86.07%) |
+| Session-product | 924,090 | 7,400,389 (88.90%) | 782,605 (84.69%) |
+
+At session-product grain, 88.90% of viewed units do not contain a qualifying subsequent cart event. Among the 924,090 units reaching the strict cart stage, 782,605 do not complete the strict purchase stage. The first transition remains the largest absolute source of funnel loss. These are counts of observed qualifying paths, not verified abandoned carts or lost sales. For product optimization, this points toward investigating why viewed products do not progress, while also separating repeat visits, cart removals and purchases occurring in other sessions.
+
+[Funnel steps](reports/tables/08_ordered_funnel_steps.csv)
+
+### Timestamp sensitivity and purchase-path classification
+
+![Timestamp sensitivity by analytical grain](assets/figures/08_timestamp_sensitivity.png)
+
+The inclusive-only group measures the units whose full path can qualify only with at least one equal-timestamp transition. It is not a count of all tied timestamp groups or all units containing ties.
+
+| Analytical grain | Strict full | Inclusive-only full | All three stages present, no inclusive path |
+|:--|--:|--:|--:|
+| User | 101,672 | 10 | 3,075 |
+| Session | 100,909 | 30 | 5,578 |
+| Session-product | 141,485 | 210 | 43,487 |
+
+Only 210 of the 185,182 complete presence-based session-product units (0.113%) require an inclusive timestamp tie to qualify. A much larger group of 43,487 units has no qualifying sequence even when equal timestamps are allowed. Thus the loss between presence and strict conversion is overwhelmingly associated with the ordering of recorded event types, rather than the treatment of equal timestamps. At the cart stage, 180 users, 677 sessions and 1,573 session-product units qualify under the inclusive rule but not the strict rule.
+
+The purchase population can also be divided into four mutually exclusive groups.
+
+![Purchase path ordering](assets/figures/08_purchase_path_ordering.png)
+
+| Purchase-path classification | User | Session | Session-product |
+|:--|--:|--:|--:|
+| Strict chronological path | 101,672 (92.00%) | 100,909 (64.84%) | 141,485 (11.09%) |
+| Inclusive-only path | 10 (0.009%) | 30 (0.019%) | 210 (0.016%) |
+| All three stages present, no inclusive path | 3,075 (2.78%) | 5,578 (3.58%) | 43,487 (3.41%) |
+| Purchase without all stages present | 5,761 (5.21%) | 49,100 (31.55%) | 1,091,109 (85.49%) |
+| **All purchasing units** | **110,518** | **155,617** | **1,276,291** |
+
+Only 11.09% of all purchasing session-product units contain a strict same-product, same-session path. This is not the same measure as the 1.70% overall session-product conversion rate: the former uses purchasing units as its denominator, whereas the latter uses viewed units. Purchases outside the strict funnel remain legitimate recorded purchase events; earlier activity may be in another session or outside the observation window.
+
+[Purchase paths](reports/tables/08_purchase_paths.csv) · [Timestamp sensitivity figure](assets/figures/08_timestamp_sensitivity.png) · [Purchase-path ordering figure](assets/figures/08_purchase_path_ordering.png)
+
+### Monthly ordered conversion performance
+
+![Monthly conversion by ordering rule](assets/figures/08_monthly_ordered_conversion.png)
+
+| Month | Strict user conversion | Strict session conversion | Strict session-product conversion |
+|:--|--:|--:|--:|
+| October 2019 | 5.96% | 2.40% | 1.71% |
+| November 2019 | 8.03% | 2.65% | 1.89% |
+| December 2019 | 6.39% | 2.34% | 1.70% |
+| January 2020 | 6.39% | 2.28% | 1.67% |
+| February 2020 | 6.08% | 2.12% | 1.53% |
+
+November remains the strongest conversion month across all three grains after enforcing strict chronology. Between November and February, strict overall conversion declines by 1.95 percentage points at user grain (24.26% relative), 0.54 points at session grain (20.17%) and 0.36 points at session-product grain (18.90%). This confirms that the broad November-to-February pattern is not simply an artifact of ignoring event order.
+
+Monthly user paths must occur within a UTC calendar month; overall user paths may span months. Complete sessions and session-product units are assigned to the month of their first eligible observed event, including cart removals. Their monthly counts reconcile to the full-period totals, whereas monthly distinct users and qualifying user paths are not additive. The trend does not establish seasonality or a causal explanation for the decline.
+
+[Monthly ordered funnel](reports/tables/08_monthly_ordered_funnel.csv)
+
+### Same-product constraints and cross-session purchase journeys
+
+![Same-product and cross-session journeys](assets/figures/08_product_journeys.png)
+
+A session may contain a view of one product, a cart addition for another and a purchase of a third. The session funnel can qualify without any one product completing the same path. Comparing session rates and session-product rates directly cannot quantify this difference, because the denominators are not interchangeable. Stage 08 separately counts sessions containing at least one qualifying same-product path.
+
+| Ordering rule | Complete sessions | Sessions with a same-product path | Complete sessions without one |
+|:--|--:|--:|--:|
+| Presence | 106,517 | 84,276 (79.12%) | 22,241 |
+| Relaxed | 100,939 | 75,062 (74.36%) | 25,877 |
+| Strict | 100,909 | 74,988 (74.31%) | 25,921 |
+
+Of the 100,909 sessions completing a strict sequence, **25,921 (25.69%)** do not contain any product that completes all three stages strictly within that session. The remaining 74,988 sessions contain at least one qualifying same-product path. The result demonstrates why the product constraint matters independently of the chronological constraint.
+
+The cross-session analysis groups session-eligible events by `(user_id, product_id)` across the full observation period. It identifies 10,156,318 user-product units, of which 6,899,143 contain a view and 1,225,886 contain a purchase. It then distinguishes qualifying journeys that can be completed in a single observed session from those requiring activity across more than one session.
+
+| Ordering rule | Complete user-product journeys | Same-session path exists | Cross-session required | Cross-session share of full |
+|:--|--:|--:|--:|--:|
+| Presence | 454,242 | 183,643 | 270,599 | 59.57% |
+| Relaxed | 315,666 | 140,432 | 175,234 | 55.51% |
+| Strict | 315,318 | 140,222 | 175,096 | 55.53% |
+
+The strict user-product conversion rate is 4.57% of viewed user-product units, compared with 6.58% under presence and 4.58% under the inclusive rule. Of the 315,318 complete strict user-product journeys, **175,096 (55.53%)** have no qualifying same-session path and therefore require more than one observed session. This is a conservative count: the 140,222 user-product units with a same-session path may also contain other cross-session paths. The unit is a user-product pair, not a buyer, order or cart. Events without valid session identifiers are excluded from this particular comparison.
+
+The findings demonstrate that same-session conversion misses substantial observed longitudinal product activity. They do not prove that earlier cart additions persisted across sessions, nor do they identify the abandoned carts later recovered. That requires matching cart and purchase activity with explicit follow-up windows.
+
+[Same-product sessions](reports/tables/08_same_product_sessions.csv) · [Cross-session journeys](reports/tables/08_cross_session_journeys.csv) · [Product journeys figure](assets/figures/08_product_journeys.png)
+
+### Session duration sensitivity
+
+![Session duration and ordered conversion](assets/figures/08_session_duration_conversion.png)
+
+| Observed duration | Eligible sessions | Viewed sessions | Strict completed sessions | Strict conversion |
+|:--|--:|--:|--:|--:|
+| 0 seconds | 2,910,244 | 2,820,828 | 0 | 0.00% |
+| (0, 60] seconds | 379,276 | 319,799 | 159 | 0.05% |
+| (1, 5] minutes | 457,734 | 406,075 | 9,790 | 2.41% |
+| (5, 15] minutes | 331,401 | 298,659 | 25,785 | 8.63% |
+| (15, 30] minutes | 169,114 | 158,221 | 23,140 | 14.63% |
+| Over 30 minutes | 288,503 | 277,419 | 42,035 | 15.15% |
+
+Strict conversion rises sharply with observed duration. Sessions longer than 15 minutes represent only 10.09% of the eligible session population but contain 65,175 strict completions (64.59% of all strict completed sessions). Sessions with zero observed duration cannot contain a strictly increasing three-event sequence; the three full inclusive paths in that group do not establish chronological order.
+
+Longer observed durations give more opportunity to record sequential events, and duration itself is measured after all observed session activity. The association should not be interpreted as proof that extending visits would increase conversion, nor as a pre-purchase prediction feature. Unusually long source sessions and finite observation boundaries remain relevant limitations.
+
+[Session duration](reports/tables/08_session_duration.csv) · [Duration conversion figure](assets/figures/08_session_duration_conversion.png)
+
+### Ordered funnel validation
+
+All **437 validation checks** in the stage 08 report pass with zero reported differences. The independent report reconciliation matches every stage 07 count across all 18 grain-period combinations (three overall and 15 monthly), and checks the 162 funnel-step rows, 72 purchase-path classifications, duration-band sums and same-product/cross-session partitions. Strict counts are nested within inclusive counts, and inclusive counts within presence counts.
+
+| Reconciled measure | Expected | Observed |
+|:--|--:|--:|
+| User-eligible raw events | 20,692,840 | 20,692,840 |
+| User-eligible distinct records | 19,583,742 | 19,583,742 |
+| Session-eligible raw events | 20,688,242 | 20,688,242 |
+| Session-eligible distinct records | 19,579,657 | 19,579,657 |
+| Eligible sessions | 4,536,272 | 4,536,272 |
+| Eligible session-product units | 13,844,437 | 13,844,437 |
+| Zero-duration sessions | 2,910,244 | 2,910,244 |
+| Invalid nesting / input records | 0 | 0 |
+| Failed validation checks | 0 | 0 |
+
+These checks support internal consistency of the observed populations and definitions; they do not establish tracking completeness, causal effects or verified orders.
+
+[Validation report](reports/tables/08_validation.csv)
+
+### Ordered conversion findings and next analytical questions
+
+| Finding | Next analytical question |
+|:--|:--|
+| Strict chronology removes 23.60% of complete presence-based session-product paths | Which products or categories show the greatest gap between presence and ordered conversion? |
+| 88.90% of viewed session-product units lack a qualifying later cart event | Which high-reach products have unusually weak ordered view-to-cart conversion? |
+| 25.69% of strict complete sessions lack a strict same-product path | How do mixed-product journeys affect product performance metrics? |
+| 55.53% of strict full user-product units require multiple observed sessions | What share of carted user-product units is purchased later, and within which follow-up windows? |
+| November remains the strongest month under strict ordering | Does the subsequent decline reflect product mix or changes in within-product conversion? |
+
+A useful next step is cart abandonment and recovery analysis with product-level matching and explicit observation windows. This would connect the single-session drop-off and cross-session journey findings without labeling every incomplete observed path as a permanently lost purchase.
 
 ## Business questions
 
@@ -947,6 +1136,7 @@ The source has an event-level grain. A single user can be associated with multip
 | User | `user_id` | Unique users, returning behavior and retention |
 | Session | `(user_id, user_session)` with eligible observed activity | Session engagement and purchase presence |
 | Session-product | `(user_id, user_session, product_id)` | Product-specific purchase paths |
+| User-product | `(user_id, product_id)` using session-eligible events | Longitudinal same-product journeys and cross-session requirement |
 | Product | `product_id` | Product performance and demand |
 | Cohort | First observed period of activity | Retention and repeat behavior over time |
 
@@ -967,7 +1157,7 @@ The diagram represents the intended ordered funnel, not measured results. Cart r
 
 Stage 07 establishes the nested presence-based baseline without requiring the temporal arrows shown above. A qualifying stage requires all previous funnel event types to be present in the same analytical unit; it does not require the events to occur in that order. The separate purchase presence rate includes purchases outside the nested funnel.
 
-An ordered session funnel requires a qualifying cart event after a view and a qualifying purchase after that cart event, all within the same session. A product-level funnel also requires the same product identifier at each stage. Events with equal timestamps need an explicit tie-handling rule because the source does not establish their order. The strict definition will require `view_time < cart_time < purchase_time`; an inclusive definition allowing equal timestamps will be used to assess sensitivity rather than to claim the actual order.
+An ordered session funnel requires a qualifying cart event after a view and a qualifying purchase after that cart event, all within the same session. A product-level funnel also requires the same product identifier at each stage. Events with equal timestamps need an explicit tie-handling rule because the source does not establish their order. Stage 08 uses `view_time < cart_time < purchase_time` for the strict definition; its inclusive definition allows equal timestamps to assess sensitivity rather than to claim the actual order. The qualifying sequence may use any events satisfying the conditions, not just the first event of each type.
 
 ### Metric definitions
 
@@ -1005,10 +1195,13 @@ The following definitions establish the denominators and scope for the reported 
 | Purchase outside complete funnel | Purchasing units missing at least one of view or cart, divided by all purchasing units | User / session / session-product |
 | Cart without purchase rate | Units with cart and no purchase divided by all units with cart | User / session / session-product |
 | Session-product start month | UTC calendar month of the first observed eligible event for the specific user-session-product triple | Session-product |
-| View-to-cart rate | Sessions with a qualifying view followed by a cart event divided by sessions with a qualifying view | Ordered session |
-| Cart-to-purchase rate | Sessions completing the ordered view-cart-purchase path divided by sessions reaching its cart stage | Ordered session |
-| Overall funnel conversion | Sessions completing the ordered path divided by sessions entering it | Ordered session |
-| Cart-to-purchase drop-off | Sessions reaching the ordered cart stage without a qualifying subsequent purchase divided by sessions reaching that stage | Ordered session |
+| Ordered view-to-cart rate | Units with a qualifying ordered view-cart pair divided by viewed units, under the stated rule | User / session / session-product |
+| Ordered cart-to-purchase rate | Units with a qualifying complete ordered path divided by units reaching the corresponding ordered cart stage | User / session / session-product |
+| Ordered overall funnel conversion | Units completing the ordered path divided by viewed units | User / session / session-product |
+| Ordered cart-to-purchase drop-off | Units reaching the ordered cart stage without a qualifying subsequent purchase divided by units reaching that stage | User / session / session-product |
+| Tie-sensitive full stage | Inclusive full-stage units minus strict full-stage units | User / session / session-product |
+| Same-product share of full sessions | Complete sessions with at least one same-product full path divided by full sessions under the same ordering rule | Session |
+| Cross-session-required share | Complete user-product units without any qualifying same-session product path divided by all full user-product units under the same rule | User-product |
 | Cart abandonment proxy | Sessions with a cart addition but no observed purchase in that session divided by sessions with a cart addition; no ordering or same-product requirement | Session |
 | Time to purchase | Elapsed time between the specified qualifying event and subsequent purchase | Ordered session / product |
 | Repeat purchase rate | Users purchasing in at least two distinct sessions divided by observed buyers | User |
@@ -1029,7 +1222,9 @@ Session purchase rate and overall funnel conversion answer different questions. 
 - Summed purchase-event prices can be reported as recorded purchase-event value, but they are not independently verified revenue, order value, profit or net sales.
 - Brand and category-code coverage is incomplete at 57.68% and 1.71% of raw event rows, respectively. Missing labels should not silently exclude otherwise eligible events.
 - Session labels are not universally unique to one user. Session-level calculations must use the composite user-session key and account for sessions spanning monthly files.
-- Identical records and equal timestamps do not establish true event multiplicity or a unique order of actions. Results that depend on these assumptions require sensitivity analysis.
+- Identical records and equal timestamps do not establish true event multiplicity or a unique order of actions. Stage 08 compares strict and inclusive chronology, but strict recorded timestamps still do not identify a verified order or basket.
+- Ordered paths use the available observation window without a maximum time gap or removal-based termination. Same-product paths can span multiple sessions in the user-product analysis; the cross-session-required measure excludes events with invalid session identifiers and does not enumerate every possible cross-session path.
+- A session-product path is a qualifying sequence for a product, not a reconstruction of cart quantity or inventory, and a cross-session path is not a directly matched cart-recovery transaction.
 - Temporal activity is measured in UTC, not customer-local time. Differences in peak hours do not establish a sequence of actions by the same individual or a causal marketing opportunity.
 - Purchase-presence groups are defined over the complete observed session. Engagement measures computed after the session are descriptive, not features available before a purchase occurs.
 - Differences between user segments or products are observational associations. They do not establish that a specific interface change, price or marketing intervention caused conversion.
@@ -1103,6 +1298,9 @@ This diagram illustrates logical analytical relationships, not separate source t
 | [07_conversion_funnel.sql](sql/07_conversion_funnel.sql) | Aggregate presence flags and event counts by user, session and session-product using conditional aggregation | Prepared event and session Parquet | Multi-grain event-presence summaries |
 | [07_analyze_conversion_funnel.py](scripts/07_analyze_conversion_funnel.py) | Hash-partition eligible events, construct nested stages, calculate conversion and drop-off rates, compare monthly results and reconcile exact combinations | Stage 03/04 Parquet and reports, stage 06 reports + stage 07 SQL | [Funnel summary](reports/tables/07_funnel_summary.csv) · [Monthly funnel](reports/tables/07_monthly_funnel.csv) · [Validation](reports/tables/07_validation.csv) |
 | [07_plot_conversion_funnel.py](scripts/07_plot_conversion_funnel.py) | Visualize multi-grain funnels, monthly conversion, purchase groups and stage losses | Stage 07 CSV reports | Four conversion-analysis figures |
+| [08_ordered_funnel.sql](sql/08_ordered_funnel.sql) | Use per-unit timestamp bounds and all qualifying cart events to find strict and inclusive sequences | Hash-partitioned eligible event histories | Ordered unit flags |
+| [08_analyze_ordered_funnel.py](scripts/08_analyze_ordered_funnel.py) | Compare chronology rules, classify purchase paths, measure same-product and cross-session paths and reconcile the stage 07 baseline | Stage 03/04 Parquet and validation reports, stage 07 baseline and validation + stage 08 SQL | [Ordered funnel summary](reports/tables/08_ordered_funnel_summary.csv) · [Cross-session journeys](reports/tables/08_cross_session_journeys.csv) · [Validation](reports/tables/08_validation.csv) |
+| [08_plot_ordered_funnel.py](scripts/08_plot_ordered_funnel.py) | Compare ordered conversion, timestamp sensitivity, product journeys and session duration | Stage 08 CSV reports | Six ordered-funnel figures |
 
 ### Stage 01 — Data understanding output files
 
@@ -1226,6 +1424,28 @@ The analysis runner generates seven CSV reports and the plotting script generate
 | [07_purchase_paths.png](assets/figures/07_purchase_paths.png) | Complete and incomplete event-presence combinations among purchasing units |
 | [07_funnel_dropoff.png](assets/figures/07_funnel_dropoff.png) | Conditional drop-off at the two funnel transitions |
 
+### Stage 08 — Ordered funnel output files
+
+The analysis runner generates nine CSV reports; the plotting script generates six PNG figures. The reported five-month execution passes all 437 validation checks.
+
+| Report or figure | Contents |
+|:--|:--|
+| [08_ordered_funnel_summary.csv](reports/tables/08_ordered_funnel_summary.csv) | Three overall grain summaries with presence, inclusive and strict stages, conversion and drop-off rates |
+| [08_monthly_ordered_funnel.csv](reports/tables/08_monthly_ordered_funnel.csv) | 15 grain-month rows across the five observed months |
+| [08_ordered_funnel_steps.csv](reports/tables/08_ordered_funnel_steps.csv) | 162 grain-period-rule-stage rows with counts, rates and drop-off |
+| [08_purchase_paths.csv](reports/tables/08_purchase_paths.csv) | 72 mutually exclusive purchase-path rows |
+| [08_cross_session_journeys.csv](reports/tables/08_cross_session_journeys.csv) | Three user-product journey comparisons, separating same-session paths from cross-session-required units |
+| [08_same_product_sessions.csv](reports/tables/08_same_product_sessions.csv) | Three comparisons of full sessions with and without a qualifying same-product path |
+| [08_session_duration.csv](reports/tables/08_session_duration.csv) | Six duration bands with ordered stage and conversion metrics |
+| [08_metric_definitions.csv](reports/tables/08_metric_definitions.csv) | 18 definitions and scope notes |
+| [08_validation.csv](reports/tables/08_validation.csv) | 437 reconciliation, nesting and partition checks |
+| [08_ordered_funnel_comparison.png](assets/figures/08_ordered_funnel_comparison.png) | Presence, inclusive and strict conversion at the two transitions and overall |
+| [08_monthly_ordered_conversion.png](assets/figures/08_monthly_ordered_conversion.png) | Monthly overall conversion by ordering rule |
+| [08_purchase_path_ordering.png](assets/figures/08_purchase_path_ordering.png) | Mutually exclusive purchase-path groups by grain |
+| [08_timestamp_sensitivity.png](assets/figures/08_timestamp_sensitivity.png) | Strict, tie-sensitive and presence-only stage populations |
+| [08_product_journeys.png](assets/figures/08_product_journeys.png) | Same-product session paths and cross-session-required user-product journeys |
+| [08_session_duration_conversion.png](assets/figures/08_session_duration_conversion.png) | Session counts and conversion by observed duration |
+
 ## Run locally
 
 ### 1. Download the source files
@@ -1318,7 +1538,13 @@ Run [scripts/07_analyze_conversion_funnel.py](scripts/07_analyze_conversion_funn
 
 The default configuration limits DuckDB memory to 4 GB and uses four worker threads and 16 hash partitions. All eligible events for a user remain in the same partition so sessions and session-product histories are not split across partitions. Keep sufficient free disk space for temporary Parquet partitions and DuckDB spill files. The runner aggregates exact presence combinations rather than exporting millions of individual keys.
 
-Review [07_validation.csv](reports/tables/07_validation.csv) before proceeding. The reported five-month run passes all 179 checks. Then run [scripts/07_plot_conversion_funnel.py](scripts/07_plot_conversion_funnel.py) to generate the four PNG figures from the CSV reports. Neither script requires command-line arguments. The resulting baseline is input to stage 08, where chronological event order will be considered.
+Review [07_validation.csv](reports/tables/07_validation.csv) before proceeding. The reported five-month run passes all 179 checks. Then run [scripts/07_plot_conversion_funnel.py](scripts/07_plot_conversion_funnel.py) to generate the four PNG figures from the CSV reports. Neither script requires command-line arguments. The resulting baseline is input to stage 08, where chronological event order is considered.
+
+### 11. Analyze ordered conversion and generate figures
+
+Run [scripts/08_analyze_ordered_funnel.py](scripts/08_analyze_ordered_funnel.py) in PyCharm after successful stages 03, 04 and 07. The runner requires the prepared event and session Parquet files, the three prior validation reports and the overall and monthly stage 07 funnel reports. It executes [sql/08_ordered_funnel.sql](sql/08_ordered_funnel.sql) on 16 user-hash partitions so all observed events for a user remain together. The default configuration uses a 4 GB DuckDB memory limit and four worker threads. Keep sufficient free space for temporary partition and spill files; the source and prepared datasets remain unchanged.
+
+Review [08_validation.csv](reports/tables/08_validation.csv) before interpreting the results. The reported run passes all 437 checks. Then run [scripts/08_plot_ordered_funnel.py](scripts/08_plot_ordered_funnel.py) to generate the six PNG figures from the aggregate reports. No standalone SQL execution, command-line arguments or additional libraries are required.
 
 ## Repository structure
 
@@ -1330,7 +1556,7 @@ Review [07_validation.csv](reports/tables/07_validation.csv) before proceeding. 
 | `sql/` | Reproducible DuckDB inspection and analysis queries |
 | `reports/tables/` | Generated CSV summaries and analysis tables |
 | `reports/notes/` | Metric definitions and analysis notes |
-| `assets/figures/` | Data quality, event preparation, session features, product KPIs, event-behavior and conversion-funnel figures |
+| `assets/figures/` | Data quality, event preparation, session features, product KPIs, event-behavior, presence-based and ordered conversion-funnel figures |
 | `powerbi/` | Reserved for Power BI reports |
 | `requirements.txt` | Python project dependencies |
 | `.gitignore` | Rules for excluding local source data and development artifacts |

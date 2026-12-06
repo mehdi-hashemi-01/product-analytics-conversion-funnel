@@ -1,0 +1,19 @@
+metric,definition
+Population,"Same eligible events, grains and period definitions as stage 07."
+User,Overall across all observed months; monthly by UTC event month. User-level paths may span sessions and products.
+Session,User-session pair across files; month of first eligible event. Products may differ between stages.
+Session-Product,"User-session-product triple; month of first eligible event for that triple, including removal."
+Presence,"View, then joint view and cart presence, then joint presence of view, cart and purchase; no ordering."
+Strict,Existence of view_time < cart_time < purchase_time in the analytical unit. Strict cart requires view_time < cart_time.
+Relaxed,"Existence of view_time <= cart_time <= purchase_time. Ties are allowed only as sensitivity, not verified order."
+Tie-sensitive,Relaxed unit count minus strict unit count. At least one tie is necessary for any qualifying relaxed path.
+Presence-only,All required event types present but no qualifying inclusive chronological path.
+Funnel rates,View-to-cart uses views; cart-to-purchase uses the method's qualifying cart units; overall conversion uses views.
+Purchase paths,"Mutually exclusive categories among all purchasing units, including those outside the nested funnel."
+Same-product sessions,Number of sessions with at least one matching session-product path; not number of session-product units.
+Cross-session required,"User-product full path in session-eligible events, with no qualifying same-session product path under the same method. Strict is evidence of a multi-session sequence; presence and relaxed are weaker."
+Cross-session limits,"Only valid session labels, all observed months; not a count of orders or all cross-session paths. Same-session-capable units may also contain cross-session paths."
+Duration,Last minus first eligible observed session timestamp; 0 sec does not establish a bounce. Descriptive associations only.
+Duplicates,Prepared identical records are not expanded. Unit flags ignore multiplicity; raw event volume preserves it.
+Other limits,"No order IDs, checkout event or inventory reconstruction. Removal does not terminate a path. Window boundaries may censor journeys. No maximum time gap is imposed."
+Zero denominator,Undefined rates are blank in CSV exports.
