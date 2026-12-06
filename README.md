@@ -9,7 +9,7 @@
 ![DuckDB](https://img.shields.io/badge/DuckDB-SQL-FFF000?logo=duckdb&logoColor=black)
 ![Matplotlib](https://img.shields.io/badge/Matplotlib-Visualization-11557C)
 [![Dataset](https://img.shields.io/badge/Dataset-REES46-087E8B)](https://rees46.com/en/datasets)
-![Status](https://img.shields.io/badge/Analysis-Step_06_Completed-25665B)
+![Status](https://img.shields.io/badge/Analysis-Step_07_Completed-25665B)
 
 [Overview](#overview) · [Results](#results) · [Business questions](#business-questions) · [Definitions and limitations](#definitions-and-limitations) · [Dataset](#dataset) · [Script guide](#script-guide) · [Run locally](#run-locally)
 
@@ -33,11 +33,13 @@ Session feature engineering brings the eligible events together into **4,536,272
 
 The event-behavior analysis extends this work to the entire user-eligible population: **1,639,358 active users**, of whom **110,518 (6.74%)** have a recorded purchase. Activity is highest in November, drops sharply in December and recovers in January and February without returning to November's purchase-event intensity. Views and cart activity peak at 19:00 UTC, whereas purchase-event activity peaks at 11:00 UTC. Purchase sessions contain substantially more recorded activity, and 62.42% also contain a cart removal.
 
-The results below are based on the stage 02, 03, 04 and 06 exports. All **142 stage 06 validation checks** pass, and daily, monthly, hourly and weekday-hour event counts reconcile exactly. Stage 05 KPI calculations are part of the workflow; its dedicated exports were not available for this revision, so daily and monthly active-user metrics and stickiness are not reproduced here. Ordered conversion funnels, product-specific paths and retention remain separate analyses.
+The conversion funnel adds a comparison across three analytical grains: user, session and session-product. Of the 4,281,001 sessions with a product view, **788,439** also contain a cart addition and **106,517** contain all three funnel event types, giving a **2.49% session-level presence-based conversion rate**. The equivalent rates are 6.56% at user grain and 2.22% at session-product grain. November has the highest monthly overall funnel conversion at all three grains. A particularly important finding is that 85.49% of purchasing session-product units lack at least one of the other two funnel event types within the same unit.
+
+The results below are based on the stage 02, 03, 04, 06 and 07 exports. All **142 stage 06 checks** and **179 stage 07 checks** pass, with exact count reconciliation. Stage 07 also supplies monthly active-user counts and monthly user purchase rates; the dedicated stage 05 exports were not available, so DAU, stickiness and its validation results are not reproduced. The current funnel measures joint event presence, not a confirmed chronological sequence. Strict and relaxed ordered funnels, cross-session product journeys and retention remain separate analyses.
 
 ## Results
 
-The quality assessment, event preparation, session feature engineering and event-behavior analysis cover all five monthly source files. The table summarizes the observed data, validated analytical datasets and the main behavioral findings. Raw activity and distinct prepared records are reported separately throughout.
+The quality assessment, event preparation, session feature engineering, event-behavior analysis and multi-grain conversion funnel cover all five monthly source files. The table summarizes the observed data, validated analytical datasets and the main behavioral and conversion findings. Raw activity and distinct prepared records are reported separately throughout.
 
 | Business question | Result | Detail |
 |:--|:--|:--|
@@ -68,6 +70,13 @@ The quality assessment, event preparation, session feature engineering and event
 | How does activity differ in purchase sessions? | **27.70 raw events per session** versus 3.74 in sessions without a recorded purchase. | [Session behavior](reports/tables/06_session_behavior.csv) |
 | Is cart removal necessarily associated with no purchase? | **62.42%** of purchase sessions contain a removal, versus 8.84% of non-purchase sessions. | [Session behavior](reports/tables/06_session_behavior.csv) |
 | Do the temporal and behavioral summaries reconcile? | **142 of 142 checks passed**, with zero reported differences. | [Event behavior validation](reports/tables/06_validation.csv) |
+| How many session-product units are represented? | **13,844,437 distinct user-session-product triples** over the eligible session population. | [Funnel summary](reports/tables/07_funnel_summary.csv) |
+| What is the overall presence-based conversion rate? | **6.56%** at user grain, **2.49%** at session grain and **2.22%** at session-product grain, relative to each view population. | [Funnel summary](reports/tables/07_funnel_summary.csv) · [Funnel steps](reports/tables/07_funnel_steps.csv) |
+| Where does the session funnel lose the most units? | **3,492,562 viewed sessions** lack cart presence; 681,922 sessions with both view and cart lack purchase presence (86.49% of that stage). | [Funnel steps](reports/tables/07_funnel_steps.csv) |
+| Which month has the strongest overall funnel conversion? | **November 2019**, with 8.30% user, 2.81% session and 2.51% session-product conversion. | [Monthly funnel](reports/tables/07_monthly_funnel.csv) |
+| How many purchasing session-product units lie outside the full presence funnel? | **1,091,109 of 1,276,291 (85.49%)** lack view, cart or both in the same unit. | [Purchase paths](reports/tables/07_purchase_paths.csv) |
+| How often does a carted product have no purchase recorded within the same session? | **4,211,289 of 4,838,868 carted session-product units (87.03%)**; not confirmed abandonment. | [Funnel summary](reports/tables/07_funnel_summary.csv) |
+| Does the multi-grain funnel reconcile? | **179 of 179 checks passed**, with zero reported differences. | [Funnel validation](reports/tables/07_validation.csv) |
 
 ### Source coverage and initial inspection
 
@@ -106,7 +115,7 @@ All records contain one of the four recognized event labels. Product views accou
 
 [Event type counts](reports/tables/03_event_type_counts.csv)
 
-Raw event frequencies do not describe conversion on their own. A user can view the same product several times, add multiple products to a cart or generate several purchase events in one session. The main conversion analysis will therefore use session-level and ordered-path denominators, supported by user-level and product-level comparisons.
+Raw event frequencies do not describe conversion on their own. A user can view the same product several times, add multiple products to a cart or generate several purchase events in one session. The conversion analysis therefore uses nested presence-based denominators at user, session and session-product grain, with chronological ordering handled separately in stage 08.
 
 ### Data quality assessment
 
@@ -530,7 +539,7 @@ All 156 checks pass. Counts reconcile exactly; four purchase-value checks have a
 
 ### Product KPI baseline
 
-Stage 05 separates user-level and session-level KPIs. Active users and buyers are counted from eligible events, including the otherwise valid events without a session label. Session metrics use the validated session dataset. The following overall values can be established from the reviewed stage 04 and 06 reports; the dedicated stage 05 exports are not included in this revision.
+Stage 05 separates user-level and session-level KPIs. Active users and buyers are counted from eligible events, including the otherwise valid events without a session label. Session metrics use the validated session dataset. The following overall values can be established from the reviewed stage 04, 06 and 07 reports; the dedicated stage 05 exports are not included in this revision.
 
 | KPI | Overall result | Population |
 |:--|--:|:--|
@@ -549,9 +558,19 @@ Stage 05 separates user-level and session-level KPIs. Active users and buyers ar
 
 The 207-user difference between the two user populations reflects users not represented by an eligible session. The user purchase rate is measured over the full five-month window; it should not be interpreted as a daily or session conversion rate. The higher user-level rate is consistent with users having multiple opportunities to purchase over the observation period.
 
-The stage 05 workflow also calculates daily active users (DAU), monthly active users (MAU), average DAU and DAU/MAU stickiness. Those series, their figures and the stage 05 validation results are not reproduced until the corresponding exports are reviewed. Overall distinct users cannot be reconstructed by summing daily or monthly distinct counts.
+The stage 05 workflow also calculates daily active users (DAU), monthly active users (MAU), average DAU and DAU/MAU stickiness. The monthly user population in stage 07 independently supplies MAU and the monthly purchase-presence measures:
 
-[Event summary](reports/tables/06_event_summary.csv) · [Session summary](reports/tables/04_session_summary.csv)
+| Event month | Monthly active users | Users with purchase | User purchase rate |
+|:--|--:|--:|--:|
+| October 2019 | 399,664 | 25,762 | 6.45% |
+| November 2019 | 368,232 | 31,524 | 8.56% |
+| December 2019 | 370,154 | 25,613 | 6.92% |
+| January 2020 | 410,073 | 28,220 | 6.88% |
+| February 2020 | 391,055 | 25,759 | 6.59% |
+
+Mean MAU across the five months is 387,836. November has the highest monthly user purchase rate despite having the smallest monthly active-user population. These rates are not funnel completion rates. The five monthly user counts sum to 1,939,178 user-month observations, not 1,939,178 unique people; the overall distinct user count remains 1,639,358. DAU, average DAU, stickiness, the dedicated stage 05 figures and its validation results are still not reproduced because their exports were not supplied.
+
+[Event summary](reports/tables/06_event_summary.csv) · [Session summary](reports/tables/04_session_summary.csv) · [Monthly funnel](reports/tables/07_monthly_funnel.csv)
 
 ### Event behavior analysis
 
@@ -719,7 +738,175 @@ The checks establish consistency across the reported populations and aggregation
 | Cart-removal frequency is sensitive to identical records | How robust are cart-behavior conclusions to the raw and distinct counting conventions? |
 | Some purchase sessions lack earlier recorded stages | How much do closed, open, ordered and same-product funnel definitions differ? |
 
-The next stage is **07 — Conversion Funnel Analysis**. It will compare nested event-presence stages at user, session and session-product grain. Stage 08 will then enforce event ordering and examine timestamp ties. This separation keeps the initial conversion baseline distinct from verified chronological paths.
+Stage 07 addresses the first and last questions by comparing nested event-presence stages at user, session and session-product grain. Stage 08 will enforce event ordering and examine timestamp ties. This separation keeps the presence-based baseline distinct from verified chronological paths.
+
+### Conversion funnel analysis
+
+I use a nested presence-based funnel as a baseline before imposing chronological order. Each eligible analytical unit enters the first stage if a view is present. It reaches the second stage only if a view and cart addition are both present, and reaches the final stage only if all three event types are present. This prevents unrelated purchase-only units from inflating the closed funnel's completion count.
+
+| Analytical grain | Key | Scope and month attribution |
+|:--|:--|:--|
+| User | `user_id` | All user-eligible events; monthly measures use the events occurring in that UTC calendar month |
+| Session | `(user_id, user_session)` | Complete eligible observed session, assigned to its first observed UTC event month |
+| Session-product | `(user_id, user_session, product_id)` | Complete observed history of a specified product within a session, assigned to that triple's first observed UTC event month |
+
+At user grain, the events can belong to different sessions and products. At session grain, different products can still account for different funnel stages. Only session-product grain requires the same product in the same session. None of the three requires that the view occurs before the cart addition or the purchase.
+
+The analysis builds event-presence flags, including cart removal as a separate fourth flag. Each distinct key belongs to exactly one of the 15 nonempty combinations of the four event types. Counts use the eligible key once; weighted raw and distinct event volumes are retained for reconciliation. Identical event copies therefore do not increase the presence-based stage counts.
+
+[Metric definitions](reports/tables/07_metric_definitions.csv) · [Event combinations](reports/tables/07_event_combinations.csv)
+
+### Multi-grain funnel performance
+
+![Conversion funnel by analytical grain](assets/figures/07_funnel_comparison.png)
+
+| Stage or metric | User | Session | Session-product |
+|:--|--:|--:|--:|
+| Eligible units | 1,639,358 | 4,536,272 | 13,844,437 |
+| View | 1,597,754 | 4,281,001 | 8,324,479 |
+| View + cart | 358,026 | 788,439 | 1,247,779 |
+| View + cart + purchase | 104,757 | 106,517 | 185,182 |
+| View-to-cart rate | 22.41% | 18.42% | 14.99% |
+| Cart-to-purchase rate | 29.26% | 13.51% | 14.84% |
+| **Overall funnel conversion** | 6.56% | 2.49% | 2.22% |
+| View-to-cart drop-off | 77.59% | 81.58% | 85.01% |
+| Cart-to-purchase drop-off | 70.74% | 86.49% | 85.16% |
+
+The full-period user funnel completes for 104,757 of 1,597,754 viewed users. The session funnel completes for 106,517 of 4,281,001 viewed sessions. The session-product funnel completes for 185,182 of 8,324,479 viewed session-product units.
+
+The user conversion rate is around 2.64 times the session rate. A longer observation window at user grain allows events from separate sessions and products to satisfy the presence conditions. This difference is descriptive, not an estimate of the causal effect of longer engagement. The 2.22% session-product conversion rate imposes a same-product constraint, but also has a different denominator. It should not be subtracted from the session rate to estimate the exact number of sessions converting on different products.
+
+There are 13,844,437 observed session-product units, not 13,844,437 distinct products or customers; each eligible session contributes one unit for each distinct observed product. Their event volumes reconcile to the same 20,688,242 raw events and 19,579,657 distinct records as the session population.
+
+[Overall funnel](reports/tables/07_funnel_summary.csv) · [Funnel steps](reports/tables/07_funnel_steps.csv)
+
+### Funnel drop-off and optimization priorities
+
+![Where units leave the presence-based funnel](assets/figures/07_funnel_dropoff.png)
+
+| Analytical grain | View-to-cart loss (share of view stage) | Cart-to-purchase loss (share of view + cart stage) |
+|:--|--:|--:|
+| User | 1,239,728 (77.59%) | 253,269 (70.74%) |
+| Session | 3,492,562 (81.58%) | 681,922 (86.49%) |
+| Session-Product | 7,076,700 (85.01%) | 1,062,597 (85.16%) |
+
+The largest absolute loss occurs at the first transition for every analytical grain. In the session funnel alone, 3,492,562 viewed sessions have no cart event, compared with 681,922 sessions containing both view and cart but no purchase. The conditional loss rate at the second step is higher (86.49% versus 81.58%) because the two loss counts are divided by different preceding stage populations.
+
+The product-specific funnel has substantial loss at both transitions: 85.01% of viewed session-product units lack a cart addition and 85.16% of units with both view and cart lack a purchase. These are useful starting points for examining product pages, pricing, availability and the purchase experience. The source does not establish which of these factors causes the loss.
+
+A drop-off here is an absence of recorded event presence in the defined unit and observation window, not proof that the customer abandoned a chronological journey.
+
+[Funnel steps](reports/tables/07_funnel_steps.csv)
+
+### Monthly conversion performance
+
+![Monthly conversion funnel performance](assets/figures/07_monthly_conversion.png)
+
+| Month | User | Session | Session-product |
+|:--|--:|--:|--:|
+| October 2019 | 6.16% | 2.53% | 2.26% |
+| November 2019 | 8.30% | 2.81% | 2.51% |
+| December 2019 | 6.62% | 2.47% | 2.20% |
+| January 2020 | 6.61% | 2.40% | 2.15% |
+| February 2020 | 6.33% | 2.24% | 1.99% |
+
+November has the highest overall conversion for each grain, consistent with the earlier purchase-event and session-activity findings. Between November and February, the user rate falls by 1.98 percentage points (23.82% relative), the session rate by 0.57 percentage points (20.35% relative), and the session-product rate by 0.52 percentage points (20.72% relative).
+
+The overall rate is the product of the two conditional stage rates (expressed as proportions):
+
+```text
+Overall conversion = (N(view AND cart) / N(view))
+                   × (N(view AND cart AND purchase) / N(view AND cart))
+```
+
+October-to-November results show that the stronger cart-to-purchase transition outweighed the weaker view-to-cart transition at all three grains. Both transitions then deteriorate between November and February.
+
+| Grain | View-to-cart (October → November) | Cart-to-purchase (October → November) | View-to-cart change (November → February) | Cart-to-purchase change (November → February) |
+|:--|:--|:--|--:|--:|
+| User | 31.74% → 23.69% | 19.42% → 35.05% | -3.04 pp | -4.42 pp |
+| Session | 23.14% → 18.99% | 10.93% → 14.78% | -2.30 pp | -1.38 pp |
+| Session-Product | 17.55% → 15.42% | 12.90% → 16.24% | -1.54 pp | -1.94 pp |
+
+This decomposition explains the arithmetic of the changes, not their underlying cause. Promotional activity, changes in product mix, seasonality or tracking differences have not been independently established.
+
+Monthly session and session-product counts can be added to reconcile with their corresponding overall totals because each unit is assigned to one first-observed month. Monthly user counts cannot be added to obtain distinct users across the full observation period. In addition, the month of a session-product unit need not be the same as the month assigned to its containing session. These rates compare different analytical windows and should not be treated as identically attributed event-month cohorts.
+
+[Monthly funnel](reports/tables/07_monthly_funnel.csv)
+
+### Purchase presence inside and outside the funnel
+
+![Purchase presence inside and outside the funnel](assets/figures/07_purchase_paths.png)
+
+| Event presence among units with purchase | User | Session | Session-product |
+|:--|--:|--:|--:|
+| View + Cart + Purchase | 104,757 (94.79%) | 106,517 (68.45%) | 185,182 (14.51%) |
+| View + Purchase (no cart) | 449 (0.41%) | 9,888 (6.35%) | 55,953 (4.38%) |
+| Cart + Purchase (no view) | 4,850 (4.39%) | 19,767 (12.70%) | 442,397 (34.66%) |
+| Purchase (no view or cart) | 462 (0.42%) | 19,445 (12.50%) | 592,759 (46.44%) |
+
+The four groups are mutually exclusive within each purchasing population, ignoring the separate cart-removal flag. They describe event combinations, not chronological paths. The most striking result is that 94.79% of observed buyers contain all three event types at user grain, compared with 68.45% of purchase sessions and only 14.51% of purchasing session-product units.
+
+In total, **1,091,109 of 1,276,291 purchasing session-product units (85.49%)** lack a view, a cart addition or both in the same session for that product. For 592,759 such units (46.44% of purchasing session-product units), neither view nor cart presence is observed. These results motivate an analysis of earlier sessions, repeated purchases, cart persistence and the coverage of event logging. The present data do not establish which explanation applies to each unit.
+
+The closed funnel therefore captures only a subset of the observed purchasing population. Purchase presence is reported alongside it rather than treating purchases outside the full funnel as invalid observations.
+
+| Metric | User | Session | Session-product |
+|:--|--:|--:|--:|
+| Units with purchase | 110,518 | 155,617 | 1,276,291 |
+| Purchase presence rate (all eligible units) | 6.74% | 3.43% | 9.22% |
+| Complete funnel conversion (view units) | 6.56% | 2.49% | 2.22% |
+| Purchases outside complete presence funnel | 5,761 | 49,100 | 1,091,109 |
+
+The 9.22% session-product purchase presence rate is not a visitor conversion rate. Its denominator includes every session-product unit with eligible activity, including product units with no observed view. By contrast, the 2.22% complete-funnel rate uses only viewed session-product units as its denominator.
+
+[Purchase paths](reports/tables/07_purchase_paths.csv) · [Funnel summary](reports/tables/07_funnel_summary.csv)
+
+### Cart-without-purchase baseline
+
+| Metric | User | Session | Session-product |
+|:--|--:|--:|--:|
+| Units with cart | 398,308 | 985,813 | 4,838,868 |
+| Units with cart and purchase | 109,607 | 126,284 | 627,579 |
+| Cart without purchase | 288,701 | 859,529 | 4,211,289 |
+| Cart without purchase rate | 72.48% | 87.19% | 87.03% |
+
+There are 4,211,289 session-product units with a cart addition but no purchase of that product recorded within the same session. At session grain, 859,529 of 985,813 sessions with cart activity have no recorded purchase, matching the earlier stage 04 result. At user grain the proxy is lower (72.48%) because purchases elsewhere in the observed user history can qualify.
+
+The cart-without-purchase proxy uses all cart units, not only those that also contain a view. It differs from the second-stage drop-off of the closed funnel. Neither metric confirms that a cart was abandoned: the customer may purchase in a later session, or the relevant follow-up may lie outside the five-month observation window. A later analysis will distinguish product-level cart activity, removal and subsequent qualifying purchase.
+
+[Funnel summary](reports/tables/07_funnel_summary.csv)
+
+### Funnel validation
+
+All **179 validation checks** in the stage 07 report pass with zero reported differences. In addition, the three overall and 15 monthly grain-period summaries reconcile independently to the exact event combinations, funnel steps and mutually exclusive purchase groups. The session population matches the previous session exports; the session-product population reconciles to the sum of distinct products per eligible session.
+
+| Reconciled measure | Expected | Observed |
+|:--|--:|--:|
+| Eligible users | 1,639,358 | 1,639,358 |
+| Eligible sessions | 4,536,272 | 4,536,272 |
+| Session-product units | 13,844,437 | 13,844,437 |
+| User-eligible raw events | 20,692,840 | 20,692,840 |
+| User-eligible distinct records | 19,583,742 | 19,583,742 |
+| Session-eligible raw events | 20,688,242 | 20,688,242 |
+| Session-eligible distinct records | 19,579,657 | 19,579,657 |
+| Invalid input records | 0 | 0 |
+| Failed validation checks | 0 | 0 |
+
+All stage counts are nested within each grain-period population, and the reported conversion rates use their stated denominators. The purchase groups partition the purchasing population exactly. This establishes consistency across the observed exports; it does not prove a specific event order or eliminate incomplete tracking and observation-window limitations.
+
+[Validation report](reports/tables/07_validation.csv)
+
+### Conversion findings and next analytical questions
+
+| Finding | Next analytical question |
+|:--|:--|
+| 85.01% of viewed session-product units lack cart presence | Which high-traffic products or categories have weak view-to-cart conversion? |
+| 86.49% of sessions reaching the presence-based cart stage lack purchase presence | Where do same-product chronological journeys stop, and how much cart activity later converts? |
+| November's strongest conversion is explained arithmetically by the second stage | How do product mix and within-product conversion contribute to changes over time? |
+| 85.49% of purchasing session-product units lie outside the complete presence funnel | Do earlier sessions contain qualifying views or cart additions for the purchased product? |
+| 4.21 million carted session-product units have no recorded purchase in the same session | How do cart removal, later purchases and follow-up windows affect abandonment estimates? |
+
+The next stage is **08 — Ordered Funnel Analysis**. It will compare strict and relaxed chronological definitions, evaluate timestamp ties, and measure how much the presence-based baseline changes once event order and same-product constraints are enforced.
 
 ## Business questions
 
@@ -778,6 +965,8 @@ flowchart TD
 
 The diagram represents the intended ordered funnel, not measured results. Cart removals can occur before a subsequent addition or purchase, so they are not necessarily terminal events.
 
+Stage 07 establishes the nested presence-based baseline without requiring the temporal arrows shown above. A qualifying stage requires all previous funnel event types to be present in the same analytical unit; it does not require the events to occur in that order. The separate purchase presence rate includes purchases outside the nested funnel.
+
 An ordered session funnel requires a qualifying cart event after a view and a qualifying purchase after that cart event, all within the same session. A product-level funnel also requires the same product identifier at each stage. Events with equal timestamps need an explicit tie-handling rule because the source does not establish their order. The strict definition will require `view_time < cart_time < purchase_time`; an inclusive definition allowing equal timestamps will be used to assess sensitivity rather than to claim the actual order.
 
 ### Metric definitions
@@ -808,6 +997,14 @@ The following definitions establish the denominators and scope for the reported 
 | Session purchase rate | Sessions with at least one purchase event divided by all eligible sessions | Session |
 | Event presence rate | Sessions containing the specified event type divided by all eligible sessions | Session |
 | Recorded purchase-event value | Sum of eligible purchase-event prices multiplied by `event_multiplicity`; compare with unweighted record value | Event |
+| Presence-based view-to-cart rate | Units with both view and cart divided by units with view | User / session / session-product |
+| Presence-based cart-to-purchase rate | Units with view, cart and purchase divided by units with both view and cart | User / session / session-product |
+| Presence-based overall funnel conversion | Units with all three funnel event types divided by units with view | User / session / session-product |
+| Presence-based stage drop-off | Previous-stage units minus next-stage units, divided by previous-stage units | User / session / session-product |
+| Purchase presence rate | Units with any purchase divided by all eligible units at the specified grain | User / session / session-product |
+| Purchase outside complete funnel | Purchasing units missing at least one of view or cart, divided by all purchasing units | User / session / session-product |
+| Cart without purchase rate | Units with cart and no purchase divided by all units with cart | User / session / session-product |
+| Session-product start month | UTC calendar month of the first observed eligible event for the specific user-session-product triple | Session-product |
 | View-to-cart rate | Sessions with a qualifying view followed by a cart event divided by sessions with a qualifying view | Ordered session |
 | Cart-to-purchase rate | Sessions completing the ordered view-cart-purchase path divided by sessions reaching its cart stage | Ordered session |
 | Overall funnel conversion | Sessions completing the ordered path divided by sessions entering it | Ordered session |
@@ -824,7 +1021,9 @@ Session purchase rate and overall funnel conversion answer different questions. 
 - The observation period is finite. A user's first recorded event is not necessarily their first visit, and a user with no later activity is not necessarily lost.
 - Some sessions may begin before or end after the observed data window. Apparent cart abandonment and retention must therefore be interpreted within the available follow-up period.
 - Observed duration measures the span of recorded eligible events, not active time or a verified visit length. Source session identifiers can span long periods; zero duration is not a bounce-rate measure. Inactivity-based session definitions warrant sensitivity testing.
-- Monthly session statistics use the first observed eligible event month, while monthly event statistics use the event month. Monthly distinct user totals cannot be summed to obtain the overall distinct user count.
+- Monthly session statistics use the first observed eligible session event month, while monthly event and user statistics use the event month. Monthly session-product statistics use the first observed month of the triple, which can differ from its containing session month. Monthly distinct user totals cannot be summed to obtain the overall distinct user count.
+- Presence-based funnels establish co-occurrence, not event chronology. User- and session-level stages may concern different products, while session-product stages require the same product. The counts and rates have different populations and must not be interpreted as interchangeable measures of conversion.
+- Purchases or cart activity without an observed earlier stage do not necessarily imply incorrect tracking, a skipped step or abandonment. Earlier interactions may fall outside the observation unit or data window.
 - The source does not identify a separate checkout step, payment errors, acquisition channels, device types or experimental assignments.
 - The dataset does not contain a verified order ID. Multiple purchase events should not be counted as separate orders without supporting evidence.
 - Summed purchase-event prices can be reported as recorded purchase-event value, but they are not independently verified revenue, order value, profit or net sales.
@@ -901,6 +1100,9 @@ This diagram illustrates logical analytical relationships, not separate source t
 | [06_event_behavior.sql](sql/06_event_behavior.sql) | Aggregate weighted and distinct events by time, calculate reach and compare session groups | Prepared event and session Parquet | Event, temporal and session-behavior summaries |
 | [06_analyze_event_behavior.py](scripts/06_analyze_event_behavior.py) | Execute DuckDB behavioral queries, normalize by calendar days and reconcile event counts | Stage 03 and 04 Parquet and validation reports + stage 06 SQL | [Event summary](reports/tables/06_event_summary.csv) · [Session behavior](reports/tables/06_session_behavior.csv) · [Validation](reports/tables/06_validation.csv) |
 | [06_plot_event_behavior.py](scripts/06_plot_event_behavior.py) | Compare event mix, seven-day trends, hourly heatmaps, reach and identical-record sensitivity | Stage 06 CSV reports | Five behavioral-analysis figures |
+| [07_conversion_funnel.sql](sql/07_conversion_funnel.sql) | Aggregate presence flags and event counts by user, session and session-product using conditional aggregation | Prepared event and session Parquet | Multi-grain event-presence summaries |
+| [07_analyze_conversion_funnel.py](scripts/07_analyze_conversion_funnel.py) | Hash-partition eligible events, construct nested stages, calculate conversion and drop-off rates, compare monthly results and reconcile exact combinations | Stage 03/04 Parquet and reports, stage 06 reports + stage 07 SQL | [Funnel summary](reports/tables/07_funnel_summary.csv) · [Monthly funnel](reports/tables/07_monthly_funnel.csv) · [Validation](reports/tables/07_validation.csv) |
+| [07_plot_conversion_funnel.py](scripts/07_plot_conversion_funnel.py) | Visualize multi-grain funnels, monthly conversion, purchase groups and stage losses | Stage 07 CSV reports | Four conversion-analysis figures |
 
 ### Stage 01 — Data understanding output files
 
@@ -1006,6 +1208,24 @@ The analysis runner exports eight CSV reports, and the plotting script produces 
 | [06_behavioral_reach.png](assets/figures/06_behavioral_reach.png) | User and session reach; event presence by purchase group |
 | [06_event_count_sensitivity.png](assets/figures/06_event_count_sensitivity.png) | Extra identical-record rates by event type |
 
+### Stage 07 — Conversion funnel output files
+
+The analysis runner generates seven CSV reports and the plotting script generates four PNG figures. The reported five-month execution passes all 179 validation checks.
+
+| Report or figure | Contents |
+|:--|:--|
+| [07_funnel_summary.csv](reports/tables/07_funnel_summary.csv) | Three overall grain summaries, stage populations, presence, conversion, drop-off and cart-without-purchase metrics |
+| [07_monthly_funnel.csv](reports/tables/07_monthly_funnel.csv) | 15 grain-month rows covering five months and three analytical grains |
+| [07_funnel_steps.csv](reports/tables/07_funnel_steps.csv) | 54 stage rows, including counts and proportions relative to the preceding stage, eligible population and view population |
+| [07_event_combinations.csv](reports/tables/07_event_combinations.csv) | 270 exact presence-combination rows, including zero-count combinations |
+| [07_purchase_paths.csv](reports/tables/07_purchase_paths.csv) | 72 mutually exclusive purchase-combination rows across grains and periods |
+| [07_metric_definitions.csv](reports/tables/07_metric_definitions.csv) | 11 definitions and scope notes |
+| [07_validation.csv](reports/tables/07_validation.csv) | 179 reconciliation and bounds checks |
+| [07_funnel_comparison.png](assets/figures/07_funnel_comparison.png) | Overall nested funnel comparison normalized to each view population |
+| [07_monthly_conversion.png](assets/figures/07_monthly_conversion.png) | Monthly view-to-cart, cart-to-purchase and overall conversion rates |
+| [07_purchase_paths.png](assets/figures/07_purchase_paths.png) | Complete and incomplete event-presence combinations among purchasing units |
+| [07_funnel_dropoff.png](assets/figures/07_funnel_dropoff.png) | Conditional drop-off at the two funnel transitions |
+
 ## Run locally
 
 ### 1. Download the source files
@@ -1090,7 +1310,15 @@ Run [scripts/06_analyze_event_behavior.py](scripts/06_analyze_event_behavior.py)
 
 Then run [scripts/06_plot_event_behavior.py](scripts/06_plot_event_behavior.py) to generate the five PNG figures in `assets/figures/`. The plotting script uses the CSV reports rather than rereading the complete event dataset. Both Python scripts can be run directly in PyCharm without command-line arguments or a standalone SQL client.
 
-The next analysis uses the same validated event and session populations to construct nested conversion funnels. The original source files and prepared datasets remain unchanged.
+Stage 07 uses the same validated event and session populations to construct nested conversion funnels. The original source files and prepared datasets remain unchanged.
+
+### 10. Analyze the conversion funnel and generate figures
+
+Run [scripts/07_analyze_conversion_funnel.py](scripts/07_analyze_conversion_funnel.py) in PyCharm. The runner requires the stage 03 and 04 prepared Parquet datasets, successful stage 03, 04 and 06 validation reports, and the corresponding preparation, session, event-presence and stage 06 summary reports. It executes [sql/07_conversion_funnel.sql](sql/07_conversion_funnel.sql).
+
+The default configuration limits DuckDB memory to 4 GB and uses four worker threads and 16 hash partitions. All eligible events for a user remain in the same partition so sessions and session-product histories are not split across partitions. Keep sufficient free disk space for temporary Parquet partitions and DuckDB spill files. The runner aggregates exact presence combinations rather than exporting millions of individual keys.
+
+Review [07_validation.csv](reports/tables/07_validation.csv) before proceeding. The reported five-month run passes all 179 checks. Then run [scripts/07_plot_conversion_funnel.py](scripts/07_plot_conversion_funnel.py) to generate the four PNG figures from the CSV reports. Neither script requires command-line arguments. The resulting baseline is input to stage 08, where chronological event order will be considered.
 
 ## Repository structure
 
@@ -1102,7 +1330,7 @@ The next analysis uses the same validated event and session populations to const
 | `sql/` | Reproducible DuckDB inspection and analysis queries |
 | `reports/tables/` | Generated CSV summaries and analysis tables |
 | `reports/notes/` | Metric definitions and analysis notes |
-| `assets/figures/` | Data quality, event preparation, session features, product KPIs and event-behavior figures |
+| `assets/figures/` | Data quality, event preparation, session features, product KPIs, event-behavior and conversion-funnel figures |
 | `powerbi/` | Reserved for Power BI reports |
 | `requirements.txt` | Python project dependencies |
 | `.gitignore` | Rules for excluding local source data and development artifacts |
