@@ -1,0 +1,13 @@
+scope,period,candidate_units,observed_recovered_units,no_recovery_observed_units,purchase_after_gap_units,removal_units,observed_recovery_pct,no_observed_recovery_pct
+No later same-session purchase,Overall,4212463,640026,3572437,0,972430,15.193629,84.806371
+No later same-session purchase,2019-10,857813,131251,726562,0,196509,15.300654,84.699346
+No later same-session purchase,2019-11,965374,167082,798292,0,227550,17.307489,82.692511
+No later same-session purchase,2019-12,683074,105693,577381,0,162191,15.473141,84.526859
+No later same-session purchase,2020-01,848305,132595,715710,0,199225,15.630581,84.369419
+No later same-session purchase,2020-02,857897,103405,754492,0,186955,12.053312,87.946688
+No same-session purchase presence,Overall,4211289,639737,3571552,0,972251,15.191002,84.808998
+No same-session purchase presence,2019-10,857661,131197,726464,0,196481,15.297070,84.702930
+No same-session purchase presence,2019-11,965151,167005,798146,0,227495,17.303510,82.696490
+No same-session purchase presence,2019-12,682944,105667,577277,0,162152,15.472279,84.527721
+No same-session purchase presence,2020-01,848159,132538,715621,0,199193,15.626551,84.373449
+No same-session purchase presence,2020-02,857374,103330,754044,0,186930,12.051917,87.948083

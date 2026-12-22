@@ -1,0 +1,3 @@
+removal_group,cart_units,same_session_complete_units,candidate_units,observed_recovered_units,complete_7d_followup_units,recovered_7d_units,same_session_completion_pct,observed_recovery_pct,recovery_7d_pct
+Removal before completion,1024994,52564,972430,48566,909171,34139,5.128225,4.994293,3.754959
+No such observed removal,3813874,573841,3240033,591460,3074504,455514,15.046145,18.254752,14.815853

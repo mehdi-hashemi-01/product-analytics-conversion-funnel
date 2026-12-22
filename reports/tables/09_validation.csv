@@ -1,0 +1,827 @@
+check_name,expected,actual,difference,status
+invalid_input_records,0,0,0,PASS
+unexpected_grain_period,0,0,0,PASS
+Session|Overall|stage08_eligible_units,4536272,4536272,0,PASS
+Session|Overall|stage08_raw_events,20688242,20688242,0,PASS
+Session|Overall|stage08_distinct_records,19579657,19579657,0,PASS
+Session|Overall|stage08_view_units,4281001,4281001,0,PASS
+Session|Overall|stage08_remove_units,484259,484259,0,PASS
+Session|Overall|stage08_purchase_units,155617,155617,0,PASS
+Session|Overall|stage08_cart_units,985813,985813,0,PASS
+Session|Overall|stage08_cart_purchase_units,126284,126284,0,PASS
+Session|Overall|stage08_cart_without_purchase,859529,859529,0,PASS
+Session|Overall|cart_status_partition,985813,985813,0,PASS
+Session|Overall|relaxed_partition,125459,125459,0,PASS
+Session|Overall|strict_full_bound,0,0,0,PASS
+Session|Overall|relaxed_full_bound,0,0,0,PASS
+Session|2019-10|stage08_eligible_units,873984,873984,0,PASS
+Session|2019-10|stage08_raw_events,4318946,4318946,0,PASS
+Session|2019-10|stage08_distinct_records,4085442,4085442,0,PASS
+Session|2019-10|stage08_view_units,826293,826293,0,PASS
+Session|2019-10|stage08_remove_units,92412,92412,0,PASS
+Session|2019-10|stage08_purchase_units,29743,29743,0,PASS
+Session|2019-10|stage08_cart_units,228529,228529,0,PASS
+Session|2019-10|stage08_cart_purchase_units,24605,24605,0,PASS
+Session|2019-10|stage08_cart_without_purchase,203924,203924,0,PASS
+Session|2019-10|cart_status_partition,228529,228529,0,PASS
+Session|2019-10|relaxed_partition,24437,24437,0,PASS
+Session|2019-10|strict_full_bound,0,0,0,PASS
+Session|2019-10|relaxed_full_bound,0,0,0,PASS
+Session|2019-11|stage08_eligible_units,940165,940165,0,PASS
+Session|2019-11|stage08_raw_events,4590621,4590621,0,PASS
+Session|2019-11|stage08_distinct_records,4348538,4348538,0,PASS
+Session|2019-11|stage08_view_units,881910,881910,0,PASS
+Session|2019-11|stage08_remove_units,111357,111357,0,PASS
+Session|2019-11|stage08_purchase_units,36269,36269,0,PASS
+Session|2019-11|stage08_cart_units,212102,212102,0,PASS
+Session|2019-11|stage08_cart_purchase_units,29213,29213,0,PASS
+Session|2019-11|stage08_cart_without_purchase,182889,182889,0,PASS
+Session|2019-11|cart_status_partition,212102,212102,0,PASS
+Session|2019-11|relaxed_partition,29023,29023,0,PASS
+Session|2019-11|strict_full_bound,0,0,0,PASS
+Session|2019-11|relaxed_full_bound,0,0,0,PASS
+Session|2019-12|stage08_eligible_units,837539,837539,0,PASS
+Session|2019-12|stage08_raw_events,3490153,3490153,0,PASS
+Session|2019-12|stage08_distinct_records,3310550,3310550,0,PASS
+Session|2019-12|stage08_view_units,792314,792314,0,PASS
+Session|2019-12|stage08_remove_units,84003,84003,0,PASS
+Session|2019-12|stage08_purchase_units,28629,28629,0,PASS
+Session|2019-12|stage08_cart_units,164493,164493,0,PASS
+Session|2019-12|stage08_cart_purchase_units,23348,23348,0,PASS
+Session|2019-12|stage08_cart_without_purchase,141145,141145,0,PASS
+Session|2019-12|cart_status_partition,164493,164493,0,PASS
+Session|2019-12|relaxed_partition,23218,23218,0,PASS
+Session|2019-12|strict_full_bound,0,0,0,PASS
+Session|2019-12|relaxed_full_bound,0,0,0,PASS
+Session|2020-01|stage08_eligible_units,963271,963271,0,PASS
+Session|2020-01|stage08_raw_events,4219907,4219907,0,PASS
+Session|2020-01|stage08_distinct_records,3998075,3998075,0,PASS
+Session|2020-01|stage08_view_units,911022,911022,0,PASS
+Session|2020-01|stage08_remove_units,101034,101034,0,PASS
+Session|2020-01|stage08_purchase_units,32098,32098,0,PASS
+Session|2020-01|stage08_cart_units,195555,195555,0,PASS
+Session|2020-01|stage08_cart_purchase_units,26023,26023,0,PASS
+Session|2020-01|stage08_cart_without_purchase,169532,169532,0,PASS
+Session|2020-01|cart_status_partition,195555,195555,0,PASS
+Session|2020-01|relaxed_partition,25846,25846,0,PASS
+Session|2020-01|strict_full_bound,0,0,0,PASS
+Session|2020-01|relaxed_full_bound,0,0,0,PASS
+Session|2020-02|stage08_eligible_units,921313,921313,0,PASS
+Session|2020-02|stage08_raw_events,4068615,4068615,0,PASS
+Session|2020-02|stage08_distinct_records,3837052,3837052,0,PASS
+Session|2020-02|stage08_view_units,869462,869462,0,PASS
+Session|2020-02|stage08_remove_units,95453,95453,0,PASS
+Session|2020-02|stage08_purchase_units,28878,28878,0,PASS
+Session|2020-02|stage08_cart_units,185134,185134,0,PASS
+Session|2020-02|stage08_cart_purchase_units,23095,23095,0,PASS
+Session|2020-02|stage08_cart_without_purchase,162039,162039,0,PASS
+Session|2020-02|cart_status_partition,185134,185134,0,PASS
+Session|2020-02|relaxed_partition,22935,22935,0,PASS
+Session|2020-02|strict_full_bound,0,0,0,PASS
+Session|2020-02|relaxed_full_bound,0,0,0,PASS
+Session-Product|Overall|stage08_eligible_units,13844437,13844437,0,PASS
+Session-Product|Overall|stage08_raw_events,20688242,20688242,0,PASS
+Session-Product|Overall|stage08_distinct_records,19579657,19579657,0,PASS
+Session-Product|Overall|stage08_view_units,8324479,8324479,0,PASS
+Session-Product|Overall|stage08_remove_units,2611903,2611903,0,PASS
+Session-Product|Overall|stage08_purchase_units,1276291,1276291,0,PASS
+Session-Product|Overall|stage08_cart_units,4838868,4838868,0,PASS
+Session-Product|Overall|stage08_cart_purchase_units,627579,627579,0,PASS
+Session-Product|Overall|stage08_cart_without_purchase,4211289,4211289,0,PASS
+Session-Product|Overall|cart_status_partition,4838868,4838868,0,PASS
+Session-Product|Overall|relaxed_partition,626465,626465,0,PASS
+Session-Product|Overall|strict_full_bound,0,0,0,PASS
+Session-Product|Overall|relaxed_full_bound,0,0,0,PASS
+Session-Product|2019-10|stage08_eligible_units,2676610,2676610,0,PASS
+Session-Product|2019-10|stage08_raw_events,4127535,4127535,0,PASS
+Session-Product|2019-10|stage08_distinct_records,3911389,3911389,0,PASS
+Session-Product|2019-10|stage08_view_units,1608836,1608836,0,PASS
+Session-Product|2019-10|stage08_remove_units,511070,511070,0,PASS
+Session-Product|2019-10|stage08_purchase_units,245716,245716,0,PASS
+Session-Product|2019-10|stage08_cart_units,983113,983113,0,PASS
+Session-Product|2019-10|stage08_cart_purchase_units,124901,124901,0,PASS
+Session-Product|2019-10|stage08_cart_without_purchase,858212,858212,0,PASS
+Session-Product|2019-10|cart_status_partition,983113,983113,0,PASS
+Session-Product|2019-10|relaxed_partition,124710,124710,0,PASS
+Session-Product|2019-10|strict_full_bound,0,0,0,PASS
+Session-Product|2019-10|relaxed_full_bound,0,0,0,PASS
+Session-Product|2019-11|stage08_eligible_units,3095958,3095958,0,PASS
+Session-Product|2019-11|stage08_raw_events,4639510,4639510,0,PASS
+Session-Product|2019-11|stage08_distinct_records,4392316,4392316,0,PASS
+Session-Product|2019-11|stage08_view_units,1785901,1785901,0,PASS
+Session-Product|2019-11|stage08_remove_units,614386,614386,0,PASS
+Session-Product|2019-11|stage08_purchase_units,320217,320217,0,PASS
+Session-Product|2019-11|stage08_cart_units,1119105,1119105,0,PASS
+Session-Product|2019-11|stage08_cart_purchase_units,153674,153674,0,PASS
+Session-Product|2019-11|stage08_cart_without_purchase,965431,965431,0,PASS
+Session-Product|2019-11|cart_status_partition,1119105,1119105,0,PASS
+Session-Product|2019-11|relaxed_partition,153348,153348,0,PASS
+Session-Product|2019-11|strict_full_bound,0,0,0,PASS
+Session-Product|2019-11|relaxed_full_bound,0,0,0,PASS
+Session-Product|2019-12|stage08_eligible_units,2389856,2389856,0,PASS
+Session-Product|2019-12|stage08_raw_events,3530789,3530789,0,PASS
+Session-Product|2019-12|stage08_distinct_records,3347702,3347702,0,PASS
+Session-Product|2019-12|stage08_view_units,1489476,1489476,0,PASS
+Session-Product|2019-12|stage08_remove_units,435545,435545,0,PASS
+Session-Product|2019-12|stage08_purchase_units,211744,211744,0,PASS
+Session-Product|2019-12|stage08_cart_units,790546,790546,0,PASS
+Session-Product|2019-12|stage08_cart_purchase_units,107532,107532,0,PASS
+Session-Product|2019-12|stage08_cart_without_purchase,683014,683014,0,PASS
+Session-Product|2019-12|cart_status_partition,790546,790546,0,PASS
+Session-Product|2019-12|relaxed_partition,107376,107376,0,PASS
+Session-Product|2019-12|strict_full_bound,0,0,0,PASS
+Session-Product|2019-12|relaxed_full_bound,0,0,0,PASS
+Session-Product|2020-01|stage08_eligible_units,2879201,2879201,0,PASS
+Session-Product|2020-01|stage08_raw_events,4262116,4262116,0,PASS
+Session-Product|2020-01|stage08_distinct_records,4037502,4037502,0,PASS
+Session-Product|2020-01|stage08_view_units,1761626,1761626,0,PASS
+Session-Product|2020-01|stage08_remove_units,530769,530769,0,PASS
+Session-Product|2020-01|stage08_purchase_units,261164,261164,0,PASS
+Session-Product|2020-01|stage08_cart_units,977122,977122,0,PASS
+Session-Product|2020-01|stage08_cart_purchase_units,128442,128442,0,PASS
+Session-Product|2020-01|stage08_cart_without_purchase,848680,848680,0,PASS
+Session-Product|2020-01|cart_status_partition,977122,977122,0,PASS
+Session-Product|2020-01|relaxed_partition,128143,128143,0,PASS
+Session-Product|2020-01|strict_full_bound,0,0,0,PASS
+Session-Product|2020-01|relaxed_full_bound,0,0,0,PASS
+Session-Product|2020-02|stage08_eligible_units,2802812,2802812,0,PASS
+Session-Product|2020-02|stage08_raw_events,4128292,4128292,0,PASS
+Session-Product|2020-02|stage08_distinct_records,3890748,3890748,0,PASS
+Session-Product|2020-02|stage08_view_units,1678640,1678640,0,PASS
+Session-Product|2020-02|stage08_remove_units,520133,520133,0,PASS
+Session-Product|2020-02|stage08_purchase_units,237450,237450,0,PASS
+Session-Product|2020-02|stage08_cart_units,968982,968982,0,PASS
+Session-Product|2020-02|stage08_cart_purchase_units,113030,113030,0,PASS
+Session-Product|2020-02|stage08_cart_without_purchase,855952,855952,0,PASS
+Session-Product|2020-02|cart_status_partition,968982,968982,0,PASS
+Session-Product|2020-02|relaxed_partition,112888,112888,0,PASS
+Session-Product|2020-02|strict_full_bound,0,0,0,PASS
+Session-Product|2020-02|relaxed_full_bound,0,0,0,PASS
+Session|monthly_sum_eligible_units,4536272,4536272,0,PASS
+Session|monthly_sum_raw_events,20688242,20688242,0,PASS
+Session|monthly_sum_distinct_records,19579657,19579657,0,PASS
+Session|monthly_sum_view_units,4281001,4281001,0,PASS
+Session|monthly_sum_remove_units,484259,484259,0,PASS
+Session|monthly_sum_purchase_units,155617,155617,0,PASS
+Session|monthly_sum_cart_units,985813,985813,0,PASS
+Session|monthly_sum_cart_purchase_units,126284,126284,0,PASS
+Session|monthly_sum_cart_without_purchase,859529,859529,0,PASS
+Session|monthly_sum_strict_cart_purchase,125452,125452,0,PASS
+Session|monthly_sum_relaxed_cart_purchase,125459,125459,0,PASS
+Session|monthly_sum_tie_only_units,7,7,0,PASS
+Session|monthly_sum_prior_purchase_only_units,825,825,0,PASS
+Session|monthly_sum_strict_noncompletion_units,860361,860361,0,PASS
+Session-Product|monthly_sum_eligible_units,13844437,13844437,0,PASS
+Session-Product|monthly_sum_raw_events,20688242,20688242,0,PASS
+Session-Product|monthly_sum_distinct_records,19579657,19579657,0,PASS
+Session-Product|monthly_sum_view_units,8324479,8324479,0,PASS
+Session-Product|monthly_sum_remove_units,2611903,2611903,0,PASS
+Session-Product|monthly_sum_purchase_units,1276291,1276291,0,PASS
+Session-Product|monthly_sum_cart_units,4838868,4838868,0,PASS
+Session-Product|monthly_sum_cart_purchase_units,627579,627579,0,PASS
+Session-Product|monthly_sum_cart_without_purchase,4211289,4211289,0,PASS
+Session-Product|monthly_sum_strict_cart_purchase,626405,626405,0,PASS
+Session-Product|monthly_sum_relaxed_cart_purchase,626465,626465,0,PASS
+Session-Product|monthly_sum_tie_only_units,60,60,0,PASS
+Session-Product|monthly_sum_prior_purchase_only_units,1114,1114,0,PASS
+Session-Product|monthly_sum_strict_noncompletion_units,4212463,4212463,0,PASS
+coverage_raw_events,20688242,20688242,0,PASS
+session_product_bridge_raw_events,20688242,20688242,0,PASS
+coverage_distinct_records,19579657,19579657,0,PASS
+session_product_bridge_distinct_records,19579657,19579657,0,PASS
+cart_anchor_count,4838868,4838868,0,PASS
+same_session_match_count,626405,626405,0,PASS
+invalid_cart_anchor_matches,0,0,0,PASS
+unexpected_scope_period,0,0,0,PASS
+unexpected_scope_period_window_label,0,0,0,PASS
+No later same-session purchase|candidate_baseline,4212463,4212463,0,PASS
+No later same-session purchase|monthly_sum_candidate_units,4212463,4212463,0,PASS
+No later same-session purchase|monthly_sum_observed_recovered_units,640026,640026,0,PASS
+No later same-session purchase|monthly_sum_no_recovery_observed_units,3572437,3572437,0,PASS
+No later same-session purchase|monthly_sum_purchase_after_gap_units,0,0,0,PASS
+No later same-session purchase|monthly_sum_removal_units,972430,972430,0,PASS
+No later same-session purchase|Overall|observed_status_partition,4212463,4212463,0,PASS
+No later same-session purchase|Overall|gap_purchase_subset,0,0,0,PASS
+No later same-session purchase|Overall|removal_bound,0,0,0,PASS
+No later same-session purchase|Overall|1 hour|candidate_count,4212463,4212463,0,PASS
+No later same-session purchase|Overall|1 hour|followup_partition,4212463,4212463,0,PASS
+No later same-session purchase|Overall|1 hour|complete_outcome_partition,4212040,4212040,0,PASS
+No later same-session purchase|Overall|1 hour|incomplete_recovery_bound,0,0,0,PASS
+No later same-session purchase|Overall|1 hour|observed_recovery_bound,0,0,0,PASS
+No later same-session purchase|Overall|1 hour|complete_followup_monotonic,0,0,0,PASS
+No later same-session purchase|Overall|1 hour|known_recovery_monotonic,0,0,0,PASS
+No later same-session purchase|Overall|1 hour|common_30d_denominator,3241858,3241858,0,PASS
+No later same-session purchase|Overall|1 hour|common_30d_recovery_bound,0,0,0,PASS
+No later same-session purchase|Overall|1 hour|common_30d_monotonic,0,0,0,PASS
+No later same-session purchase|Overall|24 hours|candidate_count,4212463,4212463,0,PASS
+No later same-session purchase|Overall|24 hours|followup_partition,4212463,4212463,0,PASS
+No later same-session purchase|Overall|24 hours|complete_outcome_partition,4177009,4177009,0,PASS
+No later same-session purchase|Overall|24 hours|incomplete_recovery_bound,0,0,0,PASS
+No later same-session purchase|Overall|24 hours|observed_recovery_bound,0,0,0,PASS
+No later same-session purchase|Overall|24 hours|complete_followup_monotonic,0,0,0,PASS
+No later same-session purchase|Overall|24 hours|known_recovery_monotonic,0,0,0,PASS
+No later same-session purchase|Overall|24 hours|common_30d_denominator,3241858,3241858,0,PASS
+No later same-session purchase|Overall|24 hours|common_30d_recovery_bound,0,0,0,PASS
+No later same-session purchase|Overall|24 hours|common_30d_monotonic,0,0,0,PASS
+No later same-session purchase|Overall|7 days|candidate_count,4212463,4212463,0,PASS
+No later same-session purchase|Overall|7 days|followup_partition,4212463,4212463,0,PASS
+No later same-session purchase|Overall|7 days|complete_outcome_partition,3983675,3983675,0,PASS
+No later same-session purchase|Overall|7 days|incomplete_recovery_bound,0,0,0,PASS
+No later same-session purchase|Overall|7 days|observed_recovery_bound,0,0,0,PASS
+No later same-session purchase|Overall|7 days|complete_followup_monotonic,0,0,0,PASS
+No later same-session purchase|Overall|7 days|known_recovery_monotonic,0,0,0,PASS
+No later same-session purchase|Overall|7 days|common_30d_denominator,3241858,3241858,0,PASS
+No later same-session purchase|Overall|7 days|common_30d_recovery_bound,0,0,0,PASS
+No later same-session purchase|Overall|7 days|common_30d_monotonic,0,0,0,PASS
+No later same-session purchase|Overall|30 days|candidate_count,4212463,4212463,0,PASS
+No later same-session purchase|Overall|30 days|followup_partition,4212463,4212463,0,PASS
+No later same-session purchase|Overall|30 days|complete_outcome_partition,3241858,3241858,0,PASS
+No later same-session purchase|Overall|30 days|incomplete_recovery_bound,0,0,0,PASS
+No later same-session purchase|Overall|30 days|observed_recovery_bound,0,0,0,PASS
+No later same-session purchase|Overall|30 days|complete_followup_monotonic,0,0,0,PASS
+No later same-session purchase|Overall|30 days|known_recovery_monotonic,0,0,0,PASS
+No later same-session purchase|Overall|30 days|common_30d_denominator,3241858,3241858,0,PASS
+No later same-session purchase|Overall|30 days|common_30d_recovery_bound,0,0,0,PASS
+No later same-session purchase|Overall|30 days|common_30d_monotonic,0,0,0,PASS
+No later same-session purchase|Overall|30 days|common_30d_final_recovery,498620,498620,0,PASS
+No later same-session purchase|2019-10|observed_status_partition,857813,857813,0,PASS
+No later same-session purchase|2019-10|gap_purchase_subset,0,0,0,PASS
+No later same-session purchase|2019-10|removal_bound,0,0,0,PASS
+No later same-session purchase|2019-10|1 hour|candidate_count,857813,857813,0,PASS
+No later same-session purchase|2019-10|1 hour|followup_partition,857813,857813,0,PASS
+No later same-session purchase|2019-10|1 hour|complete_outcome_partition,857813,857813,0,PASS
+No later same-session purchase|2019-10|1 hour|incomplete_recovery_bound,0,0,0,PASS
+No later same-session purchase|2019-10|1 hour|observed_recovery_bound,0,0,0,PASS
+No later same-session purchase|2019-10|1 hour|complete_followup_monotonic,0,0,0,PASS
+No later same-session purchase|2019-10|1 hour|known_recovery_monotonic,0,0,0,PASS
+No later same-session purchase|2019-10|1 hour|common_30d_denominator,841866,841866,0,PASS
+No later same-session purchase|2019-10|1 hour|common_30d_recovery_bound,0,0,0,PASS
+No later same-session purchase|2019-10|1 hour|common_30d_monotonic,0,0,0,PASS
+No later same-session purchase|2019-10|24 hours|candidate_count,857813,857813,0,PASS
+No later same-session purchase|2019-10|24 hours|followup_partition,857813,857813,0,PASS
+No later same-session purchase|2019-10|24 hours|complete_outcome_partition,856939,856939,0,PASS
+No later same-session purchase|2019-10|24 hours|incomplete_recovery_bound,0,0,0,PASS
+No later same-session purchase|2019-10|24 hours|observed_recovery_bound,0,0,0,PASS
+No later same-session purchase|2019-10|24 hours|complete_followup_monotonic,0,0,0,PASS
+No later same-session purchase|2019-10|24 hours|known_recovery_monotonic,0,0,0,PASS
+No later same-session purchase|2019-10|24 hours|common_30d_denominator,841866,841866,0,PASS
+No later same-session purchase|2019-10|24 hours|common_30d_recovery_bound,0,0,0,PASS
+No later same-session purchase|2019-10|24 hours|common_30d_monotonic,0,0,0,PASS
+No later same-session purchase|2019-10|7 days|candidate_count,857813,857813,0,PASS
+No later same-session purchase|2019-10|7 days|followup_partition,857813,857813,0,PASS
+No later same-session purchase|2019-10|7 days|complete_outcome_partition,853682,853682,0,PASS
+No later same-session purchase|2019-10|7 days|incomplete_recovery_bound,0,0,0,PASS
+No later same-session purchase|2019-10|7 days|observed_recovery_bound,0,0,0,PASS
+No later same-session purchase|2019-10|7 days|complete_followup_monotonic,0,0,0,PASS
+No later same-session purchase|2019-10|7 days|known_recovery_monotonic,0,0,0,PASS
+No later same-session purchase|2019-10|7 days|common_30d_denominator,841866,841866,0,PASS
+No later same-session purchase|2019-10|7 days|common_30d_recovery_bound,0,0,0,PASS
+No later same-session purchase|2019-10|7 days|common_30d_monotonic,0,0,0,PASS
+No later same-session purchase|2019-10|30 days|candidate_count,857813,857813,0,PASS
+No later same-session purchase|2019-10|30 days|followup_partition,857813,857813,0,PASS
+No later same-session purchase|2019-10|30 days|complete_outcome_partition,841866,841866,0,PASS
+No later same-session purchase|2019-10|30 days|incomplete_recovery_bound,0,0,0,PASS
+No later same-session purchase|2019-10|30 days|observed_recovery_bound,0,0,0,PASS
+No later same-session purchase|2019-10|30 days|complete_followup_monotonic,0,0,0,PASS
+No later same-session purchase|2019-10|30 days|known_recovery_monotonic,0,0,0,PASS
+No later same-session purchase|2019-10|30 days|common_30d_denominator,841866,841866,0,PASS
+No later same-session purchase|2019-10|30 days|common_30d_recovery_bound,0,0,0,PASS
+No later same-session purchase|2019-10|30 days|common_30d_monotonic,0,0,0,PASS
+No later same-session purchase|2019-10|30 days|common_30d_final_recovery,118919,118919,0,PASS
+No later same-session purchase|2019-11|observed_status_partition,965374,965374,0,PASS
+No later same-session purchase|2019-11|gap_purchase_subset,0,0,0,PASS
+No later same-session purchase|2019-11|removal_bound,0,0,0,PASS
+No later same-session purchase|2019-11|1 hour|candidate_count,965374,965374,0,PASS
+No later same-session purchase|2019-11|1 hour|followup_partition,965374,965374,0,PASS
+No later same-session purchase|2019-11|1 hour|complete_outcome_partition,965374,965374,0,PASS
+No later same-session purchase|2019-11|1 hour|incomplete_recovery_bound,0,0,0,PASS
+No later same-session purchase|2019-11|1 hour|observed_recovery_bound,0,0,0,PASS
+No later same-session purchase|2019-11|1 hour|complete_followup_monotonic,0,0,0,PASS
+No later same-session purchase|2019-11|1 hour|known_recovery_monotonic,0,0,0,PASS
+No later same-session purchase|2019-11|1 hour|common_30d_denominator,941108,941108,0,PASS
+No later same-session purchase|2019-11|1 hour|common_30d_recovery_bound,0,0,0,PASS
+No later same-session purchase|2019-11|1 hour|common_30d_monotonic,0,0,0,PASS
+No later same-session purchase|2019-11|24 hours|candidate_count,965374,965374,0,PASS
+No later same-session purchase|2019-11|24 hours|followup_partition,965374,965374,0,PASS
+No later same-session purchase|2019-11|24 hours|complete_outcome_partition,963927,963927,0,PASS
+No later same-session purchase|2019-11|24 hours|incomplete_recovery_bound,0,0,0,PASS
+No later same-session purchase|2019-11|24 hours|observed_recovery_bound,0,0,0,PASS
+No later same-session purchase|2019-11|24 hours|complete_followup_monotonic,0,0,0,PASS
+No later same-session purchase|2019-11|24 hours|known_recovery_monotonic,0,0,0,PASS
+No later same-session purchase|2019-11|24 hours|common_30d_denominator,941108,941108,0,PASS
+No later same-session purchase|2019-11|24 hours|common_30d_recovery_bound,0,0,0,PASS
+No later same-session purchase|2019-11|24 hours|common_30d_monotonic,0,0,0,PASS
+No later same-session purchase|2019-11|7 days|candidate_count,965374,965374,0,PASS
+No later same-session purchase|2019-11|7 days|followup_partition,965374,965374,0,PASS
+No later same-session purchase|2019-11|7 days|complete_outcome_partition,959977,959977,0,PASS
+No later same-session purchase|2019-11|7 days|incomplete_recovery_bound,0,0,0,PASS
+No later same-session purchase|2019-11|7 days|observed_recovery_bound,0,0,0,PASS
+No later same-session purchase|2019-11|7 days|complete_followup_monotonic,0,0,0,PASS
+No later same-session purchase|2019-11|7 days|known_recovery_monotonic,0,0,0,PASS
+No later same-session purchase|2019-11|7 days|common_30d_denominator,941108,941108,0,PASS
+No later same-session purchase|2019-11|7 days|common_30d_recovery_bound,0,0,0,PASS
+No later same-session purchase|2019-11|7 days|common_30d_monotonic,0,0,0,PASS
+No later same-session purchase|2019-11|30 days|candidate_count,965374,965374,0,PASS
+No later same-session purchase|2019-11|30 days|followup_partition,965374,965374,0,PASS
+No later same-session purchase|2019-11|30 days|complete_outcome_partition,941108,941108,0,PASS
+No later same-session purchase|2019-11|30 days|incomplete_recovery_bound,0,0,0,PASS
+No later same-session purchase|2019-11|30 days|observed_recovery_bound,0,0,0,PASS
+No later same-session purchase|2019-11|30 days|complete_followup_monotonic,0,0,0,PASS
+No later same-session purchase|2019-11|30 days|known_recovery_monotonic,0,0,0,PASS
+No later same-session purchase|2019-11|30 days|common_30d_denominator,941108,941108,0,PASS
+No later same-session purchase|2019-11|30 days|common_30d_recovery_bound,0,0,0,PASS
+No later same-session purchase|2019-11|30 days|common_30d_monotonic,0,0,0,PASS
+No later same-session purchase|2019-11|30 days|common_30d_final_recovery,156586,156586,0,PASS
+No later same-session purchase|2019-12|observed_status_partition,683074,683074,0,PASS
+No later same-session purchase|2019-12|gap_purchase_subset,0,0,0,PASS
+No later same-session purchase|2019-12|removal_bound,0,0,0,PASS
+No later same-session purchase|2019-12|1 hour|candidate_count,683074,683074,0,PASS
+No later same-session purchase|2019-12|1 hour|followup_partition,683074,683074,0,PASS
+No later same-session purchase|2019-12|1 hour|complete_outcome_partition,683074,683074,0,PASS
+No later same-session purchase|2019-12|1 hour|incomplete_recovery_bound,0,0,0,PASS
+No later same-session purchase|2019-12|1 hour|observed_recovery_bound,0,0,0,PASS
+No later same-session purchase|2019-12|1 hour|complete_followup_monotonic,0,0,0,PASS
+No later same-session purchase|2019-12|1 hour|known_recovery_monotonic,0,0,0,PASS
+No later same-session purchase|2019-12|1 hour|common_30d_denominator,668173,668173,0,PASS
+No later same-session purchase|2019-12|1 hour|common_30d_recovery_bound,0,0,0,PASS
+No later same-session purchase|2019-12|1 hour|common_30d_monotonic,0,0,0,PASS
+No later same-session purchase|2019-12|24 hours|candidate_count,683074,683074,0,PASS
+No later same-session purchase|2019-12|24 hours|followup_partition,683074,683074,0,PASS
+No later same-session purchase|2019-12|24 hours|complete_outcome_partition,681902,681902,0,PASS
+No later same-session purchase|2019-12|24 hours|incomplete_recovery_bound,0,0,0,PASS
+No later same-session purchase|2019-12|24 hours|observed_recovery_bound,0,0,0,PASS
+No later same-session purchase|2019-12|24 hours|complete_followup_monotonic,0,0,0,PASS
+No later same-session purchase|2019-12|24 hours|known_recovery_monotonic,0,0,0,PASS
+No later same-session purchase|2019-12|24 hours|common_30d_denominator,668173,668173,0,PASS
+No later same-session purchase|2019-12|24 hours|common_30d_recovery_bound,0,0,0,PASS
+No later same-session purchase|2019-12|24 hours|common_30d_monotonic,0,0,0,PASS
+No later same-session purchase|2019-12|7 days|candidate_count,683074,683074,0,PASS
+No later same-session purchase|2019-12|7 days|followup_partition,683074,683074,0,PASS
+No later same-session purchase|2019-12|7 days|complete_outcome_partition,679689,679689,0,PASS
+No later same-session purchase|2019-12|7 days|incomplete_recovery_bound,0,0,0,PASS
+No later same-session purchase|2019-12|7 days|observed_recovery_bound,0,0,0,PASS
+No later same-session purchase|2019-12|7 days|complete_followup_monotonic,0,0,0,PASS
+No later same-session purchase|2019-12|7 days|known_recovery_monotonic,0,0,0,PASS
+No later same-session purchase|2019-12|7 days|common_30d_denominator,668173,668173,0,PASS
+No later same-session purchase|2019-12|7 days|common_30d_recovery_bound,0,0,0,PASS
+No later same-session purchase|2019-12|7 days|common_30d_monotonic,0,0,0,PASS
+No later same-session purchase|2019-12|30 days|candidate_count,683074,683074,0,PASS
+No later same-session purchase|2019-12|30 days|followup_partition,683074,683074,0,PASS
+No later same-session purchase|2019-12|30 days|complete_outcome_partition,668173,668173,0,PASS
+No later same-session purchase|2019-12|30 days|incomplete_recovery_bound,0,0,0,PASS
+No later same-session purchase|2019-12|30 days|observed_recovery_bound,0,0,0,PASS
+No later same-session purchase|2019-12|30 days|complete_followup_monotonic,0,0,0,PASS
+No later same-session purchase|2019-12|30 days|known_recovery_monotonic,0,0,0,PASS
+No later same-session purchase|2019-12|30 days|common_30d_denominator,668173,668173,0,PASS
+No later same-session purchase|2019-12|30 days|common_30d_recovery_bound,0,0,0,PASS
+No later same-session purchase|2019-12|30 days|common_30d_monotonic,0,0,0,PASS
+No later same-session purchase|2019-12|30 days|common_30d_final_recovery,98201,98201,0,PASS
+No later same-session purchase|2020-01|observed_status_partition,848305,848305,0,PASS
+No later same-session purchase|2020-01|gap_purchase_subset,0,0,0,PASS
+No later same-session purchase|2020-01|removal_bound,0,0,0,PASS
+No later same-session purchase|2020-01|1 hour|candidate_count,848305,848305,0,PASS
+No later same-session purchase|2020-01|1 hour|followup_partition,848305,848305,0,PASS
+No later same-session purchase|2020-01|1 hour|complete_outcome_partition,848305,848305,0,PASS
+No later same-session purchase|2020-01|1 hour|incomplete_recovery_bound,0,0,0,PASS
+No later same-session purchase|2020-01|1 hour|observed_recovery_bound,0,0,0,PASS
+No later same-session purchase|2020-01|1 hour|complete_followup_monotonic,0,0,0,PASS
+No later same-session purchase|2020-01|1 hour|known_recovery_monotonic,0,0,0,PASS
+No later same-session purchase|2020-01|1 hour|common_30d_denominator,790711,790711,0,PASS
+No later same-session purchase|2020-01|1 hour|common_30d_recovery_bound,0,0,0,PASS
+No later same-session purchase|2020-01|1 hour|common_30d_monotonic,0,0,0,PASS
+No later same-session purchase|2020-01|24 hours|candidate_count,848305,848305,0,PASS
+No later same-session purchase|2020-01|24 hours|followup_partition,848305,848305,0,PASS
+No later same-session purchase|2020-01|24 hours|complete_outcome_partition,846588,846588,0,PASS
+No later same-session purchase|2020-01|24 hours|incomplete_recovery_bound,0,0,0,PASS
+No later same-session purchase|2020-01|24 hours|observed_recovery_bound,0,0,0,PASS
+No later same-session purchase|2020-01|24 hours|complete_followup_monotonic,0,0,0,PASS
+No later same-session purchase|2020-01|24 hours|known_recovery_monotonic,0,0,0,PASS
+No later same-session purchase|2020-01|24 hours|common_30d_denominator,790711,790711,0,PASS
+No later same-session purchase|2020-01|24 hours|common_30d_recovery_bound,0,0,0,PASS
+No later same-session purchase|2020-01|24 hours|common_30d_monotonic,0,0,0,PASS
+No later same-session purchase|2020-01|7 days|candidate_count,848305,848305,0,PASS
+No later same-session purchase|2020-01|7 days|followup_partition,848305,848305,0,PASS
+No later same-session purchase|2020-01|7 days|complete_outcome_partition,842622,842622,0,PASS
+No later same-session purchase|2020-01|7 days|incomplete_recovery_bound,0,0,0,PASS
+No later same-session purchase|2020-01|7 days|observed_recovery_bound,0,0,0,PASS
+No later same-session purchase|2020-01|7 days|complete_followup_monotonic,0,0,0,PASS
+No later same-session purchase|2020-01|7 days|known_recovery_monotonic,0,0,0,PASS
+No later same-session purchase|2020-01|7 days|common_30d_denominator,790711,790711,0,PASS
+No later same-session purchase|2020-01|7 days|common_30d_recovery_bound,0,0,0,PASS
+No later same-session purchase|2020-01|7 days|common_30d_monotonic,0,0,0,PASS
+No later same-session purchase|2020-01|30 days|candidate_count,848305,848305,0,PASS
+No later same-session purchase|2020-01|30 days|followup_partition,848305,848305,0,PASS
+No later same-session purchase|2020-01|30 days|complete_outcome_partition,790711,790711,0,PASS
+No later same-session purchase|2020-01|30 days|incomplete_recovery_bound,0,0,0,PASS
+No later same-session purchase|2020-01|30 days|observed_recovery_bound,0,0,0,PASS
+No later same-session purchase|2020-01|30 days|complete_followup_monotonic,0,0,0,PASS
+No later same-session purchase|2020-01|30 days|known_recovery_monotonic,0,0,0,PASS
+No later same-session purchase|2020-01|30 days|common_30d_denominator,790711,790711,0,PASS
+No later same-session purchase|2020-01|30 days|common_30d_recovery_bound,0,0,0,PASS
+No later same-session purchase|2020-01|30 days|common_30d_monotonic,0,0,0,PASS
+No later same-session purchase|2020-01|30 days|common_30d_final_recovery,124914,124914,0,PASS
+No later same-session purchase|2020-02|observed_status_partition,857897,857897,0,PASS
+No later same-session purchase|2020-02|gap_purchase_subset,0,0,0,PASS
+No later same-session purchase|2020-02|removal_bound,0,0,0,PASS
+No later same-session purchase|2020-02|1 hour|candidate_count,857897,857897,0,PASS
+No later same-session purchase|2020-02|1 hour|followup_partition,857897,857897,0,PASS
+No later same-session purchase|2020-02|1 hour|complete_outcome_partition,857474,857474,0,PASS
+No later same-session purchase|2020-02|1 hour|incomplete_recovery_bound,0,0,0,PASS
+No later same-session purchase|2020-02|1 hour|observed_recovery_bound,0,0,0,PASS
+No later same-session purchase|2020-02|1 hour|complete_followup_monotonic,0,0,0,PASS
+No later same-session purchase|2020-02|1 hour|known_recovery_monotonic,0,0,0,PASS
+No later same-session purchase|2020-02|1 hour|common_30d_denominator,0,0,0,PASS
+No later same-session purchase|2020-02|1 hour|common_30d_recovery_bound,0,0,0,PASS
+No later same-session purchase|2020-02|1 hour|common_30d_monotonic,0,0,0,PASS
+No later same-session purchase|2020-02|24 hours|candidate_count,857897,857897,0,PASS
+No later same-session purchase|2020-02|24 hours|followup_partition,857897,857897,0,PASS
+No later same-session purchase|2020-02|24 hours|complete_outcome_partition,827653,827653,0,PASS
+No later same-session purchase|2020-02|24 hours|incomplete_recovery_bound,0,0,0,PASS
+No later same-session purchase|2020-02|24 hours|observed_recovery_bound,0,0,0,PASS
+No later same-session purchase|2020-02|24 hours|complete_followup_monotonic,0,0,0,PASS
+No later same-session purchase|2020-02|24 hours|known_recovery_monotonic,0,0,0,PASS
+No later same-session purchase|2020-02|24 hours|common_30d_denominator,0,0,0,PASS
+No later same-session purchase|2020-02|24 hours|common_30d_recovery_bound,0,0,0,PASS
+No later same-session purchase|2020-02|24 hours|common_30d_monotonic,0,0,0,PASS
+No later same-session purchase|2020-02|7 days|candidate_count,857897,857897,0,PASS
+No later same-session purchase|2020-02|7 days|followup_partition,857897,857897,0,PASS
+No later same-session purchase|2020-02|7 days|complete_outcome_partition,647705,647705,0,PASS
+No later same-session purchase|2020-02|7 days|incomplete_recovery_bound,0,0,0,PASS
+No later same-session purchase|2020-02|7 days|observed_recovery_bound,0,0,0,PASS
+No later same-session purchase|2020-02|7 days|complete_followup_monotonic,0,0,0,PASS
+No later same-session purchase|2020-02|7 days|known_recovery_monotonic,0,0,0,PASS
+No later same-session purchase|2020-02|7 days|common_30d_denominator,0,0,0,PASS
+No later same-session purchase|2020-02|7 days|common_30d_recovery_bound,0,0,0,PASS
+No later same-session purchase|2020-02|7 days|common_30d_monotonic,0,0,0,PASS
+No later same-session purchase|2020-02|30 days|candidate_count,857897,857897,0,PASS
+No later same-session purchase|2020-02|30 days|followup_partition,857897,857897,0,PASS
+No later same-session purchase|2020-02|30 days|complete_outcome_partition,0,0,0,PASS
+No later same-session purchase|2020-02|30 days|incomplete_recovery_bound,0,0,0,PASS
+No later same-session purchase|2020-02|30 days|observed_recovery_bound,0,0,0,PASS
+No later same-session purchase|2020-02|30 days|complete_followup_monotonic,0,0,0,PASS
+No later same-session purchase|2020-02|30 days|known_recovery_monotonic,0,0,0,PASS
+No later same-session purchase|2020-02|30 days|common_30d_denominator,0,0,0,PASS
+No later same-session purchase|2020-02|30 days|common_30d_recovery_bound,0,0,0,PASS
+No later same-session purchase|2020-02|30 days|common_30d_monotonic,0,0,0,PASS
+No later same-session purchase|2020-02|30 days|common_30d_final_recovery,0,0,0,PASS
+No later same-session purchase|1 hour|monthly_sum_candidate_units,4212463,4212463,0,PASS
+No later same-session purchase|1 hour|monthly_sum_complete_followup_units,4212040,4212040,0,PASS
+No later same-session purchase|1 hour|monthly_sum_incomplete_followup_units,423,423,0,PASS
+No later same-session purchase|1 hour|monthly_sum_recovered_units,139220,139220,0,PASS
+No later same-session purchase|1 hour|monthly_sum_no_purchase_by_window_units,4072820,4072820,0,PASS
+No later same-session purchase|1 hour|monthly_sum_observed_recovery_in_incomplete_units,2,2,0,PASS
+No later same-session purchase|1 hour|monthly_sum_common_30d_followup_units,3241858,3241858,0,PASS
+No later same-session purchase|1 hour|monthly_sum_recovered_common_30d_units,113072,113072,0,PASS
+No later same-session purchase|24 hours|monthly_sum_candidate_units,4212463,4212463,0,PASS
+No later same-session purchase|24 hours|monthly_sum_complete_followup_units,4177009,4177009,0,PASS
+No later same-session purchase|24 hours|monthly_sum_incomplete_followup_units,35454,35454,0,PASS
+No later same-session purchase|24 hours|monthly_sum_recovered_units,333805,333805,0,PASS
+No later same-session purchase|24 hours|monthly_sum_no_purchase_by_window_units,3843204,3843204,0,PASS
+No later same-session purchase|24 hours|monthly_sum_observed_recovery_in_incomplete_units,1429,1429,0,PASS
+No later same-session purchase|24 hours|monthly_sum_common_30d_followup_units,3241858,3241858,0,PASS
+No later same-session purchase|24 hours|monthly_sum_recovered_common_30d_units,271822,271822,0,PASS
+No later same-session purchase|7 days|monthly_sum_candidate_units,4212463,4212463,0,PASS
+No later same-session purchase|7 days|monthly_sum_complete_followup_units,3983675,3983675,0,PASS
+No later same-session purchase|7 days|monthly_sum_incomplete_followup_units,228788,228788,0,PASS
+No later same-session purchase|7 days|monthly_sum_recovered_units,489653,489653,0,PASS
+No later same-session purchase|7 days|monthly_sum_no_purchase_by_window_units,3494022,3494022,0,PASS
+No later same-session purchase|7 days|monthly_sum_observed_recovery_in_incomplete_units,20116,20116,0,PASS
+No later same-session purchase|7 days|monthly_sum_common_30d_followup_units,3241858,3241858,0,PASS
+No later same-session purchase|7 days|monthly_sum_recovered_common_30d_units,413490,413490,0,PASS
+No later same-session purchase|30 days|monthly_sum_candidate_units,4212463,4212463,0,PASS
+No later same-session purchase|30 days|monthly_sum_complete_followup_units,3241858,3241858,0,PASS
+No later same-session purchase|30 days|monthly_sum_incomplete_followup_units,970605,970605,0,PASS
+No later same-session purchase|30 days|monthly_sum_recovered_units,498620,498620,0,PASS
+No later same-session purchase|30 days|monthly_sum_no_purchase_by_window_units,2743238,2743238,0,PASS
+No later same-session purchase|30 days|monthly_sum_observed_recovery_in_incomplete_units,108335,108335,0,PASS
+No later same-session purchase|30 days|monthly_sum_common_30d_followup_units,3241858,3241858,0,PASS
+No later same-session purchase|30 days|monthly_sum_recovered_common_30d_units,498620,498620,0,PASS
+No same-session purchase presence|candidate_baseline,4211289,4211289,0,PASS
+No same-session purchase presence|monthly_sum_candidate_units,4211289,4211289,0,PASS
+No same-session purchase presence|monthly_sum_observed_recovered_units,639737,639737,0,PASS
+No same-session purchase presence|monthly_sum_no_recovery_observed_units,3571552,3571552,0,PASS
+No same-session purchase presence|monthly_sum_purchase_after_gap_units,0,0,0,PASS
+No same-session purchase presence|monthly_sum_removal_units,972251,972251,0,PASS
+No same-session purchase presence|Overall|observed_status_partition,4211289,4211289,0,PASS
+No same-session purchase presence|Overall|gap_purchase_subset,0,0,0,PASS
+No same-session purchase presence|Overall|removal_bound,0,0,0,PASS
+No same-session purchase presence|Overall|1 hour|candidate_count,4211289,4211289,0,PASS
+No same-session purchase presence|Overall|1 hour|followup_partition,4211289,4211289,0,PASS
+No same-session purchase presence|Overall|1 hour|complete_outcome_partition,4210866,4210866,0,PASS
+No same-session purchase presence|Overall|1 hour|incomplete_recovery_bound,0,0,0,PASS
+No same-session purchase presence|Overall|1 hour|observed_recovery_bound,0,0,0,PASS
+No same-session purchase presence|Overall|1 hour|complete_followup_monotonic,0,0,0,PASS
+No same-session purchase presence|Overall|1 hour|known_recovery_monotonic,0,0,0,PASS
+No same-session purchase presence|Overall|1 hour|common_30d_denominator,3241279,3241279,0,PASS
+No same-session purchase presence|Overall|1 hour|common_30d_recovery_bound,0,0,0,PASS
+No same-session purchase presence|Overall|1 hour|common_30d_monotonic,0,0,0,PASS
+No same-session purchase presence|Overall|24 hours|candidate_count,4211289,4211289,0,PASS
+No same-session purchase presence|Overall|24 hours|followup_partition,4211289,4211289,0,PASS
+No same-session purchase presence|Overall|24 hours|complete_outcome_partition,4175853,4175853,0,PASS
+No same-session purchase presence|Overall|24 hours|incomplete_recovery_bound,0,0,0,PASS
+No same-session purchase presence|Overall|24 hours|observed_recovery_bound,0,0,0,PASS
+No same-session purchase presence|Overall|24 hours|complete_followup_monotonic,0,0,0,PASS
+No same-session purchase presence|Overall|24 hours|known_recovery_monotonic,0,0,0,PASS
+No same-session purchase presence|Overall|24 hours|common_30d_denominator,3241279,3241279,0,PASS
+No same-session purchase presence|Overall|24 hours|common_30d_recovery_bound,0,0,0,PASS
+No same-session purchase presence|Overall|24 hours|common_30d_monotonic,0,0,0,PASS
+No same-session purchase presence|Overall|7 days|candidate_count,4211289,4211289,0,PASS
+No same-session purchase presence|Overall|7 days|followup_partition,4211289,4211289,0,PASS
+No same-session purchase presence|Overall|7 days|complete_outcome_partition,3982611,3982611,0,PASS
+No same-session purchase presence|Overall|7 days|incomplete_recovery_bound,0,0,0,PASS
+No same-session purchase presence|Overall|7 days|observed_recovery_bound,0,0,0,PASS
+No same-session purchase presence|Overall|7 days|complete_followup_monotonic,0,0,0,PASS
+No same-session purchase presence|Overall|7 days|known_recovery_monotonic,0,0,0,PASS
+No same-session purchase presence|Overall|7 days|common_30d_denominator,3241279,3241279,0,PASS
+No same-session purchase presence|Overall|7 days|common_30d_recovery_bound,0,0,0,PASS
+No same-session purchase presence|Overall|7 days|common_30d_monotonic,0,0,0,PASS
+No same-session purchase presence|Overall|30 days|candidate_count,4211289,4211289,0,PASS
+No same-session purchase presence|Overall|30 days|followup_partition,4211289,4211289,0,PASS
+No same-session purchase presence|Overall|30 days|complete_outcome_partition,3241279,3241279,0,PASS
+No same-session purchase presence|Overall|30 days|incomplete_recovery_bound,0,0,0,PASS
+No same-session purchase presence|Overall|30 days|observed_recovery_bound,0,0,0,PASS
+No same-session purchase presence|Overall|30 days|complete_followup_monotonic,0,0,0,PASS
+No same-session purchase presence|Overall|30 days|known_recovery_monotonic,0,0,0,PASS
+No same-session purchase presence|Overall|30 days|common_30d_denominator,3241279,3241279,0,PASS
+No same-session purchase presence|Overall|30 days|common_30d_recovery_bound,0,0,0,PASS
+No same-session purchase presence|Overall|30 days|common_30d_monotonic,0,0,0,PASS
+No same-session purchase presence|Overall|30 days|common_30d_final_recovery,498420,498420,0,PASS
+No same-session purchase presence|2019-10|observed_status_partition,857661,857661,0,PASS
+No same-session purchase presence|2019-10|gap_purchase_subset,0,0,0,PASS
+No same-session purchase presence|2019-10|removal_bound,0,0,0,PASS
+No same-session purchase presence|2019-10|1 hour|candidate_count,857661,857661,0,PASS
+No same-session purchase presence|2019-10|1 hour|followup_partition,857661,857661,0,PASS
+No same-session purchase presence|2019-10|1 hour|complete_outcome_partition,857661,857661,0,PASS
+No same-session purchase presence|2019-10|1 hour|incomplete_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2019-10|1 hour|observed_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2019-10|1 hour|complete_followup_monotonic,0,0,0,PASS
+No same-session purchase presence|2019-10|1 hour|known_recovery_monotonic,0,0,0,PASS
+No same-session purchase presence|2019-10|1 hour|common_30d_denominator,841717,841717,0,PASS
+No same-session purchase presence|2019-10|1 hour|common_30d_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2019-10|1 hour|common_30d_monotonic,0,0,0,PASS
+No same-session purchase presence|2019-10|24 hours|candidate_count,857661,857661,0,PASS
+No same-session purchase presence|2019-10|24 hours|followup_partition,857661,857661,0,PASS
+No same-session purchase presence|2019-10|24 hours|complete_outcome_partition,856788,856788,0,PASS
+No same-session purchase presence|2019-10|24 hours|incomplete_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2019-10|24 hours|observed_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2019-10|24 hours|complete_followup_monotonic,0,0,0,PASS
+No same-session purchase presence|2019-10|24 hours|known_recovery_monotonic,0,0,0,PASS
+No same-session purchase presence|2019-10|24 hours|common_30d_denominator,841717,841717,0,PASS
+No same-session purchase presence|2019-10|24 hours|common_30d_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2019-10|24 hours|common_30d_monotonic,0,0,0,PASS
+No same-session purchase presence|2019-10|7 days|candidate_count,857661,857661,0,PASS
+No same-session purchase presence|2019-10|7 days|followup_partition,857661,857661,0,PASS
+No same-session purchase presence|2019-10|7 days|complete_outcome_partition,853532,853532,0,PASS
+No same-session purchase presence|2019-10|7 days|incomplete_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2019-10|7 days|observed_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2019-10|7 days|complete_followup_monotonic,0,0,0,PASS
+No same-session purchase presence|2019-10|7 days|known_recovery_monotonic,0,0,0,PASS
+No same-session purchase presence|2019-10|7 days|common_30d_denominator,841717,841717,0,PASS
+No same-session purchase presence|2019-10|7 days|common_30d_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2019-10|7 days|common_30d_monotonic,0,0,0,PASS
+No same-session purchase presence|2019-10|30 days|candidate_count,857661,857661,0,PASS
+No same-session purchase presence|2019-10|30 days|followup_partition,857661,857661,0,PASS
+No same-session purchase presence|2019-10|30 days|complete_outcome_partition,841717,841717,0,PASS
+No same-session purchase presence|2019-10|30 days|incomplete_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2019-10|30 days|observed_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2019-10|30 days|complete_followup_monotonic,0,0,0,PASS
+No same-session purchase presence|2019-10|30 days|known_recovery_monotonic,0,0,0,PASS
+No same-session purchase presence|2019-10|30 days|common_30d_denominator,841717,841717,0,PASS
+No same-session purchase presence|2019-10|30 days|common_30d_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2019-10|30 days|common_30d_monotonic,0,0,0,PASS
+No same-session purchase presence|2019-10|30 days|common_30d_final_recovery,118872,118872,0,PASS
+No same-session purchase presence|2019-11|observed_status_partition,965151,965151,0,PASS
+No same-session purchase presence|2019-11|gap_purchase_subset,0,0,0,PASS
+No same-session purchase presence|2019-11|removal_bound,0,0,0,PASS
+No same-session purchase presence|2019-11|1 hour|candidate_count,965151,965151,0,PASS
+No same-session purchase presence|2019-11|1 hour|followup_partition,965151,965151,0,PASS
+No same-session purchase presence|2019-11|1 hour|complete_outcome_partition,965151,965151,0,PASS
+No same-session purchase presence|2019-11|1 hour|incomplete_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2019-11|1 hour|observed_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2019-11|1 hour|complete_followup_monotonic,0,0,0,PASS
+No same-session purchase presence|2019-11|1 hour|known_recovery_monotonic,0,0,0,PASS
+No same-session purchase presence|2019-11|1 hour|common_30d_denominator,940913,940913,0,PASS
+No same-session purchase presence|2019-11|1 hour|common_30d_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2019-11|1 hour|common_30d_monotonic,0,0,0,PASS
+No same-session purchase presence|2019-11|24 hours|candidate_count,965151,965151,0,PASS
+No same-session purchase presence|2019-11|24 hours|followup_partition,965151,965151,0,PASS
+No same-session purchase presence|2019-11|24 hours|complete_outcome_partition,963704,963704,0,PASS
+No same-session purchase presence|2019-11|24 hours|incomplete_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2019-11|24 hours|observed_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2019-11|24 hours|complete_followup_monotonic,0,0,0,PASS
+No same-session purchase presence|2019-11|24 hours|known_recovery_monotonic,0,0,0,PASS
+No same-session purchase presence|2019-11|24 hours|common_30d_denominator,940913,940913,0,PASS
+No same-session purchase presence|2019-11|24 hours|common_30d_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2019-11|24 hours|common_30d_monotonic,0,0,0,PASS
+No same-session purchase presence|2019-11|7 days|candidate_count,965151,965151,0,PASS
+No same-session purchase presence|2019-11|7 days|followup_partition,965151,965151,0,PASS
+No same-session purchase presence|2019-11|7 days|complete_outcome_partition,959758,959758,0,PASS
+No same-session purchase presence|2019-11|7 days|incomplete_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2019-11|7 days|observed_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2019-11|7 days|complete_followup_monotonic,0,0,0,PASS
+No same-session purchase presence|2019-11|7 days|known_recovery_monotonic,0,0,0,PASS
+No same-session purchase presence|2019-11|7 days|common_30d_denominator,940913,940913,0,PASS
+No same-session purchase presence|2019-11|7 days|common_30d_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2019-11|7 days|common_30d_monotonic,0,0,0,PASS
+No same-session purchase presence|2019-11|30 days|candidate_count,965151,965151,0,PASS
+No same-session purchase presence|2019-11|30 days|followup_partition,965151,965151,0,PASS
+No same-session purchase presence|2019-11|30 days|complete_outcome_partition,940913,940913,0,PASS
+No same-session purchase presence|2019-11|30 days|incomplete_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2019-11|30 days|observed_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2019-11|30 days|complete_followup_monotonic,0,0,0,PASS
+No same-session purchase presence|2019-11|30 days|known_recovery_monotonic,0,0,0,PASS
+No same-session purchase presence|2019-11|30 days|common_30d_denominator,940913,940913,0,PASS
+No same-session purchase presence|2019-11|30 days|common_30d_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2019-11|30 days|common_30d_monotonic,0,0,0,PASS
+No same-session purchase presence|2019-11|30 days|common_30d_final_recovery,156512,156512,0,PASS
+No same-session purchase presence|2019-12|observed_status_partition,682944,682944,0,PASS
+No same-session purchase presence|2019-12|gap_purchase_subset,0,0,0,PASS
+No same-session purchase presence|2019-12|removal_bound,0,0,0,PASS
+No same-session purchase presence|2019-12|1 hour|candidate_count,682944,682944,0,PASS
+No same-session purchase presence|2019-12|1 hour|followup_partition,682944,682944,0,PASS
+No same-session purchase presence|2019-12|1 hour|complete_outcome_partition,682944,682944,0,PASS
+No same-session purchase presence|2019-12|1 hour|incomplete_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2019-12|1 hour|observed_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2019-12|1 hour|complete_followup_monotonic,0,0,0,PASS
+No same-session purchase presence|2019-12|1 hour|known_recovery_monotonic,0,0,0,PASS
+No same-session purchase presence|2019-12|1 hour|common_30d_denominator,668070,668070,0,PASS
+No same-session purchase presence|2019-12|1 hour|common_30d_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2019-12|1 hour|common_30d_monotonic,0,0,0,PASS
+No same-session purchase presence|2019-12|24 hours|candidate_count,682944,682944,0,PASS
+No same-session purchase presence|2019-12|24 hours|followup_partition,682944,682944,0,PASS
+No same-session purchase presence|2019-12|24 hours|complete_outcome_partition,681773,681773,0,PASS
+No same-session purchase presence|2019-12|24 hours|incomplete_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2019-12|24 hours|observed_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2019-12|24 hours|complete_followup_monotonic,0,0,0,PASS
+No same-session purchase presence|2019-12|24 hours|known_recovery_monotonic,0,0,0,PASS
+No same-session purchase presence|2019-12|24 hours|common_30d_denominator,668070,668070,0,PASS
+No same-session purchase presence|2019-12|24 hours|common_30d_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2019-12|24 hours|common_30d_monotonic,0,0,0,PASS
+No same-session purchase presence|2019-12|7 days|candidate_count,682944,682944,0,PASS
+No same-session purchase presence|2019-12|7 days|followup_partition,682944,682944,0,PASS
+No same-session purchase presence|2019-12|7 days|complete_outcome_partition,679564,679564,0,PASS
+No same-session purchase presence|2019-12|7 days|incomplete_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2019-12|7 days|observed_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2019-12|7 days|complete_followup_monotonic,0,0,0,PASS
+No same-session purchase presence|2019-12|7 days|known_recovery_monotonic,0,0,0,PASS
+No same-session purchase presence|2019-12|7 days|common_30d_denominator,668070,668070,0,PASS
+No same-session purchase presence|2019-12|7 days|common_30d_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2019-12|7 days|common_30d_monotonic,0,0,0,PASS
+No same-session purchase presence|2019-12|30 days|candidate_count,682944,682944,0,PASS
+No same-session purchase presence|2019-12|30 days|followup_partition,682944,682944,0,PASS
+No same-session purchase presence|2019-12|30 days|complete_outcome_partition,668070,668070,0,PASS
+No same-session purchase presence|2019-12|30 days|incomplete_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2019-12|30 days|observed_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2019-12|30 days|complete_followup_monotonic,0,0,0,PASS
+No same-session purchase presence|2019-12|30 days|known_recovery_monotonic,0,0,0,PASS
+No same-session purchase presence|2019-12|30 days|common_30d_denominator,668070,668070,0,PASS
+No same-session purchase presence|2019-12|30 days|common_30d_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2019-12|30 days|common_30d_monotonic,0,0,0,PASS
+No same-session purchase presence|2019-12|30 days|common_30d_final_recovery,98178,98178,0,PASS
+No same-session purchase presence|2020-01|observed_status_partition,848159,848159,0,PASS
+No same-session purchase presence|2020-01|gap_purchase_subset,0,0,0,PASS
+No same-session purchase presence|2020-01|removal_bound,0,0,0,PASS
+No same-session purchase presence|2020-01|1 hour|candidate_count,848159,848159,0,PASS
+No same-session purchase presence|2020-01|1 hour|followup_partition,848159,848159,0,PASS
+No same-session purchase presence|2020-01|1 hour|complete_outcome_partition,848159,848159,0,PASS
+No same-session purchase presence|2020-01|1 hour|incomplete_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2020-01|1 hour|observed_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2020-01|1 hour|complete_followup_monotonic,0,0,0,PASS
+No same-session purchase presence|2020-01|1 hour|known_recovery_monotonic,0,0,0,PASS
+No same-session purchase presence|2020-01|1 hour|common_30d_denominator,790579,790579,0,PASS
+No same-session purchase presence|2020-01|1 hour|common_30d_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2020-01|1 hour|common_30d_monotonic,0,0,0,PASS
+No same-session purchase presence|2020-01|24 hours|candidate_count,848159,848159,0,PASS
+No same-session purchase presence|2020-01|24 hours|followup_partition,848159,848159,0,PASS
+No same-session purchase presence|2020-01|24 hours|complete_outcome_partition,846443,846443,0,PASS
+No same-session purchase presence|2020-01|24 hours|incomplete_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2020-01|24 hours|observed_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2020-01|24 hours|complete_followup_monotonic,0,0,0,PASS
+No same-session purchase presence|2020-01|24 hours|known_recovery_monotonic,0,0,0,PASS
+No same-session purchase presence|2020-01|24 hours|common_30d_denominator,790579,790579,0,PASS
+No same-session purchase presence|2020-01|24 hours|common_30d_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2020-01|24 hours|common_30d_monotonic,0,0,0,PASS
+No same-session purchase presence|2020-01|7 days|candidate_count,848159,848159,0,PASS
+No same-session purchase presence|2020-01|7 days|followup_partition,848159,848159,0,PASS
+No same-session purchase presence|2020-01|7 days|complete_outcome_partition,842478,842478,0,PASS
+No same-session purchase presence|2020-01|7 days|incomplete_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2020-01|7 days|observed_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2020-01|7 days|complete_followup_monotonic,0,0,0,PASS
+No same-session purchase presence|2020-01|7 days|known_recovery_monotonic,0,0,0,PASS
+No same-session purchase presence|2020-01|7 days|common_30d_denominator,790579,790579,0,PASS
+No same-session purchase presence|2020-01|7 days|common_30d_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2020-01|7 days|common_30d_monotonic,0,0,0,PASS
+No same-session purchase presence|2020-01|30 days|candidate_count,848159,848159,0,PASS
+No same-session purchase presence|2020-01|30 days|followup_partition,848159,848159,0,PASS
+No same-session purchase presence|2020-01|30 days|complete_outcome_partition,790579,790579,0,PASS
+No same-session purchase presence|2020-01|30 days|incomplete_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2020-01|30 days|observed_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2020-01|30 days|complete_followup_monotonic,0,0,0,PASS
+No same-session purchase presence|2020-01|30 days|known_recovery_monotonic,0,0,0,PASS
+No same-session purchase presence|2020-01|30 days|common_30d_denominator,790579,790579,0,PASS
+No same-session purchase presence|2020-01|30 days|common_30d_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2020-01|30 days|common_30d_monotonic,0,0,0,PASS
+No same-session purchase presence|2020-01|30 days|common_30d_final_recovery,124858,124858,0,PASS
+No same-session purchase presence|2020-02|observed_status_partition,857374,857374,0,PASS
+No same-session purchase presence|2020-02|gap_purchase_subset,0,0,0,PASS
+No same-session purchase presence|2020-02|removal_bound,0,0,0,PASS
+No same-session purchase presence|2020-02|1 hour|candidate_count,857374,857374,0,PASS
+No same-session purchase presence|2020-02|1 hour|followup_partition,857374,857374,0,PASS
+No same-session purchase presence|2020-02|1 hour|complete_outcome_partition,856951,856951,0,PASS
+No same-session purchase presence|2020-02|1 hour|incomplete_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2020-02|1 hour|observed_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2020-02|1 hour|complete_followup_monotonic,0,0,0,PASS
+No same-session purchase presence|2020-02|1 hour|known_recovery_monotonic,0,0,0,PASS
+No same-session purchase presence|2020-02|1 hour|common_30d_denominator,0,0,0,PASS
+No same-session purchase presence|2020-02|1 hour|common_30d_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2020-02|1 hour|common_30d_monotonic,0,0,0,PASS
+No same-session purchase presence|2020-02|24 hours|candidate_count,857374,857374,0,PASS
+No same-session purchase presence|2020-02|24 hours|followup_partition,857374,857374,0,PASS
+No same-session purchase presence|2020-02|24 hours|complete_outcome_partition,827145,827145,0,PASS
+No same-session purchase presence|2020-02|24 hours|incomplete_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2020-02|24 hours|observed_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2020-02|24 hours|complete_followup_monotonic,0,0,0,PASS
+No same-session purchase presence|2020-02|24 hours|known_recovery_monotonic,0,0,0,PASS
+No same-session purchase presence|2020-02|24 hours|common_30d_denominator,0,0,0,PASS
+No same-session purchase presence|2020-02|24 hours|common_30d_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2020-02|24 hours|common_30d_monotonic,0,0,0,PASS
+No same-session purchase presence|2020-02|7 days|candidate_count,857374,857374,0,PASS
+No same-session purchase presence|2020-02|7 days|followup_partition,857374,857374,0,PASS
+No same-session purchase presence|2020-02|7 days|complete_outcome_partition,647279,647279,0,PASS
+No same-session purchase presence|2020-02|7 days|incomplete_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2020-02|7 days|observed_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2020-02|7 days|complete_followup_monotonic,0,0,0,PASS
+No same-session purchase presence|2020-02|7 days|known_recovery_monotonic,0,0,0,PASS
+No same-session purchase presence|2020-02|7 days|common_30d_denominator,0,0,0,PASS
+No same-session purchase presence|2020-02|7 days|common_30d_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2020-02|7 days|common_30d_monotonic,0,0,0,PASS
+No same-session purchase presence|2020-02|30 days|candidate_count,857374,857374,0,PASS
+No same-session purchase presence|2020-02|30 days|followup_partition,857374,857374,0,PASS
+No same-session purchase presence|2020-02|30 days|complete_outcome_partition,0,0,0,PASS
+No same-session purchase presence|2020-02|30 days|incomplete_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2020-02|30 days|observed_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2020-02|30 days|complete_followup_monotonic,0,0,0,PASS
+No same-session purchase presence|2020-02|30 days|known_recovery_monotonic,0,0,0,PASS
+No same-session purchase presence|2020-02|30 days|common_30d_denominator,0,0,0,PASS
+No same-session purchase presence|2020-02|30 days|common_30d_recovery_bound,0,0,0,PASS
+No same-session purchase presence|2020-02|30 days|common_30d_monotonic,0,0,0,PASS
+No same-session purchase presence|2020-02|30 days|common_30d_final_recovery,0,0,0,PASS
+No same-session purchase presence|1 hour|monthly_sum_candidate_units,4211289,4211289,0,PASS
+No same-session purchase presence|1 hour|monthly_sum_complete_followup_units,4210866,4210866,0,PASS
+No same-session purchase presence|1 hour|monthly_sum_incomplete_followup_units,423,423,0,PASS
+No same-session purchase presence|1 hour|monthly_sum_recovered_units,139075,139075,0,PASS
+No same-session purchase presence|1 hour|monthly_sum_no_purchase_by_window_units,4071791,4071791,0,PASS
+No same-session purchase presence|1 hour|monthly_sum_observed_recovery_in_incomplete_units,2,2,0,PASS
+No same-session purchase presence|1 hour|monthly_sum_common_30d_followup_units,3241279,3241279,0,PASS
+No same-session purchase presence|1 hour|monthly_sum_recovered_common_30d_units,112957,112957,0,PASS
+No same-session purchase presence|24 hours|monthly_sum_candidate_units,4211289,4211289,0,PASS
+No same-session purchase presence|24 hours|monthly_sum_complete_followup_units,4175853,4175853,0,PASS
+No same-session purchase presence|24 hours|monthly_sum_incomplete_followup_units,35436,35436,0,PASS
+No same-session purchase presence|24 hours|monthly_sum_recovered_units,333594,333594,0,PASS
+No same-session purchase presence|24 hours|monthly_sum_no_purchase_by_window_units,3842259,3842259,0,PASS
+No same-session purchase presence|24 hours|monthly_sum_observed_recovery_in_incomplete_units,1427,1427,0,PASS
+No same-session purchase presence|24 hours|monthly_sum_common_30d_followup_units,3241279,3241279,0,PASS
+No same-session purchase presence|24 hours|monthly_sum_recovered_common_30d_units,271663,271663,0,PASS
+No same-session purchase presence|7 days|monthly_sum_candidate_units,4211289,4211289,0,PASS
+No same-session purchase presence|7 days|monthly_sum_complete_followup_units,3982611,3982611,0,PASS
+No same-session purchase presence|7 days|monthly_sum_incomplete_followup_units,228678,228678,0,PASS
+No same-session purchase presence|7 days|monthly_sum_recovered_units,489420,489420,0,PASS
+No same-session purchase presence|7 days|monthly_sum_no_purchase_by_window_units,3493191,3493191,0,PASS
+No same-session purchase presence|7 days|monthly_sum_observed_recovery_in_incomplete_units,20105,20105,0,PASS
+No same-session purchase presence|7 days|monthly_sum_common_30d_followup_units,3241279,3241279,0,PASS
+No same-session purchase presence|7 days|monthly_sum_recovered_common_30d_units,413312,413312,0,PASS
+No same-session purchase presence|30 days|monthly_sum_candidate_units,4211289,4211289,0,PASS
+No same-session purchase presence|30 days|monthly_sum_complete_followup_units,3241279,3241279,0,PASS
+No same-session purchase presence|30 days|monthly_sum_incomplete_followup_units,970010,970010,0,PASS
+No same-session purchase presence|30 days|monthly_sum_recovered_units,498420,498420,0,PASS
+No same-session purchase presence|30 days|monthly_sum_no_purchase_by_window_units,2742859,2742859,0,PASS
+No same-session purchase presence|30 days|monthly_sum_observed_recovery_in_incomplete_units,108260,108260,0,PASS
+No same-session purchase presence|30 days|monthly_sum_common_30d_followup_units,3241279,3241279,0,PASS
+No same-session purchase presence|30 days|monthly_sum_recovered_common_30d_units,498420,498420,0,PASS
+Overall|narrow_subset_candidate_units,0,0,0,PASS
+Overall|narrow_subset_observed_recovered_units,0,0,0,PASS
+Overall|narrow_subset_no_recovery_observed_units,0,0,0,PASS
+2019-10|narrow_subset_candidate_units,0,0,0,PASS
+2019-10|narrow_subset_observed_recovered_units,0,0,0,PASS
+2019-10|narrow_subset_no_recovery_observed_units,0,0,0,PASS
+2019-11|narrow_subset_candidate_units,0,0,0,PASS
+2019-11|narrow_subset_observed_recovered_units,0,0,0,PASS
+2019-11|narrow_subset_no_recovery_observed_units,0,0,0,PASS
+2019-12|narrow_subset_candidate_units,0,0,0,PASS
+2019-12|narrow_subset_observed_recovered_units,0,0,0,PASS
+2019-12|narrow_subset_no_recovery_observed_units,0,0,0,PASS
+2020-01|narrow_subset_candidate_units,0,0,0,PASS
+2020-01|narrow_subset_observed_recovered_units,0,0,0,PASS
+2020-01|narrow_subset_no_recovery_observed_units,0,0,0,PASS
+2020-02|narrow_subset_candidate_units,0,0,0,PASS
+2020-02|narrow_subset_observed_recovered_units,0,0,0,PASS
+2020-02|narrow_subset_no_recovery_observed_units,0,0,0,PASS
+unexpected_path_timing_band,0,0,0,PASS
+timing|Same-session completion,626405,626405,0,PASS
+timing|Cross-session observed recovery,640026,640026,0,PASS
+removal|cart_units,4838868,4838868,0,PASS
+removal|same_session_complete_units,626405,626405,0,PASS
+removal|candidate_units,4212463,4212463,0,PASS
+removal|observed_recovered_units,640026,640026,0,PASS
+removal|complete_7d_followup,3983675,3983675,0,PASS
+removal|recovered_7d,489653,489653,0,PASS

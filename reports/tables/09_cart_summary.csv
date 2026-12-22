@@ -1,0 +1,3 @@
+grain,period,eligible_units,raw_events,distinct_records,view_units,remove_units,purchase_units,cart_units,cart_purchase_units,cart_without_purchase,strict_cart_purchase,relaxed_cart_purchase,tie_only_units,prior_purchase_only_units,strict_noncompletion_units,purchase_presence_pct,no_purchase_presence_pct,strict_completion_pct,relaxed_completion_pct,strict_noncompletion_pct
+Session,Overall,4536272,20688242,19579657,4281001,484259,155617,985813,126284,859529,125452,125459,7,825,860361,12.810137,87.189863,12.725740,12.726450,87.274260
+Session-Product,Overall,13844437,20688242,19579657,8324479,2611903,1276291,4838868,627579,4211289,626405,626465,60,1114,4212463,12.969542,87.030458,12.945280,12.946520,87.054720

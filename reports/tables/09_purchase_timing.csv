@@ -1,0 +1,11 @@
+path,timing_band,units,share_of_path_pct
+Same-session completion,"(0, 1] hour",538352,85.943120
+Same-session completion,"(1, 24] hours",76780,12.257246
+Same-session completion,"(1, 7] days",6159,0.983230
+Same-session completion,"(7, 30] days",3194,0.509894
+Same-session completion,>30 days,1920,0.306511
+Cross-session observed recovery,"(0, 1] hour",139222,21.752554
+Cross-session observed recovery,"(1, 24] hours",196012,30.625631
+Cross-session observed recovery,"(1, 7] days",174535,27.269986
+Cross-session observed recovery,"(7, 30] days",97186,15.184696
+Cross-session observed recovery,>30 days,33071,5.167134

@@ -1,0 +1,26 @@
+metric,definition
+Population,"Stage 03 session-eligible events only; valid user, session, product and timestamp. Raw counts retain multiplicity."
+Session,Composite user-session pair. Cart and purchase may refer to different products; comparison baseline only.
+Session-Product,"Composite user-session-product triple. One cart anchor per carted triple, regardless of repeated cart records."
+Cart anchor,First observed cart timestamp in the unit. No view is required in stage 09.
+Purchase presence,"Any recorded purchase in the unit, regardless of its timestamp. No-purchase presence matches stage 08 cart-without-purchase."
+Strict completion,At least one purchase of the same analytical unit strictly later than its first cart. For recovery the unit is Session-Product.
+Relaxed completion,Purchase at or later than first cart. Equal timestamps do not verify chronology.
+Tie-only / prior-only,Latest purchase equals first cart / precedes first cart; neither meets strict completion.
+Candidate scope,Main cohort: no strictly subsequent same-session product purchase. Narrow cohort: no same-session product purchase at all.
+Session end,"Last eligible observed event of the entire user-session pair, including other products. Not a verified exit time."
+Recovery proxy,"First strictly later purchase of the same user and product after the complete observed session end, within the contiguous observed coverage block. Earlier overlapping-session purchases and timestamp ties at end are excluded."
+Multiple attribution,"One later purchase can match multiple earlier carted session-product units. Counts are anchors, not distinct sales, orders, recovered baskets or quantity."
+Observed coverage,"Consecutive UTC dates with at least one session-eligible event form a block. Follow-up ends at the final observed timestamp of that block. Missing dates break coverage, but observed dates do not guarantee complete tracking."
+Purchase after gap,Earliest later purchase lies beyond the anchor's observed coverage block; excluded from observed recovery and fixed-window rates.
+Fixed windows,"1 hour, 24 hours, 7 days and 30 days after observed session end. Include boundary at window end; exclude purchases exactly at session end."
+Complete follow-up,Session end plus the full window does not exceed coverage end. Incomplete anchors excluded even if an early purchase is observed; such known purchases reported separately.
+Recovery rate,Complete-follow-up candidates with purchase by horizon divided by all candidates with complete follow-up for that horizon.
+Common 30-day cohort,Sensitivity: all four horizons use only anchors with complete 30-day follow-up. This common denominator yields cumulative nondecreasing observed recovery rates.
+No purchase by window,Complete-follow-up candidates without a qualifying observed later purchase by horizon. Not permanent abandonment.
+Observed recovery share,Candidates with any qualifying subsequent purchase within their available coverage divided by all candidates. Descriptive only because follow-up varies.
+Month attribution,"Cart baseline uses first eligible event month (stage 08); recovery reports use first cart month, even if the session ends in a later month."
+Timing,"Same-session delay from first cart to earliest strictly subsequent same-product purchase; recovery delay from session end to first subsequent qualifying purchase. Conditional distributions, not time-to-event survival estimates."
+Removal,"Same-product removal strictly after first cart and strictly before first later same-session purchase, or any strictly later removal if no such purchase. Not evidence of final cart state; groups are descriptive and post-outcome."
+Limitations,"No unique cart/order ID, quantities, tracking completeness or final abandonment status. Purchases may reflect a new cart; no causal recovery intervention is measured."
+Zero denominator,Undefined rates exported blank.

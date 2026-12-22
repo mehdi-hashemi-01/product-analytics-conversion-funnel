@@ -9,9 +9,9 @@
 ![DuckDB](https://img.shields.io/badge/DuckDB-SQL-FFF000?logo=duckdb&logoColor=black)
 ![Matplotlib](https://img.shields.io/badge/Matplotlib-Visualization-11557C)
 [![Dataset](https://img.shields.io/badge/Dataset-REES46-087E8B)](https://rees46.com/en/datasets)
-![Status](https://img.shields.io/badge/Analysis-Step_08_Completed-25665B)
+![Status](https://img.shields.io/badge/Analysis-Step_09_Completed-25665B)
 
-[Overview](#overview) · [Results](#results) · [Business questions](#business-questions) · [Definitions and limitations](#definitions-and-limitations) · [Dataset](#dataset) · [Script guide](#script-guide) · [Run locally](#run-locally)
+[Overview](#overview) · [Results](#results) · [Cart recovery](#cart-abandonment-and-recovery) · [Business questions](#business-questions) · [Definitions and limitations](#definitions-and-limitations) · [Dataset](#dataset) · [Script guide](#script-guide) · [Run locally](#run-locally)
 
 </div>
 
@@ -37,11 +37,13 @@ The conversion funnel adds a comparison across three analytical grains: user, se
 
 Stage 08 adds chronological ordering to the same three funnel populations. Strict overall conversion is **6.36% at user grain, 2.36% at session grain and 1.70% at session-product grain**. The strongest reduction occurs at session-product grain, where 43,697 complete presence-based units do not qualify under strict chronology (23.60%). Only 210 of those units qualify when equal timestamps are allowed. At user-product grain, 175,096 of the 315,318 strictly completed journeys require more than one observed session (55.53%).
 
-The results below are based on the stage 02, 03, 04, 06, 07 and 08 exports. All **142 stage 06 checks**, **179 stage 07 checks** and **437 stage 08 checks** pass with exact count reconciliation. Stage 07 also supplies monthly active-user counts and monthly user purchase rates; the dedicated stage 05 exports were not available, so DAU, stickiness and its validation results are not reproduced. Presence, strict chronology and inclusive sensitivity are reported separately. Product performance, explicit cart-recovery windows and retention remain distinct analyses.
+[Stage 09](#cart-abandonment-and-recovery) follows products beyond the session in which they entered the cart. Of 4,838,868 carted session-product units, **12.95%** had a later purchase of that product in the same session. Among the remaining units with a full week of follow-up, **12.29%** had a matching purchase within seven days. This rate was **3.75%** after an explicit removal and **14.82%** when no such removal was recorded.
+
+The results draw on the stage 02, 03, 04, 06, 07 and 08 exports and the seven stage 09 figures. Stage 09 counts and rates reflect the precision shown in the figures, with baseline counts from stage 07. All **142 stage 06 checks**, **179 stage 07 checks** and **437 stage 08 checks** pass with exact count reconciliation. Stage 07 also supplies monthly active-user counts and monthly user purchase rates; the dedicated stage 05 exports were not available, so DAU, stickiness and its validation results are not reproduced. Presence, strict chronology and inclusive sensitivity are reported separately. Product performance and retention remain separate questions.
 
 ## Results
 
-The quality assessment, event preparation, session feature engineering, event-behavior analysis and presence-based and ordered conversion funnels cover all five monthly source files. The table summarizes the observed data, validated analytical datasets and the main behavioral and conversion findings. Raw activity and distinct prepared records are reported separately throughout.
+The quality assessment, event preparation, session feature engineering, event-behavior analysis, conversion funnels and cart recovery analysis cover all five monthly source files. The table summarizes the observed data, validated analytical datasets and the main behavioral and conversion findings. Raw activity and distinct prepared records are reported separately throughout.
 
 | Business question | Result | Detail |
 |:--|:--|:--|
@@ -85,6 +87,9 @@ The quality assessment, event preparation, session feature engineering, event-be
 | How common are strict multi-session product journeys? | **175,096 of 315,318 (55.53%)** strict complete user-product units require more than one observed session. | [Cross-session journeys](reports/tables/08_cross_session_journeys.csv) |
 | Does observed session duration relate to ordered conversion? | Strict conversion is 0% for zero-duration sessions and 15.15% for sessions longer than 30 minutes. | [Duration conversion](reports/tables/08_session_duration.csv) |
 | Does the ordered funnel reconcile with stage 07? | **437 of 437 checks passed**, with zero reported differences. | [Ordered validation](reports/tables/08_validation.csv) |
+| How often does a carted product sell later in the same session? | **12.95%** of carted session-product units have a strictly later same-product purchase within the session. | [Cart outcomes](assets/figures/09_cart_recovery_outcomes.png) |
+| How often does the same user buy the product after an incomplete session? | **7.99% within 24 hours**, **12.29% within seven days** and **15.38% within 30 days**, using complete follow-up for each window. | [Recovery windows](#how-much-follow-up-is-enough) |
+| Does removing a product distinguish later purchase behavior? | Seven-day recovery was **3.75% with a removal** and **14.82% without one**, a gap of 11.07 percentage points. | [Removal analysis](#what-does-removing-a-product-tell-us) |
 
 ### Source coverage and initial inspection
 
@@ -300,7 +305,7 @@ The 4,598 raw events without a session label correspond to 4,085 prepared record
 
 Cart removals account for 89.43% of all extra identical records. Nearly one in four raw cart-removal records is an extra identical copy, compared with about 2% for cart additions and less than 0.1% for views or purchases.
 
-This concentration matters for interpreting shopping-cart behavior. Raw event frequencies may overstate removal activity if repeated records are caused by tracking duplication; counting only distinct records may understate it if they represent genuine repeated actions. Both representations will therefore be retained when comparing cart activity. Session-level cart abandonment will be assessed from observed session behavior, rather than from the ratio of removal events to cart additions.
+This concentration matters for interpreting shopping-cart behavior. Raw event frequencies may overstate removal activity if repeated records are caused by tracking duplication; counting only distinct records may understate it if they represent genuine repeated actions. The event analysis retains both counts. Stage 09 follows individual products within and across sessions to measure cart outcomes.
 
 [Event type counts](reports/tables/03_event_type_counts.csv)
 
@@ -880,7 +885,7 @@ The 9.22% session-product purchase presence rate is not a visitor conversion rat
 
 There are 4,211,289 session-product units with a cart addition but no purchase of that product recorded within the same session. At session grain, 859,529 of 985,813 sessions with cart activity have no recorded purchase, matching the earlier stage 04 result. At user grain the proxy is lower (72.48%) because purchases elsewhere in the observed user history can qualify.
 
-The cart-without-purchase proxy uses all cart units, not only those that also contain a view. It differs from the second-stage drop-off of the closed funnel. Neither metric confirms that a cart was abandoned: the customer may purchase in a later session, or the relevant follow-up may lie outside the five-month observation window. A later analysis will distinguish product-level cart activity, removal and subsequent qualifying purchase.
+The cart-without-purchase proxy uses all cart units, not only those that also contain a view. It differs from the second-stage drop-off of the closed funnel. Neither metric confirms that a cart was abandoned: the customer may purchase in a later session, or the relevant follow-up may lie outside the five-month observation window. [Stage 09](#cart-abandonment-and-recovery) follows the same product across sessions and compares outcomes by removal history.
 
 [Funnel summary](reports/tables/07_funnel_summary.csv)
 
@@ -1095,7 +1100,99 @@ These checks support internal consistency of the observed populations and defini
 | 55.53% of strict full user-product units require multiple observed sessions | What share of carted user-product units is purchased later, and within which follow-up windows? |
 | November remains the strongest month under strict ordering | Does the subsequent decline reflect product mix or changes in within-product conversion? |
 
-A useful next step is cart abandonment and recovery analysis with product-level matching and explicit observation windows. This would connect the single-session drop-off and cross-session journey findings without labeling every incomplete observed path as a permanently lost purchase.
+### Cart abandonment and recovery
+
+**How much of the apparent drop-off is still visible a week later?** In 87.05% of carted session-product units, the user did not buy that product after adding it to the cart during the same session. Among those cases with seven full days of follow-up, **12.29%** had a matching purchase within the week. Stopping at the session boundary misses these later purchases.
+
+Stage 09 starts with all **4,838,868 carted session-product units** from the [stage 07 baseline](#cart-without-purchase-baseline). Each user, session and product combination counts once, starting at its first cart addition. Repeated additions of the same product within that session do not increase the count. Unlike the [ordered funnel](#ordered-funnel-analysis), this analysis requires no preceding product view.
+
+| Outcome | Approximate units | Share of all carted session-product units |
+|:--|--:|--:|
+| Same product purchased after the first cart addition in the same session | 626,400 | 12.95% |
+| No same-session completion, followed by a matching purchase after the session | 640,000 | 13.23% |
+| No qualifying purchase observed before coverage ended | 3.57 million | 73.83% |
+
+![Observed outcomes for all carted session-product units](assets/figures/09_cart_recovery_outcomes.png)
+
+The number of later matches slightly exceeds the number of same-session completions. A shopper who adds the same product in two sessions and buys it in a third illustrates why the distinction matters. That one purchase can match both earlier additions. The chart counts session-product units, so the 640,000 matches cannot be interpreted as distinct orders or additional sales. Counts and percentages are rounded independently.
+
+For each incomplete unit, I looked for the first purchase by the **same user of the same product** strictly after the last eligible event in the entire session, including activity on other products. Follow-up ends at the last recorded event before a missing UTC day or the end of the dataset. A purchase beyond a gap is recorded separately. This rule limits how far a match can extend, although daily activity alone cannot establish that tracking was complete.
+
+[Cart summary](reports/tables/09_cart_summary.csv) · [Recovery summary](reports/tables/09_recovery_summary.csv) · [Calendar coverage](reports/tables/09_calendar_coverage.csv)
+
+#### Does the order of events change the result?
+
+| Unit | Carted units | No purchase anywhere in the unit | No purchase strictly after the first cart addition |
+|:--|--:|--:|--:|
+| Session, any product | 985,813 | 87.19% | 87.27% |
+| Session-product, same product | 4,838,868 | 87.03% | 87.05% |
+
+![Cart non-completion by purchase presence and chronological order](assets/figures/09_cart_abandonment.png)
+
+A purchase recorded before or at the first cart addition can satisfy the presence rule. Requiring a later timestamp raises non-completion by just **0.02 percentage points** for the same product. The much larger difference in stage 08 concerned the full view → cart → purchase sequence. Once the analysis starts at the cart, the two definitions give nearly identical results.
+
+![Monthly non-completion by first eligible event month](assets/figures/09_monthly_cart_abandonment.png)
+
+The two lines nearly overlap in every month. At session level, non-completion fell from roughly 89% in October to 86% in December before rising again. At product level it stayed close to 86–87% through January and reached about 88% in February. These months refer to the first eligible event in each unit, consistent with stage 08.
+
+#### How much follow-up is enough?
+
+A cart recorded near the end of February has little time to produce a later match. For each window, I included only cases with coverage through the full period after the session ended. This rule also excludes an early match if the full window was unavailable. The second column includes products purchased only before or at the first cart addition. The third excludes those cases.
+
+| Time after session end | No strictly later purchase in the session | No purchase at all in the session |
+|:--|--:|--:|
+| 1 hour | 3.31% | 3.30% |
+| 24 hours | 7.99% | 7.99% |
+| 7 days | 12.29% | 12.29% |
+| 30 days | 15.38% | 15.38% |
+
+![Recovery by window, cumulative recovery in a fixed cohort and incomplete follow-up](assets/figures/09_recovery_windows.png)
+
+The **13.23%** in the outcomes chart uses all carted session-product units and whatever follow-up was available. The **15.38%** above uses only incomplete units with 30 full days of coverage. Roughly 23% of candidates lack that much follow-up, compared with about 5% at seven days. The two percentages answer different questions.
+
+To compare time windows directly, the middle panel follows the same group for 30 days. About **12.7%** had a match by day seven, rising to **15.38%** by day 30. That puts roughly **four in five** of the 30-day matches within the first week. I would use seven days for routine comparisons and keep 30 days as a follow-up measure for older cohorts.
+
+[Recovery windows](reports/tables/09_recovery_windows.csv) · [Metric definitions](reports/tables/09_metric_definitions.csv)
+
+#### Which month had the highest recovery rate?
+
+![Post-session recovery by month of first cart addition and observation window](assets/figures/09_monthly_cart_recovery.png)
+
+November led at every available horizon. Its seven-day rate was approximately **13.8%**, compared with **11.2%** in October and February. The seven-day rate rose from about 12.1% in December to 12.5% in January. November also had the highest strict same-product funnel conversion in stage 08. Both measures peaked in November, even though they start with different groups of shoppers.
+
+Recovery cohorts use the month of the **first cart addition** for that product in the session. A session that starts on October 31 and first adds the product on November 1 enters the October session baseline and the November recovery cohort. February has no complete 30-day window because the data end that month. Its missing point means **unavailable**, and treating it as zero would create a false decline.
+
+[Monthly cart baseline](reports/tables/09_monthly_cart.csv) · [Monthly recovery windows](reports/tables/09_recovery_windows.csv)
+
+#### When did observed purchases occur?
+
+![Time from first cart addition to same-session purchase and from session end to a later match](assets/figures/09_purchase_timing.png)
+
+Of the products purchased after a cart addition in the same session, **85.94%** were purchased within an hour of that addition and **98.20%** within a day. Later matches followed a different pattern. Measured from the end of the original session, **21.75%** occurred within an hour, another **30.63%** in the rest of the first day and **27.27%** between one and seven days.
+
+The first day therefore accounts for **52.38% of observed post-session matches**. The 24-hour recovery rate of **7.99%** uses a much wider denominator that includes eligible cases with no subsequent purchase. The timing chart only describes cases where a purchase was observed.
+
+[Purchase timing](reports/tables/09_purchase_timing.csv)
+
+#### What does removing a product tell us?
+
+| Same-product removal after the first addition | Same-session completion | Seven-day recovery among incomplete units with full follow-up |
+|:--|--:|--:|
+| Removal observed before completion | 5.13% | 3.75% |
+| No such removal observed | 15.05% | 14.82% |
+| Difference in percentage points | 9.92 | 11.07 |
+
+![Same-session completion and seven-day recovery by product removal history](assets/figures/09_removal_behavior.png)
+
+Stage 06 found that **62.42% of purchase sessions** contained a removal. A shopper can remove one product and buy another. Following the removed product itself reveals a different pattern. The seven-day recovery rate for removed products was **11.07 percentage points lower** than the rate for products without a recorded removal.
+
+A removal counts only if it follows the first addition and precedes the first qualifying same-session purchase, or if it follows the addition and no such purchase occurs. The groups reflect actions taken during the session. A change of mind could explain both the removal and the lower purchase rate, so these results cannot establish that removing a product caused a lost sale.
+
+[Removal behavior](reports/tables/09_removal_behavior.csv) · [Matching logic](sql/09_cart_recovery.sql)
+
+#### How I would test a cart reminder
+
+I would first test reminders for products that shoppers left in the cart without an observed removal. After a 24-hour wait, I would select one eligible product per user, exclude products already purchased, and randomly assign users to a reminder or a holdout group. I would compare the share of users who buy the selected product within seven days of assignment, with a 30-day check for purchases that may simply have shifted earlier. The holdout would show how often shoppers buy without the new reminder. The historical data contain no reminder assignments, so these recovery rates alone cannot measure its impact.
 
 ## Business questions
 
@@ -1106,6 +1203,8 @@ A useful next step is cart abandonment and recovery analysis with product-level 
 - How different are simple event-presence conversion rates from an ordered funnel?
 - How much time passes between a product view, adding it to the cart and completing a purchase?
 - How frequently do cart additions lead to removals or end without a recorded purchase?
+- How often does the same user purchase the product within an hour, a day, a week or a month after the session ends?
+- How does seven-day recovery differ when the shopper explicitly removes the product?
 
 ### Product and category performance
 
@@ -1203,6 +1302,11 @@ The following definitions establish the denominators and scope for the reported 
 | Same-product share of full sessions | Complete sessions with at least one same-product full path divided by full sessions under the same ordering rule | Session |
 | Cross-session-required share | Complete user-product units without any qualifying same-session product path divided by all full user-product units under the same rule | User-product |
 | Cart abandonment proxy | Sessions with a cart addition but no observed purchase in that session divided by sessions with a cart addition; no ordering or same-product requirement | Session |
+| Strict cart non-completion | Carted units with no purchase strictly after the first addition divided by all carted units at that grain | Session / session-product |
+| Post-session match | First purchase by the same user of the same product strictly after the final eligible session event and within continuous observed coverage, for an incomplete unit | Session-product |
+| Fixed-window recovery rate | Incomplete units with a match by the specified deadline and full follow-up divided by all incomplete units with full follow-up for that window | Session-product |
+| Common 30-day cohort | Incomplete units with at least 30 days of follow-up, using the same denominator at all four horizons | Session-product |
+| Recovery cohort month | UTC month of the first cart addition for the product in the session | Session-product |
 | Time to purchase | Elapsed time between the specified qualifying event and subsequent purchase | Ordered session / product |
 | Repeat purchase rate | Users purchasing in at least two distinct sessions divided by observed buyers | User |
 | Retention rate | Users from a cohort active in a later period divided by the original eligible cohort size | User cohort |
@@ -1214,7 +1318,7 @@ Session purchase rate and overall funnel conversion answer different questions. 
 - The observation period is finite. A user's first recorded event is not necessarily their first visit, and a user with no later activity is not necessarily lost.
 - Some sessions may begin before or end after the observed data window. Apparent cart abandonment and retention must therefore be interpreted within the available follow-up period.
 - Observed duration measures the span of recorded eligible events, not active time or a verified visit length. Source session identifiers can span long periods; zero duration is not a bounce-rate measure. Inactivity-based session definitions warrant sensitivity testing.
-- Monthly session statistics use the first observed eligible session event month, while monthly event and user statistics use the event month. Monthly session-product statistics use the first observed month of the triple, which can differ from its containing session month. Monthly distinct user totals cannot be summed to obtain the overall distinct user count.
+- Monthly session statistics use the first observed eligible session event month, while monthly event and user statistics use the event month. Session-product funnel and cart baseline statistics use the first observed month of the triple, which can differ from its containing session month. Stage 09 recovery cohorts use the first cart month instead. Monthly distinct user totals cannot be summed to obtain the overall distinct user count.
 - Presence-based funnels establish co-occurrence, not event chronology. User- and session-level stages may concern different products, while session-product stages require the same product. The counts and rates have different populations and must not be interpreted as interchangeable measures of conversion.
 - Purchases or cart activity without an observed earlier stage do not necessarily imply incorrect tracking, a skipped step or abandonment. Earlier interactions may fall outside the observation unit or data window.
 - The source does not identify a separate checkout step, payment errors, acquisition channels, device types or experimental assignments.
@@ -1223,8 +1327,9 @@ Session purchase rate and overall funnel conversion answer different questions. 
 - Brand and category-code coverage is incomplete at 57.68% and 1.71% of raw event rows, respectively. Missing labels should not silently exclude otherwise eligible events.
 - Session labels are not universally unique to one user. Session-level calculations must use the composite user-session key and account for sessions spanning monthly files.
 - Identical records and equal timestamps do not establish true event multiplicity or a unique order of actions. Stage 08 compares strict and inclusive chronology, but strict recorded timestamps still do not identify a verified order or basket.
-- Ordered paths use the available observation window without a maximum time gap or removal-based termination. Same-product paths can span multiple sessions in the user-product analysis; the cross-session-required measure excludes events with invalid session identifiers and does not enumerate every possible cross-session path.
+- Stage 08 ordered paths use the available observation window without a maximum time gap or removal-based termination. Same-product paths can span multiple sessions in the user-product analysis; the cross-session-required measure excludes events with invalid session identifiers and does not enumerate every possible cross-session path.
 - A session-product path is a qualifying sequence for a product, not a reconstruction of cart quantity or inventory, and a cross-session path is not a directly matched cart-recovery transaction.
+- Stage 09 allows one later purchase to match multiple earlier sessions. A matching purchase may come from a new cart. Missing UTC dates break follow-up, and shorter histories are excluded from windows they cannot cover.
 - Temporal activity is measured in UTC, not customer-local time. Differences in peak hours do not establish a sequence of actions by the same individual or a causal marketing opportunity.
 - Purchase-presence groups are defined over the complete observed session. Engagement measures computed after the session are descriptive, not features available before a purchase occurs.
 - Differences between user segments or products are observational associations. They do not establish that a specific interface change, price or marketing intervention caused conversion.
@@ -1301,6 +1406,9 @@ This diagram illustrates logical analytical relationships, not separate source t
 | [08_ordered_funnel.sql](sql/08_ordered_funnel.sql) | Use per-unit timestamp bounds and all qualifying cart events to find strict and inclusive sequences | Hash-partitioned eligible event histories | Ordered unit flags |
 | [08_analyze_ordered_funnel.py](scripts/08_analyze_ordered_funnel.py) | Compare chronology rules, classify purchase paths, measure same-product and cross-session paths and reconcile the stage 07 baseline | Stage 03/04 Parquet and validation reports, stage 07 baseline and validation + stage 08 SQL | [Ordered funnel summary](reports/tables/08_ordered_funnel_summary.csv) · [Cross-session journeys](reports/tables/08_cross_session_journeys.csv) · [Validation](reports/tables/08_validation.csv) |
 | [08_plot_ordered_funnel.py](scripts/08_plot_ordered_funnel.py) | Compare ordered conversion, timestamp sensitivity, product journeys and session duration | Stage 08 CSV reports | Six ordered-funnel figures |
+| [09_cart_recovery.sql](sql/09_cart_recovery.sql) | Identify cart additions, removals, same-session completions and the first subsequent same-product purchase | Eligible events by user partition and UTC coverage dates | Session, session-product and matched cart tables |
+| [09_analyze_cart_recovery.py](scripts/09_analyze_cart_recovery.py) | Reconcile stage 08 totals and calculate outcomes, follow-up, timing and removal measures | Event Parquet, stage 03/04/08 validation, stage 08 summaries and stage 09 SQL | [Cart summary](reports/tables/09_cart_summary.csv) · [Recovery windows](reports/tables/09_recovery_windows.csv) · [Validation](reports/tables/09_validation.csv) |
+| [09_plot_cart_recovery.py](scripts/09_plot_cart_recovery.py) | Compare cart outcomes, monthly cohorts, time windows and removal groups | Stage 09 CSV reports | Seven cart analysis figures |
 
 ### Stage 01 — Data understanding output files
 
@@ -1446,6 +1554,29 @@ The analysis runner generates nine CSV reports; the plotting script generates si
 | [08_product_journeys.png](assets/figures/08_product_journeys.png) | Same-product session paths and cross-session-required user-product journeys |
 | [08_session_duration_conversion.png](assets/figures/08_session_duration_conversion.png) | Session counts and conversion by observed duration |
 
+### Stage 09 — Cart abandonment and recovery output files
+
+The analysis writes eight analytical CSV files and one validation report. The plotting script reads the reports and generates seven PNG figures.
+
+| Report or figure | Contents |
+|:--|:--|
+| [09_cart_summary.csv](reports/tables/09_cart_summary.csv) | Overall purchase presence, strict completion and non-completion at both grains |
+| [09_monthly_cart.csv](reports/tables/09_monthly_cart.csv) | Session and session-product baselines by first eligible event month |
+| [09_recovery_summary.csv](reports/tables/09_recovery_summary.csv) | Candidate counts, observed matches and purchases beyond a gap by scope and first-cart month |
+| [09_recovery_windows.csv](reports/tables/09_recovery_windows.csv) | Window-specific rates, incomplete follow-up and cumulative rates for the common 30-day cohort |
+| [09_purchase_timing.csv](reports/tables/09_purchase_timing.csv) | Five delay bands for same-session completions and post-session matches |
+| [09_removal_behavior.csv](reports/tables/09_removal_behavior.csv) | Completion and recovery by removal history |
+| [09_calendar_coverage.csv](reports/tables/09_calendar_coverage.csv) | Observed and missing UTC dates, contiguous blocks and coverage boundaries |
+| [09_metric_definitions.csv](reports/tables/09_metric_definitions.csv) | Cohort rules, time origins and metric definitions |
+| [09_validation.csv](reports/tables/09_validation.csv) | Checks against stage 08, monthly totals, coverage, matching rules and follow-up denominators |
+| [09_cart_abandonment.png](assets/figures/09_cart_abandonment.png) | Purchase presence and ordering by grain |
+| [09_monthly_cart_abandonment.png](assets/figures/09_monthly_cart_abandonment.png) | Monthly non-completion using both rules |
+| [09_cart_recovery_outcomes.png](assets/figures/09_cart_recovery_outcomes.png) | Three outcomes across all carted session-product units |
+| [09_recovery_windows.png](assets/figures/09_recovery_windows.png) | Recovery rates and incomplete follow-up by horizon |
+| [09_monthly_cart_recovery.png](assets/figures/09_monthly_cart_recovery.png) | First-cart month cohorts by follow-up window |
+| [09_purchase_timing.png](assets/figures/09_purchase_timing.png) | Conditional timing of observed purchases |
+| [09_removal_behavior.png](assets/figures/09_removal_behavior.png) | Same-session completion and seven-day recovery by removal group |
+
 ## Run locally
 
 ### 1. Download the source files
@@ -1546,6 +1677,12 @@ Run [scripts/08_analyze_ordered_funnel.py](scripts/08_analyze_ordered_funnel.py)
 
 Review [08_validation.csv](reports/tables/08_validation.csv) before interpreting the results. The reported run passes all 437 checks. Then run [scripts/08_plot_ordered_funnel.py](scripts/08_plot_ordered_funnel.py) to generate the six PNG figures from the aggregate reports. No standalone SQL execution, command-line arguments or additional libraries are required.
 
+### 12. Analyze cart outcomes and generate figures
+
+Run [scripts/09_analyze_cart_recovery.py](scripts/09_analyze_cart_recovery.py) in PyCharm. It reads `dataset/processed/events.parquet`, requires successful validation reports from stages 03, 04 and 08, and uses the [overall](reports/tables/08_ordered_funnel_summary.csv) and [monthly](reports/tables/08_monthly_ordered_funnel.csv) stage 08 summaries. The runner groups eligible events by UTC date, then executes [sql/09_cart_recovery.sql](sql/09_cart_recovery.sql) across 16 user partitions. The defaults are four threads and a 4 GB DuckDB memory limit. Allow space for temporary files under `dataset/processed/`.
+
+Check [09_validation.csv](reports/tables/09_validation.csv) for failed comparisons. Once every check passes, run [scripts/09_plot_cart_recovery.py](scripts/09_plot_cart_recovery.py) to generate the seven charts in `assets/figures/`. Both scripts run directly without command-line arguments.
+
 ## Repository structure
 
 | Folder | Contents |
@@ -1556,7 +1693,7 @@ Review [08_validation.csv](reports/tables/08_validation.csv) before interpreting
 | `sql/` | Reproducible DuckDB inspection and analysis queries |
 | `reports/tables/` | Generated CSV summaries and analysis tables |
 | `reports/notes/` | Metric definitions and analysis notes |
-| `assets/figures/` | Data quality, event preparation, session features, product KPIs, event-behavior, presence-based and ordered conversion-funnel figures |
+| `assets/figures/` | Data quality, event preparation, session features, product KPIs, event behavior, conversion funnels and cart recovery figures |
 | `powerbi/` | Reserved for Power BI reports |
 | `requirements.txt` | Python project dependencies |
 | `.gitignore` | Rules for excluding local source data and development artifacts |
