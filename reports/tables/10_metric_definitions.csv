@@ -1,0 +1,28 @@
+metric,definition
+population,Stage 03 session-eligible events. Each product unit is one user-session-product triple.
+raw_events,"Sum of event_multiplicity. Views, additions, removals and purchases are weighted event counts."
+unique_viewers / unique_buyers,Distinct users per product and period. Never add across products or months to count people.
+recorded_purchase_value,"Eligible purchase price times multiplicity, summed. Blank with no eligible purchases. Not verified revenue."
+median_price,"Weighted median eligible view price, including zero. Blank when unavailable. No purchase-price substitution."
+category_id,Single nonblank category for this product. Blank for missing or inconsistent categories.
+period,"UTC month of first eligible event for this triple. Entire unit assigned to it, including later events."
+view_units / cart_units / purchase_units,"Units with that event, independently of chronology."
+strict_cart_units,Units with any view strictly before a cart addition of the same product.
+strict_full_units,"Units with a strictly ordered view, cart and purchase in the same session for this product."
+view_to_cart_pct,100 * strict_cart_units / view_units.
+cart_to_purchase_pct,100 * strict_full_units / strict_cart_units.
+conversion_pct,100 * strict_full_units / view_units. All undefined rates are blank.
+dropoff,Previous strict stage minus next stage. Percentages use the previous stage.
+strict_cart_purchase,"Any purchase after first cart within the unit, with no view requirement."
+cart_removal_pct,100 * units removed after first cart and before completion (or with no completion) / cart_units.
+candidate_units,All cart units without a strictly later same-session purchase. Denominator for noncompletion_pct is cart_units.
+observed_recovered_units,Stage 09 candidates matched before a UTC coverage break. One purchase may match several units.
+recovery_7d_pct,100 * matches within 7 days after session end / candidates with full week. Both counts require full coverage.
+price_band,Product median view price band. Rates pool session-product counts. Association only.
+in_first_80pct,Smallest leading group reaching 80% of weighted purchase events. Catalog includes products with no sales.
+benchmark_pct,"Pooled strict conversion of other products with >= 100 views in session-product units. Require 5 peers and 500 peer units. Try category plus price, category, then price."
+gap_pp,Product conversion minus leave-one-out peer rate in percentage points.
+potential_completions,"view_units * max(0, -gap_pp) / 100. Scenario estimate of additional completed units. No causal inference."
+segment,High traffic starts at the rounded-up 75% quantile of qualifying traffic volumes before peer checks. Conversion compared with own peer rate.
+upper_below_peer,95% Wilson upper bound below observed peer rate for a scored product. Screening only. Repeated users and peer uncertainty are not modeled.
+monthly recovery,"By first unit event month, unlike stage 09 first-cart cohorts. Reconcile recovery to stage 09 overall only."

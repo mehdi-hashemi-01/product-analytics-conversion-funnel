@@ -9,9 +9,9 @@
 ![DuckDB](https://img.shields.io/badge/DuckDB-SQL-FFF000?logo=duckdb&logoColor=black)
 ![Matplotlib](https://img.shields.io/badge/Matplotlib-Visualization-11557C)
 [![Dataset](https://img.shields.io/badge/Dataset-REES46-087E8B)](https://rees46.com/en/datasets)
-![Status](https://img.shields.io/badge/Analysis-Step_09_Completed-25665B)
+![Status](https://img.shields.io/badge/Analysis-Step_10_Completed-25665B)
 
-[Overview](#overview) · [Results](#results) · [Cart recovery](#cart-abandonment-and-recovery) · [Business questions](#business-questions) · [Definitions and limitations](#definitions-and-limitations) · [Dataset](#dataset) · [Script guide](#script-guide) · [Run locally](#run-locally)
+[Overview](#overview) · [Results](#results) · [Cart recovery](#cart-abandonment-and-recovery) · [Product performance](#product-performance-and-conversion) · [Business questions](#business-questions) · [Definitions and limitations](#definitions-and-limitations) · [Dataset](#dataset) · [Script guide](#script-guide) · [Run locally](#run-locally)
 
 </div>
 
@@ -39,11 +39,13 @@ Stage 08 adds chronological ordering to the same three funnel populations. Stric
 
 [Stage 09](#cart-abandonment-and-recovery) follows products beyond the session in which they entered the cart. Of 4,838,868 carted session-product units, **12.95%** had a later purchase of that product in the same session. Among the remaining units with a full week of follow-up, **12.29%** had a matching purchase within seven days. This rate was **3.75%** after an explicit removal and **14.82%** when no such removal was recorded.
 
-The results draw on the stage 02, 03, 04, 06, 07 and 08 exports and the seven stage 09 figures. Stage 09 counts and rates reflect the precision shown in the figures, with baseline counts from stage 07. All **142 stage 06 checks**, **179 stage 07 checks** and **437 stage 08 checks** pass with exact count reconciliation. Stage 07 also supplies monthly active-user counts and monthly user purchase rates; the dedicated stage 05 exports were not available, so DAU, stickiness and its validation results are not reproduced. Presence, strict chronology and inclusive sensitivity are reported separately. Product performance and retention remain separate questions.
+[Stage 10](#product-performance-and-conversion) compares traffic, conversion and later purchases by product. **16.8% of the observed catalog accounts for 80% of purchase events**. Among 3,927 high-traffic products with a qualifying benchmark, **2,083 (53.0%)** converted below their peers. Product 5808664 had the largest estimated gap in completed paths at its existing traffic level.
+
+The results draw on the stage 02, 03, 04, 06, 07 and 08 exports and the figures from stages 09 and 10. Calculations from those figures use the displayed precision. The stage 09 and 10 validation counts are omitted because the reports were unavailable for review. All **142 stage 06 checks**, **179 stage 07 checks** and **437 stage 08 checks** pass with exact count reconciliation. Stage 07 also supplies monthly active-user counts and monthly user purchase rates; the dedicated stage 05 exports were not available, so DAU, stickiness and its validation results are not reproduced. Presence, strict chronology and inclusive sensitivity are reported separately.
 
 ## Results
 
-The quality assessment, event preparation, session feature engineering, event-behavior analysis, conversion funnels and cart recovery analysis cover all five monthly source files. The table summarizes the observed data, validated analytical datasets and the main behavioral and conversion findings. Raw activity and distinct prepared records are reported separately throughout.
+The quality assessment, event preparation, session feature engineering, event-behavior analysis, conversion funnels, cart recovery and product performance analyses cover all five monthly source files. The table summarizes the observed data, validated analytical datasets and the main behavioral and conversion findings. Raw activity and distinct prepared records are reported separately throughout.
 
 | Business question | Result | Detail |
 |:--|:--|:--|
@@ -90,6 +92,10 @@ The quality assessment, event preparation, session feature engineering, event-be
 | How often does a carted product sell later in the same session? | **12.95%** of carted session-product units have a strictly later same-product purchase within the session. | [Cart outcomes](assets/figures/09_cart_recovery_outcomes.png) |
 | How often does the same user buy the product after an incomplete session? | **7.99% within 24 hours**, **12.29% within seven days** and **15.38% within 30 days**, using complete follow-up for each window. | [Recovery windows](#how-much-follow-up-is-enough) |
 | Does removing a product distinguish later purchase behavior? | Seven-day recovery was **3.75% with a removal** and **14.82% without one**, a gap of 11.07 percentage points. | [Removal analysis](#what-does-removing-a-product-tell-us) |
+| How concentrated are purchase events? | **9,149 products** account for 80% of purchase events. The top 20% account for 83.5%. | [Pareto analysis](#how-concentrated-are-purchases) |
+| Does the most viewed product convert best? | **5809910** has the most completed paths (1,058) and converts at 1.38%. **5686099** leads the rate ranking at 13.64% among products with at least 100 viewed sessions. | [Product funnels](#where-do-high-volume-products-lose-shoppers) |
+| Which products merit a closer look? | **5808664** and **5649236** rank among the top three opportunities and the ten largest pre-cart losses. | [Opportunity matrix](#which-products-warrant-a-closer-look) |
+| Which product has the highest seven-day recovery rate? | **5786840** at 33.71% among products with at least 100 eligible incomplete carts. | [Recovery by product](#what-happens-after-the-session-ends) |
 
 ### Source coverage and initial inspection
 
@@ -1194,6 +1200,107 @@ A removal counts only if it follows the first addition and precedes the first qu
 
 I would first test reminders for products that shoppers left in the cart without an observed removal. After a 24-hour wait, I would select one eligible product per user, exclude products already purchased, and randomly assign users to a reminder or a holdout group. I would compare the share of users who buy the selected product within seven days of assignment, with a 30-day check for purchases that may simply have shifted earlier. The holdout would show how often shoppers buy without the new reminder. The historical data contain no reminder assignments, so these recovery rates alone cannot measure its impact.
 
+### Product performance and conversion
+
+Product **5809910** led the catalog in views, purchase events and completed funnels. Yet only **1.38%** of sessions that viewed it completed the full sequence, below the [pooled rate of 1.70%](#presence-versus-ordered-conversion). Product **5808664** ranked first when I measured how many more paths might finish if each product matched its peers. These rankings point to two different decisions. One tells us where to monitor a large share of activity. The other helps decide where to investigate a conversion gap.
+
+#### How concentrated are purchases?
+
+![Cumulative purchase events by share of the observed product catalog](assets/figures/10_product_pareto.png)
+
+Just **9,149 products (16.8% of the observed catalog)** accounted for 80% of purchase events. The top fifth accounted for **83.5%**. I ranked every product with eligible session activity, including those with no purchases, and counted through the product that crossed the 80% threshold.
+
+This gives the team a manageable list for monitoring sudden drops in purchase activity. A decision about which products to stock would also require availability, margins and substitution data. The curve measures event volume, and a product’s share of revenue could look quite different.
+
+#### Do the most viewed products also lead in purchases?
+
+![Products ranked by view events and distinct viewers](assets/figures/10_top_viewed_products.png)
+
+![Products ranked by purchase events and distinct buyers](assets/figures/10_top_purchased_products.png)
+
+Only **five products** appear in both top-ten lists for view events and purchase events. Product 5809910 recorded **93,524 views from 53,389 viewers** and **7,549 purchase events from 7,049 buyers**. It attracted just over three times as many views as the runner-up, 5809912. Meanwhile, 5854897 ranked second for purchases with 4,631 events and 4,285 buyers despite falling outside the ten most viewed products.
+
+Dividing buyers by viewers would mix people who may have followed different paths. To measure conversion, I followed the same user and product within one session and required a view, a later cart addition and a still later purchase.
+
+#### Where do high-volume products lose shoppers?
+
+![Highest strict conversion rates and largest counts of completed paths](assets/figures/10_product_conversion.png)
+
+![Viewed sessions lost before cart and ordered carts lost before purchase](assets/figures/10_product_dropoff.png)
+
+Product **5686099** had the highest conversion rate at **13.64%** among products with at least 100 viewed sessions. None of the ten rate leaders appeared in the top ten by completed paths. To see how traffic changes the picture, I reconstructed the funnel for the four products that appear in both drop-off panels and the completed-path ranking.
+
+| Product ID | Viewed sessions | Reached cart after view | Completed paths | View to cart | Cart to purchase | Overall |
+|:--|--:|--:|--:|--:|--:|--:|
+| 5809910 | 76,469 | 7,592 | 1,058 | 9.93% | 13.94% | 1.38% |
+| 5809912 | 24,332 | 3,004 | 395 | 12.35% | 13.15% | 1.62% |
+| 5751383 | 20,222 | 2,052 | 358 | 10.15% | 17.45% | 1.77% |
+| 5751422 | 18,444 | 1,453 | 293 | 7.88% | 20.17% | 1.59% |
+| **All products pooled** | **8,324,479** | **924,090** | **141,485** | **11.10%** | **15.31%** | **1.70%** |
+
+For 5809910, the **68,877** viewed sessions without a subsequent cart, **6,534** ordered carts without a subsequent purchase and **1,058** completions sum to **76,469** viewed sessions. The 93,524 raw views include repeat views. Using them as the denominator would understate conversion.
+
+Products 5809912 and 5751422 finished just 0.03 percentage points apart, but their bottlenecks differed. For 5809912, a relatively high share of viewers added the product to their cart, then only 13.15% of those paths finished. I would inspect removals and later purchases first. For 5751422, one in five ordered carts finished, but only 7.88% of viewed sessions reached the cart. I would start with product-page information and availability at the time of the view.
+
+#### Which products warrant a closer look?
+
+![Product traffic versus conversion gap and the ten largest estimated opportunities](assets/figures/10_product_opportunity_matrix.png)
+
+The matrix covers **15,683 products** with at least 100 viewed sessions and a qualifying comparison group. The traffic cutoff is the 75th percentile among products meeting the view threshold. The vertical axis shows each product’s conversion rate minus its peer rate in percentage points.
+
+| Segment | Products | Traffic | Conversion relative to peers |
+|:--|--:|:--|:--|
+| Star Products | 1,844 | High | At or above |
+| High-Traffic Underperformers | 2,083 | High | Below |
+| Hidden Gems | 4,675 | Lower | At or above |
+| Low Performers | 7,081 | Lower | Below |
+
+Of the 3,927 high-traffic products in the matrix, **53.0%** converted below their peers. I excluded the product itself from its benchmark and pooled the completed paths and viewed sessions of the remaining products. The first choice was the same category and price band. If fewer than five other eligible products or 500 viewed sessions remained, I tried category alone, then price band alone. Products without a qualifying group stayed unranked.
+
+The opportunity estimate holds viewed sessions constant and multiplies them by the positive difference between peer and product conversion, expressed as a fraction.
+
+| Product ID | Additional completed paths if the product matched its peers | Viewed sessions without a later cart |
+|:--|--:|--:|
+| 5808664 | 196.1 | 15,370 |
+| 5828610 | 169.0 | Outside the displayed top ten |
+| 5649236 | 108.5 | 16,313 |
+| 5769877 | 101.6 | Outside the displayed top ten |
+| 5793703 | 96.8 | Outside the displayed top ten |
+
+The ten displayed estimates sum to about **1,071 additional completed paths** under this scenario. I would start with **5808664** and **5649236** because both also appear among the largest pre-cart losses. Before testing a page change, I would verify the peer group, compare each transition against similar products and check whether the gap persists across months. The estimate assumes unchanged traffic and gives no guarantee of incremental orders or revenue.
+
+#### What happens after the session ends?
+
+![Seven-day purchase matches and recovery rates for incomplete product carts](assets/figures/10_product_recovery.png)
+
+Product 5809910 had the most seven-day matches (**3,316**), followed by 5854897 (**2,181**). Product **5786840** led by rate at **33.71%**, compared with **12.29%** across all eligible candidates in [stage 09](#how-much-follow-up-is-enough). Ranking by rate required at least 100 incomplete units with seven full days of coverage.
+
+The 3,316 matches cannot be divided by the 6,534 ordered cart losses above. Recovery includes carts without a prior view and requires a full week of follow-up. A later purchase can also match more than one earlier cart. For products with frequent later purchases, a reminder experiment should include a holdout group to measure how many shoppers would have returned anyway.
+
+#### How does conversion vary by price?
+
+![Conversion by median eligible view price and pooled price band](assets/figures/10_price_vs_conversion.png)
+
+Across positive median view prices, conversion fell from **1.93%** in the lowest band (above 0 through 5) to **1.67%**, **1.60%**, **1.12%** and finally **0.66%** above 50. The lowest positive band converted about **2.9 times** as often as the highest. Products with a median of zero converted at **0.42%** and were kept separate because the meaning of a recorded zero is uncertain.
+
+Each band pools viewed sessions across products. The 100-session filter applies to the scatter plot only. To investigate pricing, I would compare the same products across periods with different observed prices and check changes in availability and traffic. Comparing different products across bands cannot establish the effect of a discount.
+
+#### Why did November convert better than October?
+
+![Monthly conversion from view to cart and from view through cart to purchase](assets/figures/10_monthly_product_performance.png)
+
+| First eligible event month | View to cart | Cart to purchase, approximate | View through cart to purchase |
+|:--|--:|--:|--:|
+| October 2019 | 13.57% | 12.6% | 1.71% |
+| November 2019 | 11.19% | 16.9% | 1.89% |
+| December 2019 | 10.09% | 16.8% | 1.70% |
+| January 2020 | 10.47% | 16.0% | 1.67% |
+| February 2020 | 10.20% | 15.0% | 1.53% |
+
+October led in cart additions per viewed session. November led in completed paths per viewed session because a larger share of its ordered carts finished. The middle column divides the two rounded rates in the chart, so it is approximate. By February, both transitions had weakened relative to November. Overall conversion fell **0.36 percentage points**, about **19%** relative to November.
+
+All five months use the first eligible event of each user-session-product combination. A useful follow-up is to hold product weights constant across months and measure how much of the decline remains. That would help separate a change in the products shoppers viewed from a change in how often each product converted.
+
 ## Business questions
 
 ### Conversion and customer journeys
@@ -1307,6 +1414,12 @@ The following definitions establish the denominators and scope for the reported 
 | Fixed-window recovery rate | Incomplete units with a match by the specified deadline and full follow-up divided by all incomplete units with full follow-up for that window | Session-product |
 | Common 30-day cohort | Incomplete units with at least 30 days of follow-up, using the same denominator at all four horizons | Session-product |
 | Recovery cohort month | UTC month of the first cart addition for the product in the session | Session-product |
+| Product conversion | Strict same-session, same-product completions divided by viewed sessions for that product | Product |
+| Median view price | Median of eligible view prices weighted by event multiplicity, including zero | Product |
+| Purchase concentration | Cumulative share of weighted purchase events after sorting by descending count and breaking ties by product ID | Observed product catalog |
+| Peer conversion | Other eligible products’ strict completions divided by their pooled viewed session-product units | Product comparison group |
+| Conversion gap | Product conversion minus peer conversion in percentage points | Product |
+| Potential completions | Viewed sessions multiplied by the positive shortfall from the benchmark, using rates as fractions | Product scenario |
 | Time to purchase | Elapsed time between the specified qualifying event and subsequent purchase | Ordered session / product |
 | Repeat purchase rate | Users purchasing in at least two distinct sessions divided by observed buyers | User |
 | Retention rate | Users from a cohort active in a later period divided by the original eligible cohort size | User cohort |
@@ -1330,6 +1443,8 @@ Session purchase rate and overall funnel conversion answer different questions. 
 - Stage 08 ordered paths use the available observation window without a maximum time gap or removal-based termination. Same-product paths can span multiple sessions in the user-product analysis; the cross-session-required measure excludes events with invalid session identifiers and does not enumerate every possible cross-session path.
 - A session-product path is a qualifying sequence for a product, not a reconstruction of cart quantity or inventory, and a cross-session path is not a directly matched cart-recovery transaction.
 - Stage 09 allows one later purchase to match multiple earlier sessions. A matching purchase may come from a new cart. Missing UTC dates break follow-up, and shorter histories are excluded from windows they cannot cover.
+- Stage 10 assigns monthly results to the first eligible event for the product in the session. Stage 09 recovery uses the first cart month. Compare recovery totals over the full period across these stages.
+- The Wilson intervals in the opportunity report describe uncertainty around the product rate. Repeat users, peer-rate uncertainty and screening across many products limit statistical interpretation. A price-only comparison may span unrelated categories.
 - Temporal activity is measured in UTC, not customer-local time. Differences in peak hours do not establish a sequence of actions by the same individual or a causal marketing opportunity.
 - Purchase-presence groups are defined over the complete observed session. Engagement measures computed after the session are descriptive, not features available before a purchase occurs.
 - Differences between user segments or products are observational associations. They do not establish that a specific interface change, price or marketing intervention caused conversion.
@@ -1409,6 +1524,9 @@ This diagram illustrates logical analytical relationships, not separate source t
 | [09_cart_recovery.sql](sql/09_cart_recovery.sql) | Identify cart additions, removals, same-session completions and the first subsequent same-product purchase | Eligible events by user partition and UTC coverage dates | Session, session-product and matched cart tables |
 | [09_analyze_cart_recovery.py](scripts/09_analyze_cart_recovery.py) | Reconcile stage 08 totals and calculate outcomes, follow-up, timing and removal measures | Event Parquet, stage 03/04/08 validation, stage 08 summaries and stage 09 SQL | [Cart summary](reports/tables/09_cart_summary.csv) · [Recovery windows](reports/tables/09_recovery_windows.csv) · [Validation](reports/tables/09_validation.csv) |
 | [09_plot_cart_recovery.py](scripts/09_plot_cart_recovery.py) | Compare cart outcomes, monthly cohorts, time windows and removal groups | Stage 09 CSV reports | Seven cart analysis figures |
+| [10_product_performance.sql](sql/10_product_performance.sql) | Match ordered product paths and combine them with cart outcomes | User partitions and stage 09 matching tables | Product and monthly aggregates |
+| [10_analyze_product_performance.py](scripts/10_analyze_product_performance.py) | Reconcile the funnel and cart results, then calculate product rankings, concentration and peer comparisons | Prepared events, stage 03, 08 and 09 reports and stage 09 and 10 SQL | [Product summary](reports/tables/10_product_summary.csv) · [Validation](reports/tables/10_validation.csv) |
+| [10_plot_product_performance.py](scripts/10_plot_product_performance.py) | Plot product reach, conversion, recovery, prices and opportunities | Stage 10 CSV reports | Nine PNG figures |
 
 ### Stage 01 — Data understanding output files
 
@@ -1577,6 +1695,33 @@ The analysis writes eight analytical CSV files and one validation report. The pl
 | [09_purchase_timing.png](assets/figures/09_purchase_timing.png) | Conditional timing of observed purchases |
 | [09_removal_behavior.png](assets/figures/09_removal_behavior.png) | Same-session completion and seven-day recovery by removal group |
 
+### Stage 10 — Product performance and conversion output files
+
+The analysis generates 11 CSV files including validation. The chart script creates nine PNG figures.
+
+| Report or figure | Contents |
+|:--|:--|
+| [10_product_summary.csv](reports/tables/10_product_summary.csv) | Catalog totals, pooled rates, concentration and benchmark coverage |
+| [10_product_performance.csv](reports/tables/10_product_performance.csv) | Product-level reach, event counts, eligible purchase value, category and median view price |
+| [10_product_funnel.csv](reports/tables/10_product_funnel.csv) | Strict view, cart and purchase counts and transition rates |
+| [10_product_dropoff.csv](reports/tables/10_product_dropoff.csv) | Losses at both transitions in counts and percentages |
+| [10_product_recovery.csv](reports/tables/10_product_recovery.csv) | Removal, non-completion and seven-day recovery with follow-up counts |
+| [10_product_price_analysis.csv](reports/tables/10_product_price_analysis.csv) | Pooled conversion by median view price band |
+| [10_product_pareto.csv](reports/tables/10_product_pareto.csv) | Ranked purchase events, cumulative shares and the group reaching 80% |
+| [10_product_opportunity.csv](reports/tables/10_product_opportunity.csv) | Peer groups, Wilson intervals, segments and ranked scenarios |
+| [10_monthly_product_performance.csv](reports/tables/10_monthly_product_performance.csv) | Product outcomes by first eligible event month |
+| [10_metric_definitions.csv](reports/tables/10_metric_definitions.csv) | Counting rules, rate denominators and benchmark selection |
+| [10_validation.csv](reports/tables/10_validation.csv) | Source totals, monthly checks, stage 08 and 09 comparisons and bounds |
+| [10_top_viewed_products.png](assets/figures/10_top_viewed_products.png) | View events and distinct viewers |
+| [10_top_purchased_products.png](assets/figures/10_top_purchased_products.png) | Purchase events and distinct buyers |
+| [10_product_conversion.png](assets/figures/10_product_conversion.png) | Conversion rates and completed paths |
+| [10_product_dropoff.png](assets/figures/10_product_dropoff.png) | Largest losses at each step |
+| [10_product_recovery.png](assets/figures/10_product_recovery.png) | Seven-day matches and recovery rates |
+| [10_price_vs_conversion.png](assets/figures/10_price_vs_conversion.png) | Product prices and conversion by band |
+| [10_product_pareto.png](assets/figures/10_product_pareto.png) | Purchase event concentration |
+| [10_product_opportunity_matrix.png](assets/figures/10_product_opportunity_matrix.png) | Traffic, conversion gaps and additional paths under the peer scenario |
+| [10_monthly_product_performance.png](assets/figures/10_monthly_product_performance.png) | Monthly view-to-cart and overall conversion |
+
 ## Run locally
 
 ### 1. Download the source files
@@ -1601,6 +1746,7 @@ Open the repository in PyCharm and select the project's Python interpreter. Inst
 | Package | Use |
 |:--|:--|
 | `pandas` | Loading files, profiling and preparing data |
+| `numpy` | Numerical calculations and plotting |
 | `duckdb` | Local analytical SQL |
 | `matplotlib` | Analysis figures |
 | `seaborn` | Statistical visualization |
@@ -1683,6 +1829,14 @@ Run [scripts/09_analyze_cart_recovery.py](scripts/09_analyze_cart_recovery.py) i
 
 Check [09_validation.csv](reports/tables/09_validation.csv) for failed comparisons. Once every check passes, run [scripts/09_plot_cart_recovery.py](scripts/09_plot_cart_recovery.py) to generate the seven charts in `assets/figures/`. Both scripts run directly without command-line arguments.
 
+### 13. Analyze product performance and generate figures
+
+In PyCharm, run [10_analyze_product_performance.py](scripts/10_analyze_product_performance.py). It reads `dataset/processed/events.parquet` and checks the validation files from stages 03, 08 and 09. Keep the overall and monthly stage 08 ordered funnel reports, the stage 09 cart summary, monthly cart, recovery windows and removal behavior reports in `reports/tables/`.
+
+The runner executes [the stage 09 matching query](sql/09_cart_recovery.sql) followed by [the product query](sql/10_product_performance.sql) for each of 16 user partitions. DuckDB defaults to four threads and a 4 GB memory limit. Keep free space for temporary files under `dataset/processed/`.
+
+After [10_validation.csv](reports/tables/10_validation.csv) shows PASS for every check, run [10_plot_product_performance.py](scripts/10_plot_product_performance.py). Both scripts run without command-line arguments. The [Persian guide](docs/10_product_performance_FA.md) explains the comparison thresholds and how to read the outputs.
+
 ## Repository structure
 
 | Folder | Contents |
@@ -1693,7 +1847,8 @@ Check [09_validation.csv](reports/tables/09_validation.csv) for failed compariso
 | `sql/` | Reproducible DuckDB inspection and analysis queries |
 | `reports/tables/` | Generated CSV summaries and analysis tables |
 | `reports/notes/` | Metric definitions and analysis notes |
-| `assets/figures/` | Data quality, event preparation, session features, product KPIs, event behavior, conversion funnels and cart recovery figures |
+| `assets/figures/` | Data quality, event preparation, session features, product KPIs, event behavior, conversion funnels, cart recovery and product performance figures |
+| `docs/` | Stage 10 setup and interpretation guide |
 | `powerbi/` | Reserved for Power BI reports |
 | `requirements.txt` | Python project dependencies |
 | `.gitignore` | Rules for excluding local source data and development artifacts |
