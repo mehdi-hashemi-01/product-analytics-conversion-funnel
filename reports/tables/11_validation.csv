@@ -1,0 +1,16 @@
+check_name,status
+Stage 10 validation,PASS
+product keys,PASS
+unique keys,PASS
+mapping and source totals,PASS
+monthly totals,PASS
+funnel and follow-up,PASS
+category Pareto,PASS
+category totals,PASS
+category monthly,PASS
+brand Pareto,PASS
+brand totals,PASS
+brand monthly,PASS
+matrix coverage and rates,PASS
+product contributions,PASS
+aggregate decomposition,PASS
