@@ -9,9 +9,9 @@
 ![DuckDB](https://img.shields.io/badge/DuckDB-SQL-FFF000?logo=duckdb&logoColor=black)
 ![Matplotlib](https://img.shields.io/badge/Matplotlib-Visualization-11557C)
 [![Dataset](https://img.shields.io/badge/Dataset-REES46-087E8B)](https://rees46.com/en/datasets)
-![Status](https://img.shields.io/badge/Analysis-Step_10_Completed-25665B)
+![Status](https://img.shields.io/badge/Analysis-Step_11_Completed-25665B)
 
-[Overview](#overview) · [Results](#results) · [Cart recovery](#cart-abandonment-and-recovery) · [Product performance](#product-performance-and-conversion) · [Business questions](#business-questions) · [Definitions and limitations](#definitions-and-limitations) · [Dataset](#dataset) · [Script guide](#script-guide) · [Run locally](#run-locally)
+[Overview](#overview) · [Results](#results) · [Cart recovery](#cart-abandonment-and-recovery) · [Product performance](#product-performance-and-conversion) · [Categories and brands](#category-and-brand-performance) · [Business questions](#business-questions) · [Definitions and limitations](#definitions-and-limitations) · [Dataset](#dataset) · [Script guide](#script-guide) · [Run locally](#run-locally)
 
 </div>
 
@@ -41,11 +41,13 @@ Stage 08 adds chronological ordering to the same three funnel populations. Stric
 
 [Stage 10](#product-performance-and-conversion) compares traffic, conversion and later purchases by product. **16.8% of the observed catalog accounts for 80% of purchase events**. Among 3,927 high-traffic products with a qualifying benchmark, **2,083 (53.0%)** converted below their peers. Product 5808664 had the largest estimated gap in completed paths at its existing traffic level.
 
-The results draw on the stage 02, 03, 04, 06, 07 and 08 exports and the figures from stages 09 and 10. Calculations from those figures use the displayed precision. The stage 09 and 10 validation counts are omitted because the reports were unavailable for review. All **142 stage 06 checks**, **179 stage 07 checks** and **437 stage 08 checks** pass with exact count reconciliation. Stage 07 also supplies monthly active-user counts and monthly user purchase rates; the dedicated stage 05 exports were not available, so DAU, stickiness and its validation results are not reproduced. Presence, strict chronology and inclusive sensitivity are reported separately.
+[Stage 11](#category-and-brand-performance) traces the November to February decline to **lower conversion within products viewed in both months**. Their rate changes contributed −0.3826 percentage points to a net decline of 0.3563 points. Two categories accounted for about 24% of the net decline and ranked among the three largest opportunities at peer rates.
+
+The results draw on the stage 02, 03, 04, 06, 07 and 08 exports and the figures from stages 09, 10 and 11. Calculations from those figures use the displayed precision. The stage 09, 10 and 11 validation counts are omitted because the reports were unavailable for review. All **142 stage 06 checks**, **179 stage 07 checks** and **437 stage 08 checks** pass with exact count reconciliation. Stage 07 also supplies monthly active-user counts and monthly user purchase rates; the dedicated stage 05 exports were not available, so DAU, stickiness and its validation results are not reproduced. Presence, strict chronology and inclusive sensitivity are reported separately.
 
 ## Results
 
-The quality assessment, event preparation, session feature engineering, event-behavior analysis, conversion funnels, cart recovery and product performance analyses cover all five monthly source files. The table summarizes the observed data, validated analytical datasets and the main behavioral and conversion findings. Raw activity and distinct prepared records are reported separately throughout.
+The quality assessment, event preparation, session feature engineering, event-behavior analysis, conversion funnels, cart recovery, product, category and brand analyses cover all five monthly source files. The table summarizes the observed data, validated analytical datasets and the main behavioral and conversion findings. Raw activity and distinct prepared records are reported separately throughout.
 
 | Business question | Result | Detail |
 |:--|:--|:--|
@@ -96,6 +98,9 @@ The quality assessment, event preparation, session feature engineering, event-be
 | Does the most viewed product convert best? | **5809910** has the most completed paths (1,058) and converts at 1.38%. **5686099** leads the rate ranking at 13.64% among products with at least 100 viewed sessions. | [Product funnels](#where-do-high-volume-products-lose-shoppers) |
 | Which products merit a closer look? | **5808664** and **5649236** rank among the top three opportunities and the ten largest pre-cart losses. | [Opportunity matrix](#which-products-warrant-a-closer-look) |
 | Which product has the highest seven-day recovery rate? | **5786840** at 33.71% among products with at least 100 eligible incomplete carts. | [Recovery by product](#what-happens-after-the-session-ends) |
+| What explains the conversion decline? | Within-product changes contributed **−0.3826 percentage points**. The combined mix, entry and exit effects offset about 0.026 points. | [Conversion change](#what-explains-the-november-to-february-decline) |
+| Where should the team start? | **38 of 85** high-traffic categories converted below their price-band benchmark. | [Category opportunities](#where-should-the-team-investigate-first) |
+| How concentrated are known-brand purchases? | **28 of 273** known brands accounted for 80% of attributed purchase events. | [Category and brand concentration](#how-concentrated-are-purchases-across-categories-and-brands) |
 
 ### Source coverage and initial inspection
 
@@ -1299,7 +1304,92 @@ Each band pools viewed sessions across products. The 100-session filter applies 
 
 October led in cart additions per viewed session. November led in completed paths per viewed session because a larger share of its ordered carts finished. The middle column divides the two rounded rates in the chart, so it is approximate. By February, both transitions had weakened relative to November. Overall conversion fell **0.36 percentage points**, about **19%** relative to November.
 
-All five months use the first eligible event of each user-session-product combination. A useful follow-up is to hold product weights constant across months and measure how much of the decline remains. That would help separate a change in the products shoppers viewed from a change in how often each product converted.
+All five months use the first eligible event of each user-session-product combination. [Stage 11](#category-and-brand-performance) separates changes in product traffic from changes in conversion.
+
+### Category and brand performance
+
+#### What explains the November to February decline?
+
+Strict same-product conversion fell from **1.885% in November 2019 to 1.529% in February 2020**, a relative decline of about **18.9%**. The largest contribution came from lower conversion among products viewed in both months. Changes in which products attracted views offset a small part of that decline.
+
+![Four contributions to the conversion change and the largest category contributions](assets/figures/11_product_mix_decomposition.png)
+
+| Component | Contribution in percentage points |
+|:--|--:|
+| Conversion changes within products viewed in both months | −0.3826 |
+| Changes in the view shares of those products | −0.0490 |
+| Products viewed only in February | +0.0900 |
+| Products viewed only in November | −0.0148 |
+| **Overall change** | **−0.3563** |
+
+For shared products, I weighted each conversion change by the product's average share of views across the two months. I also weighted each change in view share by the product's average conversion rate. Products viewed in only one month contribute their observed share of completed paths per total viewed unit, with November contributions subtracted. These observations cannot establish when products launched or left the catalog.
+
+The last three components together added roughly **0.026 percentage points**. The rounded components differ from the displayed total by 0.0001 percentage points. The comparison identifies where conversion weakened. Differences in inventory, promotions and visitor intent remain possible explanations to test.
+
+Two categories, `1487580007675986893` and `1487580005595612013`, contributed **−0.0525** and **−0.0329** percentage points respectively. Together they accounted for about **24% of the net decline**. Each category contribution includes all four components. Products with conflicting category labels contributed another −0.0223 points, which makes the mapping worth reviewing before assigning responsibility.
+
+#### Where should the team investigate first?
+
+![Category traffic versus price-adjusted peer conversion and the largest gaps in completed paths](assets/figures/11_category_opportunity_matrix.png)
+
+Of **337** categories with sufficient comparable views, 85 were in the high-traffic group. **38 of those 85 (44.7%)** converted below their benchmark.
+
+| Traffic | At or above peer conversion | Below peer conversion |
+|:--|--:|--:|
+| High | 47 stars | 38 high-traffic underperformers |
+| Lower | 126 hidden gems | 126 low performers |
+
+For each price band, the benchmark pools views and completions across at least three other known categories with at least 500 combined views. Each category retains its own price mix. The matrix requires 1,000 views in supported bands and splits traffic at the 75th percentile. Check the share of views covered by the benchmark before acting on a ranking.
+
+| Category ID | Additional completed paths if peer rates were reached at current traffic |
+|:--|--:|
+| `1487580007675986893` | 2,433.9 |
+| `1487580013841613016` | 1,572.4 |
+| `1487580005595612013` | 1,406.3 |
+
+The first and third categories also had the two largest negative contributions to the monthly change. That overlap makes them good starting points for investigation. The scenario covers the full period and assumes fixed traffic. Its **5,412.6** paths across the top three represent a benchmark gap. Actual incremental orders would require a controlled test.
+
+#### Which funnel step weakened?
+
+![Monthly cart and purchase conversion for the five most viewed categories](assets/figures/11_monthly_category.png)
+
+For category `1487580007675986893`, about 10% of viewed units reached the cart in both December and February. Over the same interval, full conversion fell from roughly 1.47% to 1.00%. That implies a decline from about 15% to 10% in the share of ordered carts that converted. I would first check product availability and the costs shown after cart addition for the same products across these months.
+
+Category `1487580005595612013` showed a similar pattern between January and February. View-to-cart stayed close to 12% while conversion fell from about 1.62% to 1.09%. In contrast, `1487580006300255120` stayed below 5% view-to-cart throughout the five months. Product page relevance and traffic sources deserve attention there.
+
+![Monthly view-to-cart and full conversion for the five most viewed brands](assets/figures/11_monthly_brand.png)
+
+Among the five most viewed known brands, **masura** weakened at both steps in February. Its view-to-cart rate fell from about 11.6% in January to 9.2%, and full conversion fell from about 1.57% to 0.88%. **estel** remained close to 1.9% full conversion in both months. These monthly readings are approximate. Product mix can change within each brand.
+
+#### How concentrated are purchases across categories and brands?
+
+![Cumulative shares of purchase events among known categories and brands](assets/figures/11_pareto.png)
+
+**83 of 498 known categories (16.7%)** reached 80% of category-attributed purchase events. Only **28 of 273 known brands (10.3%)** reached the same threshold among brand-attributed events. Each ranking includes known groups with zero purchases. The two curves use separate denominators because the available labels differ.
+
+![Category purchase event volume and strict same-product conversion](assets/figures/11_category_performance.png)
+
+Category `1487580007675986893` led volume with **80,137 purchase events** and also had the largest peer gap. Category `1487580006509970331` led conversion at **5.60%**. The rate rankings require at least 1,000 viewed session-product units. A completed path requires a view, a later cart and a later purchase of the same product in the same session.
+
+![Brand purchase event volume and strict same-product conversion](assets/figures/11_brand_performance.png)
+
+**runail** recorded 111,443 purchase events, followed by **irisk** with 73,851. **elskin** led conversion at 5.48%, followed by **shary** at 4.41%. The volume ranking helps prioritize monitoring. Before expanding exposure for a high-converting brand, compare its products with similarly priced alternatives in the same category.
+
+![Conversion by brand label coverage and brand shares of all purchase events](assets/figures/11_brand_coverage.png)
+
+Including unresolved brands in the denominator, runail and irisk together accounted for **14.40% of all purchase events** in this dataset. Events may repeat within an order. These figures describe activity on the observed platform.
+
+Conversion was **1.70% overall**, **1.74%** for products without a brand, **1.67%** for products with one identifiable brand and **1.21%** for conflicting labels. Restricting the known group to products labeled on every eligible event reduced the rate to **1.44%**. That restriction changes the sample by excluding products with partially missing labels. Keep the overall rate visible alongside brand rankings.
+
+#### How often do incomplete carts convert later?
+
+![Category cart non-completion and seven-day recovery](assets/figures/11_category_cart.png)
+
+Category `1487580006509970331` led both strict conversion and seven-day recovery (**21.99%**). The rates answer different questions. Conversion starts with viewed units. Recovery starts with incomplete carts that have a full week of follow-up. Adding these rates would mix denominators.
+
+![Brand cart non-completion and seven-day recovery](assets/figures/11_brand_cart.png)
+
+**elizavecca** and **vichy** had the highest shares of carts without a later same-session purchase, at 95.29% and 95.26%. **severina** and **smart** led seven-day recovery at 19.00% and 18.90%. Each ranking requires at least 100 eligible cases. One later purchase can match multiple earlier carts. A reminder experiment should use a holdout group to measure purchases above the return rate that would occur without a reminder.
 
 ## Business questions
 
@@ -1316,7 +1406,9 @@ All five months use the first eligible event of each user-session-product combin
 ### Product and category performance
 
 - Which products attract substantial traffic but convert poorly?
-- Which categories and brands have the strongest session-level conversion rates?
+- Which categories and brands have the strongest same-product conversion rates?
+- How much of the November to February change came from shifts in product traffic?
+- Where do high-traffic categories fall behind peers after accounting for price mix?
 - Are differences in conversion associated with product price or browsing activity?
 - Do the highest-viewed products also generate the most purchase events?
 - How do conversion rates and product demand change across the observed months?
@@ -1443,6 +1535,7 @@ Session purchase rate and overall funnel conversion answer different questions. 
 - Stage 08 ordered paths use the available observation window without a maximum time gap or removal-based termination. Same-product paths can span multiple sessions in the user-product analysis; the cross-session-required measure excludes events with invalid session identifiers and does not enumerate every possible cross-session path.
 - A session-product path is a qualifying sequence for a product, not a reconstruction of cart quantity or inventory, and a cross-session path is not a directly matched cart-recovery transaction.
 - Stage 09 allows one later purchase to match multiple earlier sessions. A matching purchase may come from a new cart. Missing UTC dates break follow-up, and shorter histories are excluded from windows they cannot cover.
+- Stage 11 uses a single category ID and normalized brand per product across eligible events. A single observed label fills gaps. Missing and conflicting labels remain separate in the totals and are excluded from named rankings. Category and brand rates pool session-product counts before division.
 - Stage 10 assigns monthly results to the first eligible event for the product in the session. Stage 09 recovery uses the first cart month. Compare recovery totals over the full period across these stages.
 - The Wilson intervals in the opportunity report describe uncertainty around the product rate. Repeat users, peer-rate uncertainty and screening across many products limit statistical interpretation. A price-only comparison may span unrelated categories.
 - Temporal activity is measured in UTC, not customer-local time. Differences in peak hours do not establish a sequence of actions by the same individual or a causal marketing opportunity.
@@ -1527,6 +1620,9 @@ This diagram illustrates logical analytical relationships, not separate source t
 | [10_product_performance.sql](sql/10_product_performance.sql) | Match ordered product paths and combine them with cart outcomes | User partitions and stage 09 matching tables | Product and monthly aggregates |
 | [10_analyze_product_performance.py](scripts/10_analyze_product_performance.py) | Reconcile the funnel and cart results, then calculate product rankings, concentration and peer comparisons | Prepared events, stage 03, 08 and 09 reports and stage 09 and 10 SQL | [Product summary](reports/tables/10_product_summary.csv) · [Validation](reports/tables/10_validation.csv) |
 | [10_plot_product_performance.py](scripts/10_plot_product_performance.py) | Plot product reach, conversion, recovery, prices and opportunities | Stage 10 CSV reports | Nine PNG figures |
+| [11_category_brand.sql](sql/11_category_brand.sql) | Resolve category and brand labels per product | Eligible prepared events | Product mapping |
+| [11_analyze_category_brand.py](scripts/11_analyze_category_brand.py) | Compare groups and decompose conversion changes | Prepared events and stage 10 tables | 16 CSV reports |
+| [11_plot_category_brand.py](scripts/11_plot_category_brand.py) | Plot group performance and conversion changes | Stage 11 tables | Ten PNG figures |
 
 ### Stage 01 — Data understanding output files
 
@@ -1722,6 +1818,37 @@ The analysis generates 11 CSV files including validation. The chart script creat
 | [10_product_opportunity_matrix.png](assets/figures/10_product_opportunity_matrix.png) | Traffic, conversion gaps and additional paths under the peer scenario |
 | [10_monthly_product_performance.png](assets/figures/10_monthly_product_performance.png) | Monthly view-to-cart and overall conversion |
 
+### Stage 11 — Category and brand performance output files
+
+| Report or figure | Contents |
+|:--|:--|
+| [11_brand_contributions.csv](reports/tables/11_brand_contributions.csv) | Brand contributions to the overall change |
+| [11_brand_in_category.csv](reports/tables/11_brand_in_category.csv) | Brand shares within categories |
+| [11_brand_pareto.csv](reports/tables/11_brand_pareto.csv) | Known-brand concentration |
+| [11_brand_performance.csv](reports/tables/11_brand_performance.csv) | Brand funnels and cart outcomes |
+| [11_brand_sensitivity.csv](reports/tables/11_brand_sensitivity.csv) | Sensitivity to missing brand labels |
+| [11_category_contributions.csv](reports/tables/11_category_contributions.csv) | Category contributions to the overall change |
+| [11_category_opportunity.csv](reports/tables/11_category_opportunity.csv) | Peer gaps and supported view coverage |
+| [11_category_pareto.csv](reports/tables/11_category_pareto.csv) | Known-category concentration |
+| [11_category_peer_bands.csv](reports/tables/11_category_peer_bands.csv) | Price band support and expected paths |
+| [11_category_performance.csv](reports/tables/11_category_performance.csv) | Category funnels and cart outcomes |
+| [11_mix_summary.csv](reports/tables/11_mix_summary.csv) | Four components of the conversion change |
+| [11_monthly_brand.csv](reports/tables/11_monthly_brand.csv) | Brand results by month |
+| [11_monthly_category.csv](reports/tables/11_monthly_category.csv) | Category results by month |
+| [11_product_mapping.csv](reports/tables/11_product_mapping.csv) | Product labels and missing events |
+| [11_product_mix.csv](reports/tables/11_product_mix.csv) | Conversion contributions by product |
+| [11_validation.csv](reports/tables/11_validation.csv) | Input reconciliation and consistency checks |
+| [11_brand_cart.png](assets/figures/11_brand_cart.png) | Brand cart outcomes |
+| [11_brand_coverage.png](assets/figures/11_brand_coverage.png) | Brand coverage and purchase share |
+| [11_brand_performance.png](assets/figures/11_brand_performance.png) | Brand demand and conversion |
+| [11_category_cart.png](assets/figures/11_category_cart.png) | Category cart outcomes |
+| [11_category_opportunity_matrix.png](assets/figures/11_category_opportunity_matrix.png) | Category opportunity matrix |
+| [11_category_performance.png](assets/figures/11_category_performance.png) | Category demand and conversion |
+| [11_monthly_brand.png](assets/figures/11_monthly_brand.png) | Monthly brand trends |
+| [11_monthly_category.png](assets/figures/11_monthly_category.png) | Monthly category trends |
+| [11_pareto.png](assets/figures/11_pareto.png) | Purchase event concentration |
+| [11_product_mix_decomposition.png](assets/figures/11_product_mix_decomposition.png) | Product mix and conversion changes |
+
 ## Run locally
 
 ### 1. Download the source files
@@ -1837,6 +1964,12 @@ The runner executes [the stage 09 matching query](sql/09_cart_recovery.sql) foll
 
 After [10_validation.csv](reports/tables/10_validation.csv) shows PASS for every check, run [10_plot_product_performance.py](scripts/10_plot_product_performance.py). Both scripts run without command-line arguments. The [Persian guide](docs/10_product_performance_FA.md) explains the comparison thresholds and how to read the outputs.
 
+### 14. Compare categories and brands
+
+Run [11_analyze_category_brand.py](scripts/11_analyze_category_brand.py) in PyCharm with the same prepared events and stage 10 product, monthly product and validation CSVs. After all checks in [11_validation.csv](reports/tables/11_validation.csv) pass, run [11_plot_category_brand.py](scripts/11_plot_category_brand.py).
+
+See the [stage 11 guide](docs/11_category_brand.md) for formulas and thresholds. Run [test_stage11.py](tests/test_stage11.py) to check the decomposition and peer exclusions on small synthetic examples. Import category IDs as text to preserve every digit.
+
 ## Repository structure
 
 | Folder | Contents |
@@ -1847,8 +1980,9 @@ After [10_validation.csv](reports/tables/10_validation.csv) shows PASS for every
 | `sql/` | Reproducible DuckDB inspection and analysis queries |
 | `reports/tables/` | Generated CSV summaries and analysis tables |
 | `reports/notes/` | Metric definitions and analysis notes |
-| `assets/figures/` | Data quality, event preparation, session features, product KPIs, event behavior, conversion funnels, cart recovery and product performance figures |
-| `docs/` | Stage 10 setup and interpretation guide |
+| `assets/figures/` | Data quality, event preparation, session features, product KPIs, event behavior, conversion funnels, cart recovery, product, category and brand figures |
+| `docs/` | Stage 10 and 11 setup and interpretation guides |
+| `tests/` | Stage 11 calculation tests |
 | `powerbi/` | Reserved for Power BI reports |
 | `requirements.txt` | Python project dependencies |
 | `.gitignore` | Rules for excluding local source data and development artifacts |

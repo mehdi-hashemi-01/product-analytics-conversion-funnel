@@ -1,4 +1,4 @@
-"""Stage 11. Run after the Stage 10 reports are available."""
+"""Stage 11. Run from PyCharm after the Stage 10 reports are available."""
 from pathlib import Path
 import duckdb
 import pandas as pd
