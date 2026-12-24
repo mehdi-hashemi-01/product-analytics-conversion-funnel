@@ -1,0 +1,23 @@
+check_name,status
+Stage 10 validation,PASS
+Product-month keys,PASS
+Reconcile view_units,PASS
+Reconcile strict_cart_units,PASS
+Reconcile strict_full_units,PASS
+Ordered bounds,PASS
+Positive group integrity,PASS
+Band totals,PASS
+Monthly totals,PASS
+Unique product transitions,PASS
+Same-month support,PASS
+Stage 11 period change,PASS
+"Gap (0, 5] to (5, 10]",PASS
+"Gap (0, 5] to (10, 20]",PASS
+"Gap (0, 5] to (20, 50]",PASS
+"Gap (0, 5] to >50",PASS
+"Gap (5, 10] to (10, 20]",PASS
+"Gap (5, 10] to (20, 50]",PASS
+"Gap (5, 10] to >50",PASS
+"Gap (10, 20] to (20, 50]",PASS
+"Gap (10, 20] to >50",PASS
+"Gap (20, 50] to >50",PASS

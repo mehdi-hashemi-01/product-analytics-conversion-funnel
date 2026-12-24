@@ -9,9 +9,9 @@
 ![DuckDB](https://img.shields.io/badge/DuckDB-SQL-FFF000?logo=duckdb&logoColor=black)
 ![Matplotlib](https://img.shields.io/badge/Matplotlib-Visualization-11557C)
 [![Dataset](https://img.shields.io/badge/Dataset-REES46-087E8B)](https://rees46.com/en/datasets)
-![Status](https://img.shields.io/badge/Analysis-Step_11_Completed-25665B)
+![Status](https://img.shields.io/badge/Analysis-Step_12_Completed-25665B)
 
-[Overview](#overview) · [Results](#results) · [Cart recovery](#cart-abandonment-and-recovery) · [Product performance](#product-performance-and-conversion) · [Categories and brands](#category-and-brand-performance) · [Business questions](#business-questions) · [Definitions and limitations](#definitions-and-limitations) · [Dataset](#dataset) · [Script guide](#script-guide) · [Run locally](#run-locally)
+[Overview](#overview) · [Results](#results) · [Cart recovery](#cart-abandonment-and-recovery) · [Product performance](#product-performance-and-conversion) · [Categories and brands](#category-and-brand-performance) · [Price sensitivity](#price-sensitivity-and-conversion) · [Business questions](#business-questions) · [Definitions and limitations](#definitions-and-limitations) · [Dataset](#dataset) · [Script guide](#script-guide) · [Run locally](#run-locally)
 
 </div>
 
@@ -43,11 +43,13 @@ Stage 08 adds chronological ordering to the same three funnel populations. Stric
 
 [Stage 11](#category-and-brand-performance) traces the November to February decline to **lower conversion within products viewed in both months**. Their rate changes contributed −0.3826 percentage points to a net decline of 0.3563 points. Two categories accounted for about 24% of the net decline and ranked among the three largest opportunities at peer rates.
 
-The results draw on the stage 02, 03, 04, 06, 07 and 08 exports and the figures from stages 09, 10 and 11. Calculations from those figures use the displayed precision. The stage 09, 10 and 11 validation counts are omitted because the reports were unavailable for review. All **142 stage 06 checks**, **179 stage 07 checks** and **437 stage 08 checks** pass with exact count reconciliation. Stage 07 also supplies monthly active-user counts and monthly user purchase rates; the dedicated stage 05 exports were not available, so DAU, stickiness and its validation results are not reproduced. Presence, strict chronology and inclusive sensitivity are reported separately.
+[Stage 12](#price-sensitivity-and-conversion) compares two prices for the same product in the same month. Across **2,768 pairs**, conversion averaged **0.5319 percentage points lower** at the higher price. Products with a measurable price increase contributed just 0.0167 points of the 0.3563-point November–February decline. The largest declines came from products with stable median prices or too few priced views to classify.
+
+The results draw on the stage 02, 03, 04, 06, 07 and 08 exports and the figures from stages 09, 10, 11 and 12. Calculations from those figures use the displayed precision. The stage 09, 10, 11 and 12 validation counts are omitted because the reports were unavailable for review. All **142 stage 06 checks**, **179 stage 07 checks** and **437 stage 08 checks** pass with exact count reconciliation. Stage 07 also supplies monthly active-user counts and monthly user purchase rates; the dedicated stage 05 exports were not available, so DAU, stickiness and its validation results are not reproduced. Presence, strict chronology and inclusive sensitivity are reported separately.
 
 ## Results
 
-The quality assessment, event preparation, session feature engineering, event-behavior analysis, conversion funnels, cart recovery, product, category and brand analyses cover all five monthly source files. The table summarizes the observed data, validated analytical datasets and the main behavioral and conversion findings. Raw activity and distinct prepared records are reported separately throughout.
+The quality assessment, event preparation, session feature engineering, event-behavior analysis, conversion funnels, cart recovery, product, category, brand and price analyses cover all five monthly source files. The table summarizes the observed data, validated analytical datasets and the main behavioral and conversion findings. Raw activity and distinct prepared records are reported separately throughout.
 
 | Business question | Result | Detail |
 |:--|:--|:--|
@@ -101,6 +103,8 @@ The quality assessment, event preparation, session feature engineering, event-be
 | What explains the conversion decline? | Within-product changes contributed **−0.3826 percentage points**. The combined mix, entry and exit effects offset about 0.026 points. | [Conversion change](#what-explains-the-november-to-february-decline) |
 | Where should the team start? | **38 of 85** high-traffic categories converted below their price-band benchmark. | [Category opportunities](#where-should-the-team-investigate-first) |
 | How concentrated are known-brand purchases? | **28 of 273** known brands accounted for 80% of attributed purchase events. | [Category and brand concentration](#how-concentrated-are-purchases-across-categories-and-brands) |
+| How does conversion compare at different prices for one product? | At the higher price, conversion was **0.5319 pp lower** across 2,768 matched product-month pairs. | [Matched prices](#how-does-conversion-differ-at-two-prices-for-the-same-product) |
+| Did the largest declines occur among products with rising prices? | Products with limited data contributed **−0.2177 pp** and those with stable prices **−0.2007 pp**. Products with rising prices contributed **−0.0167 pp**. | [November to February](#how-much-of-the-november-to-february-decline-came-from-products-with-rising-prices) |
 
 ### Source coverage and initial inspection
 
@@ -1391,6 +1395,103 @@ Category `1487580006509970331` led both strict conversion and seven-day recovery
 
 **elizavecca** and **vichy** had the highest shares of carts without a later same-session purchase, at 95.29% and 95.26%. **severina** and **smart** led seven-day recovery at 19.00% and 18.90%. Each ranking requires at least 100 eligible cases. One later purchase can match multiple earlier carts. A reminder experiment should use a holdout group to measure purchases above the return rate that would occur without a reminder.
 
+### Price sensitivity and conversion
+
+**Shoppers completed fewer purchases at the higher of two prices for the same product in the same month.** Across 2,768 qualifying product-month pairs, the weighted conversion gap was **−0.5319 percentage points (pp)**. Yet products with a measurable price increase contributed only **−0.0167 pp** to the overall November–February decline of **−0.3563 pp**. The first comparison measures a difference within selected pairs. The second weights each product by its share of total traffic.
+
+#### How does conversion differ at two prices for the same product?
+
+For each product and month, I compared the two most frequent prices with at least 30 viewed session-product units each. The higher price had to be at least 5% above the lower one. Each pair received a weight equal to its smaller view count. This limits the influence of a price observed only occasionally.
+
+![Higher price minus lower price for the same product and month, by size of price gap](assets/figures/12_matched_summary.png)
+
+| Price gap | Difference in view-to-cart rate | Difference in full conversion |
+|:--|--:|--:|
+| 5% to less than 10% | −0.5635 pp | −0.3585 pp |
+| 10% to less than 20% | −1.2017 pp | −0.5805 pp |
+| 20% or more | −3.3305 pp | −0.7981 pp |
+
+Both gaps widened across the three groups. At a price difference of 20% or more, the higher price coincided with roughly **33 fewer cart additions and 8 fewer completed paths per 1,000 viewed units**. The product sets can differ across rows. The comparison also leaves room for differences in promotion timing, inventory and shopper intent within a month.
+
+#### Does the result depend on the traffic threshold?
+
+![Number of qualifying product-month pairs and conversion difference at four minimum view counts](assets/figures/12_support_sensitivity.png)
+
+| Minimum views per price | Matched product-month pairs | Higher minus lower conversion |
+|--:|--:|--:|
+| 10 | 9,437 | −0.5117 pp |
+| **30** | **2,768** | **−0.5319 pp** |
+| 50 | 1,439 | −0.5202 pp |
+| 100 | 508 | −0.5415 pp |
+
+The weighted gap varied by only **0.0298 pp** across the four thresholds, even as the sample narrowed from 9,437 pairs to 508. The direction held among higher-traffic products. These overlapping samples provide a sensitivity check. They do not establish statistical significance or a causal price response.
+
+#### What changed between consecutive months?
+
+![Changes in cart and purchase rates for products with falling, rising or stable monthly median prices](assets/figures/12_change_summary.png)
+
+| Monthly median price movement | Change in view-to-cart rate | Change in full conversion |
+|:--|--:|--:|
+| Decrease of at least 5% | +0.8416 pp | +0.1302 pp |
+| Change of less than 5% in either direction | −0.4730 pp | −0.0898 pp |
+| Increase of at least 5% | −1.9758 pp | −0.6183 pp |
+
+This comparison requires 100 valid positive first-view prices in each of two consecutive months. I weighted each product transition by the smaller monthly view count. Conversion fell **0.5285 pp more** in the price-increase group than in the stable group. Conversion also fell when the median price barely moved, so the next question is how much each group contributed to the overall decline.
+
+#### How much of the November to February decline came from products with rising prices?
+
+![November 2019 to February 2020 within-product and overall contributions by price movement](assets/figures/12_nov_feb_bridge.png)
+
+| Product group | Within-product contribution | Total contribution |
+|:--|--:|--:|
+| Stable median price | −0.1989 pp | −0.2007 pp |
+| Insufficient priced views | −0.1692 pp | −0.2177 pp |
+| Higher median price | −0.0159 pp | −0.0167 pp |
+| Lower median price | +0.0014 pp | +0.0036 pp |
+| Viewed only in November | — | −0.0148 pp |
+| Viewed only in February | — | +0.0900 pp |
+| **Total** | **−0.3826 pp** | **−0.3563 pp** |
+
+Both columns reconcile to the [Stage 11 decomposition](#what-explains-the-november-to-february-decline) at the displayed precision. The total includes shifts in traffic and products observed in just one month. The higher-price group's contribution was about **4.7% of the net decline**. This ratio describes the group's contribution and cannot identify the share caused by price increases.
+
+The biggest unresolved question concerns products with fewer than 100 valid priced views in at least one of the two months. Their contribution was −0.2177 pp, and the available comparison cannot classify their price movement reliably. The stable group also warrants attention. Its −0.1989 pp within-product contribution accounts for roughly **52%** of the overall within-product decline.
+
+#### Where do the price bands diverge?
+
+![Share of viewed products by first-view price quality and conversion in each group](assets/figures/12_price_quality.png)
+
+A positive price was available for **99.67%** of viewed session-product units. Zero prices represented 0.33% and converted at 0.39%, compared with 1.70% for valid positive prices. Invalid prices rounded to 0.00% of views. High price coverage across the catalog can coexist with too few observations for individual products in a particular month.
+
+![View-to-cart and full conversion by the price at the first product view](assets/figures/12_price_bands.png)
+
+| First-view price in source units | View to cart | View through cart to purchase | Cart to purchase, approximate |
+|:--|--:|--:|--:|
+| (0, 5] | 12.98% | 1.94% | 14.9% |
+| (5, 10] | 11.18% | 1.67% | 14.9% |
+| (10, 20] | 9.17% | 1.60% | 17.4% |
+| (20, 50] | 6.59% | 1.11% | 16.8% |
+| Above 50 | 3.92% | 0.65% | 16.6% |
+
+The largest difference appears before the cart. The lowest and highest bands differed by **9.06 pp** in cart additions. Among ordered carts, the highest band actually had a higher completion rate than the lowest. The last column divides the two displayed rates, so it is approximate. Stage 10 gave each product one median price band. Here, the same product can appear in different bands across sessions.
+
+![Monthly first-view price bands and their cart and purchase rates](assets/figures/12_monthly_bands.png)
+
+From November to February, conversion in the lowest band fell from about 2.15% to 1.75%. The band above 50 stayed close to 0.64% at both endpoints. The decline extended to relatively inexpensive products. Monthly rates can also change as different products attract views.
+
+#### How comparable are the products in different price bands?
+
+![Observed conversion gaps and the contribution from differences in product mix](assets/figures/12_band_decomposition.png)
+
+The **1.290 pp** gap between the lowest and highest bands came entirely from differences in the products observed in each band. No product appeared in both extremes. For the two lowest bands, the −0.275 pp gap split into −0.193 pp from product mix and −0.082 pp from conversion differences among shared products.
+
+![Traffic overlap and the within-product contribution for price bands with shared products](assets/figures/12_overlap.png)
+
+Even the best overlap was limited. For (5, 10] versus (10, 20], shared products accounted for **2.88%** of views on the side with less overlap. In that comparison, a +0.020 pp mix contribution partly offset a −0.090 pp within-product contribution. The resulting gap was −0.070 pp. The same-month comparison above is more useful for selecting products to test because it compares observed prices for the same item, including changes within a single band.
+
+#### What would I test next?
+
+I would start with high-traffic products that repeatedly show a cart-rate gap at different prices. Check promotion dates and stock availability first. Then test a limited price change with consistent assignment per shopper, tracking contribution margin per eligible visitor alongside cart and purchase rates. A blanket discount would be hard to justify from these figures alone. In parallel, split the stable-price group by new and returning shoppers to investigate the decline that persisted with little movement in median prices.
+
 ## Business questions
 
 ### Conversion and customer journeys
@@ -1409,7 +1510,9 @@ Category `1487580006509970331` led both strict conversion and seven-day recovery
 - Which categories and brands have the strongest same-product conversion rates?
 - How much of the November to February change came from shifts in product traffic?
 - Where do high-traffic categories fall behind peers after accounting for price mix?
-- Are differences in conversion associated with product price or browsing activity?
+- How does conversion vary when the same product appears at two prices in one month?
+- How much of the difference across price bands reflects product mix?
+- Which price groups contributed most to the decline in conversion?
 - Do the highest-viewed products also generate the most purchase events?
 - How do conversion rates and product demand change across the observed months?
 
@@ -1535,6 +1638,7 @@ Session purchase rate and overall funnel conversion answer different questions. 
 - Stage 08 ordered paths use the available observation window without a maximum time gap or removal-based termination. Same-product paths can span multiple sessions in the user-product analysis; the cross-session-required measure excludes events with invalid session identifiers and does not enumerate every possible cross-session path.
 - A session-product path is a qualifying sequence for a product, not a reconstruction of cart quantity or inventory, and a cross-session path is not a directly matched cart-recovery transaction.
 - Stage 09 allows one later purchase to match multiple earlier sessions. A matching purchase may come from a new cart. Missing UTC dates break follow-up, and shorter histories are excluded from windows they cannot cover.
+- Stage 12 assigns the first observed view price to each user-session-product unit. Tied first views with conflicting prices, invalid prices and zero prices are excluded from price comparisons. The November–February decomposition retains all viewed units. All price comparisons are observational.
 - Stage 11 uses a single category ID and normalized brand per product across eligible events. A single observed label fills gaps. Missing and conflicting labels remain separate in the totals and are excluded from named rankings. Category and brand rates pool session-product counts before division.
 - Stage 10 assigns monthly results to the first eligible event for the product in the session. Stage 09 recovery uses the first cart month. Compare recovery totals over the full period across these stages.
 - The Wilson intervals in the opportunity report describe uncertainty around the product rate. Repeat users, peer-rate uncertainty and screening across many products limit statistical interpretation. A price-only comparison may span unrelated categories.
@@ -1623,6 +1727,9 @@ This diagram illustrates logical analytical relationships, not separate source t
 | [11_category_brand.sql](sql/11_category_brand.sql) | Resolve category and brand labels per product | Eligible prepared events | Product mapping |
 | [11_analyze_category_brand.py](scripts/11_analyze_category_brand.py) | Compare groups and decompose conversion changes | Prepared events and stage 10 tables | 16 CSV reports |
 | [11_plot_category_brand.py](scripts/11_plot_category_brand.py) | Plot group performance and conversion changes | Stage 11 tables | Ten PNG figures |
+| [12_price_sensitivity.sql](sql/12_price_sensitivity.sql) | Identify first-view prices and strictly ordered paths | Prepared event partitions | Product-month counts by price |
+| [12_analyze_price_sensitivity.py](scripts/12_analyze_price_sensitivity.py) | Match prices and decompose conversion gaps | Prepared events and stage 10 tables | 13 CSV files |
+| [12_plot_price_sensitivity.py](scripts/12_plot_price_sensitivity.py) | Plot price comparisons, overlap and monthly changes | Stage 12 tables | Nine PNG figures |
 
 ### Stage 01 — Data understanding output files
 
@@ -1849,6 +1956,35 @@ The analysis generates 11 CSV files including validation. The chart script creat
 | [11_pareto.png](assets/figures/11_pareto.png) | Purchase event concentration |
 | [11_product_mix_decomposition.png](assets/figures/11_product_mix_decomposition.png) | Product mix and conversion changes |
 
+### Stage 12 — Price sensitivity and conversion output files
+
+The analysis generates the CSV files locally. The findings above use the nine figures and their displayed precision.
+
+| Report or figure | Contents |
+|:--|:--|
+| [12_band_decomposition.csv](reports/tables/12_band_decomposition.csv) | Product mix and within-product contributions |
+| [12_change_summary.csv](reports/tables/12_change_summary.csv) | Consecutive months by price movement |
+| [12_matched_prices.csv](reports/tables/12_matched_prices.csv) | Price pairs within each product and month |
+| [12_matched_summary.csv](reports/tables/12_matched_summary.csv) | Results by price difference |
+| [12_monthly_bands.csv](reports/tables/12_monthly_bands.csv) | Monthly conversion by exposure price |
+| [12_monthly_changes.csv](reports/tables/12_monthly_changes.csv) | Price changes by transition month |
+| [12_nov_feb_bridge.csv](reports/tables/12_nov_feb_bridge.csv) | November to February contributions |
+| [12_price_bands.csv](reports/tables/12_price_bands.csv) | Funnel by first-view price |
+| [12_price_changes.csv](reports/tables/12_price_changes.csv) | Consecutive product-month comparisons |
+| [12_price_quality.csv](reports/tables/12_price_quality.csv) | Coverage and conversion by price status |
+| [12_product_month.csv](reports/tables/12_product_month.csv) | Monthly product medians and funnel counts |
+| [12_support_sensitivity.csv](reports/tables/12_support_sensitivity.csv) | Minimum traffic checks |
+| [12_validation.csv](reports/tables/12_validation.csv) | Stage 10 reconciliation and arithmetic checks |
+| [12_band_decomposition.png](assets/figures/12_band_decomposition.png) | Observed gaps and product mix |
+| [12_change_summary.png](assets/figures/12_change_summary.png) | Adjacent months |
+| [12_matched_summary.png](assets/figures/12_matched_summary.png) | Matched prices |
+| [12_monthly_bands.png](assets/figures/12_monthly_bands.png) | Price band trends |
+| [12_nov_feb_bridge.png](assets/figures/12_nov_feb_bridge.png) | Contributions to the decline |
+| [12_overlap.png](assets/figures/12_overlap.png) | Shared products and view coverage |
+| [12_price_bands.png](assets/figures/12_price_bands.png) | First-view price funnel |
+| [12_price_quality.png](assets/figures/12_price_quality.png) | Price coverage |
+| [12_support_sensitivity.png](assets/figures/12_support_sensitivity.png) | Results under four thresholds |
+
 ## Run locally
 
 ### 1. Download the source files
@@ -1970,6 +2106,12 @@ Run [11_analyze_category_brand.py](scripts/11_analyze_category_brand.py) in PyCh
 
 See the [stage 11 guide](docs/11_category_brand.md) for formulas and thresholds. Run [test_stage11.py](tests/test_stage11.py) to check the decomposition and peer exclusions on small synthetic examples. Import category IDs as text to preserve every digit.
 
+### 15. Analyze price sensitivity and conversion
+
+Run [12_analyze_price_sensitivity.py](scripts/12_analyze_price_sensitivity.py) in PyCharm using the same snapshot of `dataset/processed/events.parquet`, `reports/tables/10_monthly_product_performance.csv` and `reports/tables/10_validation.csv`. Allow space for temporary partitions under `dataset/processed/`. Once [12_validation.csv](reports/tables/12_validation.csv) shows PASS throughout, run [12_plot_price_sensitivity.py](scripts/12_plot_price_sensitivity.py).
+
+The [stage 12 guide](docs/12_price_sensitivity.md) explains the matching rules and formulas. Run [test_stage12.py](tests/test_stage12.py) for synthetic checks of price ties, timing, monthly matches and decomposition.
+
 ## Repository structure
 
 | Folder | Contents |
@@ -1980,9 +2122,9 @@ See the [stage 11 guide](docs/11_category_brand.md) for formulas and thresholds.
 | `sql/` | Reproducible DuckDB inspection and analysis queries |
 | `reports/tables/` | Generated CSV summaries and analysis tables |
 | `reports/notes/` | Metric definitions and analysis notes |
-| `assets/figures/` | Data quality, event preparation, session features, product KPIs, event behavior, conversion funnels, cart recovery, product, category and brand figures |
-| `docs/` | Stage 10 and 11 setup and interpretation guides |
-| `tests/` | Stage 11 calculation tests |
+| `assets/figures/` | Data quality, event preparation, session features, product KPIs, event behavior, conversion funnels, cart recovery, product, category, brand and price figures |
+| `docs/` | Stages 10 through 12 setup and interpretation guides |
+| `tests/` | Stage 11 and 12 calculation tests |
 | `powerbi/` | Reserved for Power BI reports |
 | `requirements.txt` | Python project dependencies |
 | `.gitignore` | Rules for excluding local source data and development artifacts |
