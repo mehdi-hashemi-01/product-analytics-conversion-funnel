@@ -83,6 +83,7 @@ def main():
          'Rows count distinct historical purchase days. The zero group measures first observed purchases among prior non-buyers.')
     d = read('intent')
     d['label'] = d.cart_recency+' / '+d.intensity
+    d.loc[d.cart_recency.eq('No cart'), 'label'] = 'No prior cart'
     pair('intent','Prior non-buyers by cart recency and frequency',d,'label',users,rate,
          'Age is measured on February 1. Frequency counts distinct days with a cart addition. February purchases can concern any product.')
     x = read('value')

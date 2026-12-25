@@ -1,4 +1,4 @@
-"""User-level tables stay in temporary local storage."""
+"""Run directly in PyCharm. User-level tables stay in temporary local storage."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import duckdb

@@ -9,9 +9,9 @@
 ![DuckDB](https://img.shields.io/badge/DuckDB-SQL-FFF000?logo=duckdb&logoColor=black)
 ![Matplotlib](https://img.shields.io/badge/Matplotlib-Visualization-11557C)
 [![Dataset](https://img.shields.io/badge/Dataset-REES46-087E8B)](https://rees46.com/en/datasets)
-![Status](https://img.shields.io/badge/Analysis-Step_12_Completed-25665B)
+![Status](https://img.shields.io/badge/Analysis-Step_13_Completed-25665B)
 
-[Overview](#overview) · [Results](#results) · [Cart recovery](#cart-abandonment-and-recovery) · [Product performance](#product-performance-and-conversion) · [Categories and brands](#category-and-brand-performance) · [Price sensitivity](#price-sensitivity-and-conversion) · [Business questions](#business-questions) · [Definitions and limitations](#definitions-and-limitations) · [Dataset](#dataset) · [Script guide](#script-guide) · [Run locally](#run-locally)
+[Overview](#overview) · [Results](#results) · [Cart recovery](#cart-abandonment-and-recovery) · [Product performance](#product-performance-and-conversion) · [Categories and brands](#category-and-brand-performance) · [Price sensitivity](#price-sensitivity-and-conversion) · [User segmentation](#user-segmentation-and-behavioral-analysis) · [Business questions](#business-questions) · [Definitions and limitations](#definitions-and-limitations) · [Dataset](#dataset) · [Script guide](#script-guide) · [Run locally](#run-locally)
 
 </div>
 
@@ -45,11 +45,13 @@ Stage 08 adds chronological ordering to the same three funnel populations. Stric
 
 [Stage 12](#price-sensitivity-and-conversion) compares two prices for the same product in the same month. Across **2,768 pairs**, conversion averaged **0.5319 percentage points lower** at the higher price. Products with a measurable price increase contributed just 0.0167 points of the 0.3563-point November–February decline. The largest declines came from products with stable median prices or too few priced views to classify.
 
-The results draw on the stage 02, 03, 04, 06, 07 and 08 exports and the figures from stages 09, 10, 11 and 12. Calculations from those figures use the displayed precision. The stage 09, 10, 11 and 12 validation counts are omitted because the reports were unavailable for review. All **142 stage 06 checks**, **179 stage 07 checks** and **437 stage 08 checks** pass with exact count reconciliation. Stage 07 also supplies monthly active-user counts and monthly user purchase rates; the dedicated stage 05 exports were not available, so DAU, stickiness and its validation results are not reproduced. Presence, strict chronology and inclusive sensitivity are reported separately.
+[Stage 13](#user-segmentation-and-behavioral-analysis) follows **1,341,499 historical users** into February. **46.72%** of high-intent non-buyers returned, yet **95.08%** of their February carted products had no later purchase in the same session. This group is a candidate for a controlled reminder test.
+
+The results draw on the stage 02, 03, 04, 06, 07 and 08 exports and the figures from stages 09, 10, 11, 12 and 13. Calculations from those figures use the displayed precision. The stage 09, 10, 11, 12 and 13 validation counts are omitted because the reports were unavailable for review. All **142 stage 06 checks**, **179 stage 07 checks** and **437 stage 08 checks** pass with exact count reconciliation. Stage 07 also supplies monthly active-user counts and monthly user purchase rates; the dedicated stage 05 exports were not available, so DAU, stickiness and its validation results are not reproduced. Presence, strict chronology and inclusive sensitivity are reported separately.
 
 ## Results
 
-The quality assessment, event preparation, session feature engineering, event-behavior analysis, conversion funnels, cart recovery, product, category, brand and price analyses cover all five monthly source files. The table summarizes the observed data, validated analytical datasets and the main behavioral and conversion findings. Raw activity and distinct prepared records are reported separately throughout.
+The quality assessment, event preparation, session feature engineering, event-behavior analysis, conversion funnels, cart recovery, product, category, brand, price and user segmentation analyses cover all five monthly source files. The table summarizes the observed data, validated analytical datasets and the main behavioral and conversion findings. Raw activity and distinct prepared records are reported separately throughout.
 
 | Business question | Result | Detail |
 |:--|:--|:--|
@@ -105,6 +107,8 @@ The quality assessment, event preparation, session feature engineering, event-be
 | How concentrated are known-brand purchases? | **28 of 273** known brands accounted for 80% of attributed purchase events. | [Category and brand concentration](#how-concentrated-are-purchases-across-categories-and-brands) |
 | How does conversion compare at different prices for one product? | At the higher price, conversion was **0.5319 pp lower** across 2,768 matched product-month pairs. | [Matched prices](#how-does-conversion-differ-at-two-prices-for-the-same-product) |
 | Did the largest declines occur among products with rising prices? | Products with limited data contributed **−0.2177 pp** and those with stable prices **−0.2007 pp**. Products with rising prices contributed **−0.0167 pp**. | [November to February](#how-much-of-the-november-to-february-decline-came-from-products-with-rising-prices) |
+| Which prior non-buyers bought most often in February? | **13.42%** of users with multiple cart days and a cart addition in the last week bought in February, compared with **4.77%** for one cart day in that window. | [Cart history](#which-prior-non-buyers-made-a-first-observed-purchase) |
+| Which group had the largest number of incomplete carted products? | Single-day buyers accounted for **103,863 units**. High-intent non-buyers had the highest incomplete share at **95.08%**. | [Segment funnel](#where-did-the-february-funnel-narrow) |
 
 ### Source coverage and initial inspection
 
@@ -1492,6 +1496,100 @@ Even the best overlap was limited. For (5, 10] versus (10, 20], shared products 
 
 I would start with high-traffic products that repeatedly show a cart-rate gap at different prices. Check promotion dates and stock availability first. Then test a limited price change with consistent assignment per shopper, tracking contribution margin per eligible visitor alongside cart and purchase rates. A blanket discount would be hard to justify from these figures alone. In parallel, split the stable-price group by new and returning shoppers to investigate the decline that persisted with little movement in median prices.
 
+### User segmentation and behavioral analysis
+
+**High-intent non-buyers are the first group I would test for first purchases.** Of 14,507 users who added products to a cart on multiple days, most recently within 30 days, **46.72%** returned in February. They added viewed products to a cart almost as often as users with one recent cart day (12.04% vs. 12.36%). The larger gap appeared afterward. Only **0.82%** of their viewed products completed the full path to purchase, compared with **1.40%** for the single-cart-day group.
+
+#### Who came back in February?
+
+I assigned **1,341,499 users** to eight mutually exclusive segments using eligible activity from October 1, 2019 through January 31, 2020 UTC. I froze the profiles on February 1 and measured outcomes through February 29. Return means any eligible activity. Buyer rate counts users who purchased any product. Both rates include inactive users in the denominator and exclude users first seen in February.
+
+| Historical segment | Users | Returned | Mean active days | Mean eligible sessions |
+|:--|--:|--:|--:|--:|
+| Occasional visitors | 949,234 | 3.76% | 1.11 | 1.37 |
+| Older cart activity | 188,708 | 5.31% | 1.80 | 2.98 |
+| Single-day buyers | 71,871 | 18.34% | 3.25 | 7.85 |
+| Frequent visitors | 53,366 | 19.72% | 4.33 | 6.52 |
+| Recent single cart day | 43,032 | 16.85% | 1.53 | 2.65 |
+| High-intent non-buyers | 14,507 | 46.72% | 5.91 | 12.83 |
+| Repeat buyers | 11,523 | 44.19% | 9.09 | 21.53 |
+| High-value buyers | 9,258 | 50.18% | 12.66 | 31.80 |
+
+Occasional visitors made up **70.76%** of profiles. Even at a 3.76% return rate, roughly 35,700 came back, compared with about 6,800 high-intent non-buyers. The larger audience matters for reach. The smaller one offers a more specific behavior to investigate.
+
+![Historical segment sizes and February return rates](assets/figures/13_segments.png)
+
+![Average active dates and eligible sessions before February](assets/figures/13_engagement.png)
+
+Return and purchase rates rose together across historical activity groups. Users with one active day returned at **3.34%** and bought at **0.27%**. Among those with eight or more active days, the corresponding rates were **56.02%** and **15.86%**. Users first observed earlier had more time to accumulate active days.
+
+![February return and purchase rates by prior active days](assets/figures/13_active_days.png)
+
+#### Which prior non-buyers made a first observed purchase?
+
+Among the **1,248,847** historical non-buyers, purchase rates varied with both the time since the last cart addition and the number of distinct cart days. Recency is measured on February 1.
+
+| Last cart addition | One cart day | Multiple cart days |
+|:--|--:|--:|
+| 1–7 days ago | 4.77% | **13.42%** |
+| 8–30 days ago | 1.71% | 5.33% |
+| 31+ days ago | 0.40% | 1.60% |
+
+Within the most recent week, the gap was **8.65 percentage points**. The 4,991 users with multiple cart days made up the highest-rate group. Among 1,002,600 users with no previous cart, 0.20% bought in February. A purchase can involve a different product from the earlier cart, so these rates cannot measure cart recovery.
+
+![First observed purchase rates by prior cart recency and frequency](assets/figures/13_intent.png)
+
+#### How do recency, frequency and monetary value relate to repeat buying?
+
+Of **92,652 prior buyers**, 74,551 bought on a single date. Their February buyer rate was **4.78%**. It rose to **15.17%** for two purchase days, **32.20%** for three or four, and **56.79%** for five or more. Frequency counts distinct UTC purchase dates because several events can belong to one order. The segment table assigns high-value buyers first, leaving 71,871 in the single-day segment.
+
+![February buyer rates by number of historical purchase days](assets/figures/13_frequency.png)
+
+High-value buyers accounted for **41.46%** of historical recorded purchase value and **26.64%** of them bought again in February. Middle-value buyers contributed a slightly larger share of value (42.73%) but had a lower February buyer rate (9.15%). High value starts at the 90th percentile among buyers with complete positive amounts, keeping ties together. Repeated events can inflate recorded value, which does not account for returns or costs.
+
+![Recorded purchase value shares and February buyer rates](assets/figures/13_value.png)
+
+Recency helps distinguish buyers even within the same value group. For high-value buyers, the February buyer rate fell from **39.53%** when the last purchase was 1–30 days ago to **21.04%** at 31–60 days and **8.76%** at 61+ days. Among buyers with five or more purchase days, the corresponding endpoints were 63.99% and 11.49%. Only 87 users were in the latter cell, so that estimate deserves caution.
+
+![February buyer rates by purchase recency, frequency and recorded value](assets/figures/13_rfm.png)
+
+#### Where did the February funnel narrow?
+
+Both funnel rates start with viewed user-session-product combinations. Each step must occur later than the previous one for the same product in the same session during February. The final two columns cover **all** carted combinations, including those without a preceding view.
+
+| Segment | View → cart | View → cart → purchase | Incomplete carted units | Incomplete share |
+|:--|--:|--:|--:|--:|
+| Occasional visitors | 8.48% | 1.27% | 51,650 | 87.81% |
+| Older cart activity | 12.12% | 1.48% | 48,463 | 92.19% |
+| Single-day buyers | 13.54% | 2.04% | 103,863 | 87.85% |
+| Frequent visitors | 4.22% | 0.70% | 11,927 | 88.80% |
+| Recent single cart day | 12.36% | 1.40% | 40,735 | 90.35% |
+| High-intent non-buyers | 12.04% | 0.82% | 78,768 | 95.08% |
+| Repeat buyers | 12.82% | 2.17% | 51,463 | 85.88% |
+| High-value buyers | 14.08% | 2.53% | 102,259 | 84.92% |
+
+Frequent visitors had the lowest view-to-cart rate, suggesting a reason to examine product discovery. High-intent non-buyers reached the cart more often. Among their ordered view-to-cart paths, approximately **6.8%** continued to purchase (0.82 ÷ 12.04), compared with **11.3%** for users with one recent cart day.
+
+![Ordered February same-product paths by segment](assets/figures/13_funnel.png)
+
+High-intent non-buyers had the highest incomplete share. Single-day and high-value buyers together accounted for **206,122 of 489,128 incomplete units (42.14%)**. These counts measure products without a later same-session purchase by month end. A user can contribute several units and may still buy later.
+
+![Counts and shares of February carted products without a later same-session purchase](assets/figures/13_cart.png)
+
+#### Which customer segments should we test first?
+
+The matrix compares each segment’s February buyer rate with the pooled rate of all other segments sharing its prior buyer status. The vertical line marks the median segment size in each panel. The gaps describe historical differences and cannot predict incremental purchases.
+
+![Audience size and buyer-rate gaps for prior non-buyers and buyers](assets/figures/13_opportunity.png)
+
+| Matrix priority | Segments | Proposed action |
+|:--|:--|:--|
+| Test expansion | High-intent non-buyers and recent single-cart-day users | Randomly assign eligible users within each segment to a reminder or a holdout. Exclude removed or already purchased items. Compare first purchases per assigned user and monitor opt-outs. |
+| Test expansion | High-value buyers | Test replenishment reminders separately by purchase recency. Measure incremental repeat buyers against a holdout. |
+| Investigate | Occasional visitors and single-day buyers | Examine the first return visit and the transition to a second purchase day separately. |
+| Maintain | Older cart activity, frequent visitors and repeat buyers | Track baseline buyer rates and investigate the low cart rate among frequent visitors before scaling outreach. |
+
+
 ## Business questions
 
 ### Conversion and customer journeys
@@ -1522,6 +1620,7 @@ I would start with high-traffic products that repeatedly show a cart-rate gap at
 - Which users return after their first observed visit?
 - How often do observed buyers make purchases in more than one session?
 - How does retention vary between cohorts with adequate follow-up time?
+- How do prior cart activity, purchase frequency and recorded value relate to February buying?
 - Which behavioral segments warrant further investigation or a controlled experiment?
 
 ## Definitions and limitations
@@ -1638,6 +1737,7 @@ Session purchase rate and overall funnel conversion answer different questions. 
 - Stage 08 ordered paths use the available observation window without a maximum time gap or removal-based termination. Same-product paths can span multiple sessions in the user-product analysis; the cross-session-required measure excludes events with invalid session identifiers and does not enumerate every possible cross-session path.
 - A session-product path is a qualifying sequence for a product, not a reconstruction of cart quantity or inventory, and a cross-session path is not a directly matched cart-recovery transaction.
 - Stage 09 allows one later purchase to match multiple earlier sessions. A matching purchase may come from a new cart. Missing UTC dates break follow-up, and shorter histories are excluded from windows they cannot cover.
+- Stage 13 fixes segments before February. User rates include inactive profiles. Same-product paths require valid sessions. See the [segment definitions](docs/13_user_segmentation.md) for assignment order and thresholds.
 - Stage 12 assigns the first observed view price to each user-session-product unit. Tied first views with conflicting prices, invalid prices and zero prices are excluded from price comparisons. The November–February decomposition retains all viewed units. All price comparisons are observational.
 - Stage 11 uses a single category ID and normalized brand per product across eligible events. A single observed label fills gaps. Missing and conflicting labels remain separate in the totals and are excluded from named rankings. Category and brand rates pool session-product counts before division.
 - Stage 10 assigns monthly results to the first eligible event for the product in the session. Stage 09 recovery uses the first cart month. Compare recovery totals over the full period across these stages.
@@ -1730,6 +1830,9 @@ This diagram illustrates logical analytical relationships, not separate source t
 | [12_price_sensitivity.sql](sql/12_price_sensitivity.sql) | Identify first-view prices and strictly ordered paths | Prepared event partitions | Product-month counts by price |
 | [12_analyze_price_sensitivity.py](scripts/12_analyze_price_sensitivity.py) | Match prices and decompose conversion gaps | Prepared events and stage 10 tables | 13 CSV files |
 | [12_plot_price_sensitivity.py](scripts/12_plot_price_sensitivity.py) | Plot price comparisons, overlap and monthly changes | Stage 12 tables | Nine PNG figures |
+| [13_user_segmentation.sql](sql/13_user_segmentation.sql) | Build user histories and February outcomes | Prepared event partitions | User-level measures |
+| [13_analyze_user_segmentation.py](scripts/13_analyze_user_segmentation.py) | Assign segments and compare buyer rates | Prepared events | 13 CSV files |
+| [13_plot_user_segmentation.py](scripts/13_plot_user_segmentation.py) | Plot engagement, RFM, funnel and opportunity | Stage 13 tables | Ten PNG figures |
 
 ### Stage 01 — Data understanding output files
 
@@ -1985,6 +2088,36 @@ The analysis generates the CSV files locally. The findings above use the nine fi
 | [12_price_quality.png](assets/figures/12_price_quality.png) | Price coverage |
 | [12_support_sensitivity.png](assets/figures/12_support_sensitivity.png) | Results under four thresholds |
 
+### Stage 13 — User segmentation and behavioral analysis output files
+
+The figures supply the results above. Run the analysis locally to generate the aggregate CSV files under `reports/tables/`.
+
+| Report or figure | Contents |
+|:--|:--|
+| `13_coverage.csv` | Monthly active users, dates and event counts |
+| `13_population.csv` | Historical population and February-only users |
+| `13_segments.csv` | All segment sizes, engagement and February outcomes |
+| `13_engagement.csv` | Outcomes by historical active days |
+| `13_frequency.csv` | Outcomes by historical purchase days |
+| `13_intent.csv` | Prior non-buyers by cart recency and frequency |
+| `13_value.csv` | Recorded value and future buying by value group |
+| `13_value_thresholds.csv` | Historical median and 90th percentile |
+| `13_rfm.csv` | Recency, frequency and monetary combinations |
+| `13_funnel.csv` | Ordered February paths by historical segment |
+| `13_cart.csv` | Carted, completed and incomplete units |
+| `13_opportunity.csv` | Peer rates, gaps, scenario counts and priorities |
+| `13_validation.csv` | Coverage, totals and funnel bounds |
+| [13_segments.png](assets/figures/13_segments.png) | Historical segment sizes and February return rates |
+| [13_engagement.png](assets/figures/13_engagement.png) | Average active dates and eligible sessions before February |
+| [13_active_days.png](assets/figures/13_active_days.png) | February return and purchase rates by prior active days |
+| [13_intent.png](assets/figures/13_intent.png) | First observed purchase rates by prior cart recency and frequency |
+| [13_frequency.png](assets/figures/13_frequency.png) | February buyer rates by number of historical purchase days |
+| [13_value.png](assets/figures/13_value.png) | Recorded purchase value shares and February buyer rates |
+| [13_rfm.png](assets/figures/13_rfm.png) | February buyer rates by purchase recency, frequency and recorded value |
+| [13_funnel.png](assets/figures/13_funnel.png) | Ordered February same-product paths by segment |
+| [13_cart.png](assets/figures/13_cart.png) | Counts and shares of February carted products without a later same-session purchase |
+| [13_opportunity.png](assets/figures/13_opportunity.png) | Audience size and buyer-rate gaps for prior non-buyers and buyers |
+
 ## Run locally
 
 ### 1. Download the source files
@@ -2112,6 +2245,12 @@ Run [12_analyze_price_sensitivity.py](scripts/12_analyze_price_sensitivity.py) i
 
 The [stage 12 guide](docs/12_price_sensitivity.md) explains the matching rules and formulas. Run [test_stage12.py](tests/test_stage12.py) for synthetic checks of price ties, timing, monthly matches and decomposition.
 
+### 16. Analyze user segments and February outcomes
+
+Run [13_analyze_user_segmentation.py](scripts/13_analyze_user_segmentation.py) in PyCharm with the stage 03 file `dataset/processed/events.parquet`. Keep space available for temporary partitions. Check that every row in `reports/tables/13_validation.csv` shows PASS before running [13_plot_user_segmentation.py](scripts/13_plot_user_segmentation.py).
+
+See the [stage 13 guide](docs/13_user_segmentation.md) for profile rules and run [test_stage13.py](tests/test_stage13.py) for synthetic checks.
+
 ## Repository structure
 
 | Folder | Contents |
@@ -2122,9 +2261,9 @@ The [stage 12 guide](docs/12_price_sensitivity.md) explains the matching rules a
 | `sql/` | Reproducible DuckDB inspection and analysis queries |
 | `reports/tables/` | Generated CSV summaries and analysis tables |
 | `reports/notes/` | Metric definitions and analysis notes |
-| `assets/figures/` | Data quality, event preparation, session features, product KPIs, event behavior, conversion funnels, cart recovery, product, category, brand and price figures |
-| `docs/` | Stages 10 through 12 setup and interpretation guides |
-| `tests/` | Stage 11 and 12 calculation tests |
+| `assets/figures/` | Data quality, event preparation, session features, product KPIs, event behavior, conversion funnels, cart recovery, product, category, brand, price and user segmentation figures |
+| `docs/` | Stages 10 through 13 setup and interpretation guides |
+| `tests/` | Stages 11 through 13 calculation tests |
 | `powerbi/` | Reserved for Power BI reports |
 | `requirements.txt` | Python project dependencies |
 | `.gitignore` | Rules for excluding local source data and development artifacts |
