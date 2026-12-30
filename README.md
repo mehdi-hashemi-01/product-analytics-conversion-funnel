@@ -9,9 +9,9 @@
 ![DuckDB](https://img.shields.io/badge/DuckDB-SQL-FFF000?logo=duckdb&logoColor=black)
 ![Matplotlib](https://img.shields.io/badge/Matplotlib-Visualization-11557C)
 [![Dataset](https://img.shields.io/badge/Dataset-REES46-087E8B)](https://rees46.com/en/datasets)
-![Status](https://img.shields.io/badge/Analysis-Step_13_Completed-25665B)
+![Status](https://img.shields.io/badge/Analysis-Step_14_Completed-25665B)
 
-[Overview](#overview) · [Results](#results) · [Cart recovery](#cart-abandonment-and-recovery) · [Product performance](#product-performance-and-conversion) · [Categories and brands](#category-and-brand-performance) · [Price sensitivity](#price-sensitivity-and-conversion) · [User segmentation](#user-segmentation-and-behavioral-analysis) · [Business questions](#business-questions) · [Definitions and limitations](#definitions-and-limitations) · [Dataset](#dataset) · [Script guide](#script-guide) · [Run locally](#run-locally)
+[Overview](#overview) · [Results](#results) · [Cart recovery](#cart-abandonment-and-recovery) · [Product performance](#product-performance-and-conversion) · [Categories and brands](#category-and-brand-performance) · [Price sensitivity](#price-sensitivity-and-conversion) · [User segmentation](#user-segmentation-and-behavioral-analysis) · [New vs returning users](#new-vs-returning-users) · [Business questions](#business-questions) · [Definitions and limitations](#definitions-and-limitations) · [Dataset](#dataset) · [Script guide](#script-guide) · [Run locally](#run-locally)
 
 </div>
 
@@ -47,11 +47,13 @@ Stage 08 adds chronological ordering to the same three funnel populations. Stric
 
 [Stage 13](#user-segmentation-and-behavioral-analysis) follows **1,341,499 historical users** into February. **46.72%** of high-intent non-buyers returned, yet **95.08%** of their February carted products had no later purchase in the same session. This group is a candidate for a controlled reminder test.
 
-The results draw on the stage 02, 03, 04, 06, 07 and 08 exports and the figures from stages 09, 10, 11, 12 and 13. Calculations from those figures use the displayed precision. The stage 09, 10, 11, 12 and 13 validation counts are omitted because the reports were unavailable for review. All **142 stage 06 checks**, **179 stage 07 checks** and **437 stage 08 checks** pass with exact count reconciliation. Stage 07 also supplies monthly active-user counts and monthly user purchase rates; the dedicated stage 05 exports were not available, so DAU, stickiness and its validation results are not reproduced. Presence, strict chronology and inclusive sensitivity are reported separately.
+[Stage 14](#new-vs-returning-users) compares new and returning users. Returning users represented roughly 24% of February active users, but generated about 61% of purchase events. From November to February, the active-user buyer rate fell from **8.561% to 6.587%**; user-type mix contributed **+1.1211 percentage points**, while changes within types contributed **−3.0950 points**. The increase in returning-user share partly offset, rather than explained, the decline.
+
+The results draw on the stage 02, 03, 04, 06, 07 and 08 exports and the figures from stages 09, 10, 11, 12, 13 and 14. Calculations from those figures use the displayed precision. The stage 09, 10, 11, 12, 13 and 14 validation counts are omitted because the reports were unavailable for review. All **142 stage 06 checks**, **179 stage 07 checks** and **437 stage 08 checks** pass with exact count reconciliation. Stage 07 also supplies monthly active-user counts and monthly user purchase rates; the dedicated stage 05 exports were not available, so DAU, stickiness and its validation results are not reproduced. Presence, strict chronology and inclusive sensitivity are reported separately.
 
 ## Results
 
-The quality assessment, event preparation, session feature engineering, event-behavior analysis, conversion funnels, cart recovery, product, category, brand, price and user segmentation analyses cover all five monthly source files. The table summarizes the observed data, validated analytical datasets and the main behavioral and conversion findings. Raw activity and distinct prepared records are reported separately throughout.
+The quality assessment, event preparation, session feature engineering, event-behavior analysis, conversion funnels, cart recovery, product, category, brand, price, user segmentation and new-versus-returning analyses cover all five monthly source files. The table summarizes the observed data, validated analytical datasets and the main behavioral and conversion findings. Raw activity and distinct prepared records are reported separately throughout.
 
 | Business question | Result | Detail |
 |:--|:--|:--|
@@ -109,6 +111,9 @@ The quality assessment, event preparation, session feature engineering, event-be
 | Did the largest declines occur among products with rising prices? | Products with limited data contributed **−0.2177 pp** and those with stable prices **−0.2007 pp**. Products with rising prices contributed **−0.0167 pp**. | [November to February](#how-much-of-the-november-to-february-decline-came-from-products-with-rising-prices) |
 | Which prior non-buyers bought most often in February? | **13.42%** of users with multiple cart days and a cart addition in the last week bought in February, compared with **4.77%** for one cart day in that window. | [Cart history](#which-prior-non-buyers-made-a-first-observed-purchase) |
 | Which group had the largest number of incomplete carted products? | Single-day buyers accounted for **103,863 units**. High-intent non-buyers had the highest incomplete share at **95.08%**. | [Segment funnel](#where-did-the-february-funnel-narrow) |
+| How much do returning users contribute? | In February, roughly **24%** of active users produced **61%** of purchase events and **58%** of recorded purchase value. | [New vs returning users](#new-vs-returning-users) |
+| Does user mix explain the November–February buyer-rate decline? | Mix contributed **+1.1211 pp**, within-type changes **−3.0950 pp**, totaling **−1.9739 pp**. | [User-type decomposition](#did-user-mix-explain-the-november-to-february-decline) |
+| How does next-month return differ? | About **38%** of January returning users and **10%** of January new users returned in February. | [Next-month return](#who-returned-in-the-following-calendar-month) |
 
 ### Source coverage and initial inspection
 
@@ -1590,6 +1595,124 @@ The matrix compares each segment’s February buyer rate with the pooled rate of
 | Maintain | Older cart activity, frequent visitors and repeat buyers | Track baseline buyer rates and investigate the low cart rate among frequent visitors before scaling outreach. |
 
 
+### New vs returning users
+
+**The decline in conversion from November 2019 to February 2020 reflects weaker rates within user types, not an unfavorable shift toward new users.** Returning users became a larger share of the active population and supplied a disproportionate share of purchase events and recorded purchase value. Nevertheless, both user types purchased less frequently in February than in November.
+
+Stage 14 builds one profile per eligible user and UTC calendar month. New means the user is first observed in that month; returning means the user was already observed in a preceding month and is active again. The classification is fixed throughout each month. October is the initial observation window: all October users are classified as new by construction, and purchases or visits before October are unknown. The following comparisons use the nine real-data figures; values read from axes or bars are approximate, while decomposition annotations are reproduced at their displayed precision. See the [stage 14 guide](docs/14_new_returning_users.md) for formulas.
+
+#### How did the active user mix change?
+
+| Month | New active users (approx.) | Returning active users (approx.) | Returning share (approx.) |
+|:--|--:|--:|--:|
+| October 2019 | 400,000 | — | — |
+| November 2019 | 314,000 | 55,000 | 15% |
+| December 2019 | 299,000 | 71,000 | 19% |
+| January 2020 | 329,000 | 81,000 | 20% |
+| February 2020 | 298,000 | 93,000 | 24% |
+
+The returning share rose by about nine percentage points between November and February. New users still represented about three quarters of February's active audience. The expanding returning share is observed within the available five-month history and must not be interpreted as a directly measured improvement in lifetime loyalty.
+
+![New and returning active user counts and shares](assets/figures/14_population.png)
+
+#### How did engagement differ?
+
+| Engagement per active user (approx.) | New, Nov | Returning, Nov | New, Feb | Returning, Feb |
+|:--|--:|--:|--:|--:|
+| Active UTC dates | 1.28 | 2.67 | 1.24 | 2.17 |
+| Eligible sessions | 2.02 | 5.61 | 1.84 | 4.14 |
+
+In February, returning users averaged roughly 2.2 eligible sessions for every session per new user. Both types showed lower activity per user than in November, especially returning users. New users can enter partway through a month, so exposure time differs between groups. Users with missing session labels remain eligible for user-level measures but those labels do not contribute eligible sessions.
+
+![Average active dates and eligible sessions by user type](assets/figures/14_engagement.png)
+
+#### Who purchased, and who contributed the recorded value?
+
+| Metric (approx.) | New, Nov | Returning, Nov | New, Feb | Returning, Feb |
+|:--|--:|--:|--:|--:|
+| Active-user buyer rate | 6.3% | 21.4% | 4.2% | 14.1% |
+| Purchase-event share | 52% | 48% | 39% | 61% |
+| Recorded purchase-value share | 55% | 45% | 42% | 58% |
+
+Returning users were about **3.3 times as likely to record a purchase** as new users in February. Although they accounted for only about 24% of active users, they generated roughly 61% of purchase events and 58% of recorded purchase value. The share of activity from returning users grew while their own buyer rate fell. Purchase rate here measures users with at least one purchase of any product divided by all active users in the group; purchase-event share instead uses recorded event multiplicity.
+
+![Active-user buyer rates and purchase-event shares](assets/figures/14_purchases.png)
+
+Value coverage is visually close to 100% in the displayed groups. Recorded purchase value sums eligible prices multiplied by event multiplicity. It is not net revenue, profit, verified order value or customer lifetime value. Repeated events and multiple items in a transaction can affect both event counts and reported value.
+
+![Recorded purchase-value shares and coverage](assets/figures/14_value.png)
+
+#### Does earlier purchase history distinguish later buying?
+
+Returning users are split by whether a purchase was observed before the month begins. New users and returning users without an earlier observed purchase can record their first observed purchase, whereas returning prior buyers can record a repeat purchase. The groups are assigned without using current-month purchase outcomes.
+
+| Active user group | November buyer rate (approx.) | February buyer rate (approx.) |
+|:--|--:|--:|
+| New | 6.3% | 4.2% |
+| Returning / no prior purchase | 15.6% | 7.5% |
+| Returning / prior buyer | 46.4% | 34.4% |
+
+In February about 12,600 new users bought, alongside approximately 5,300 returning users without a prior observed purchase and 7,900 returning prior buyers. Prior buyers remained the strongest purchasing group despite a substantial decline from November. Returning non-buyers also bought more often than new users, making first-purchase activation worth testing separately from repeat-purchase campaigns. These rates are conditional on current-month activity, unlike Stage 13's forward outcomes for all historical profiles, including inactive users.
+
+![Monthly buyer rate and active buyers by prior purchase history](assets/figures/14_buyer_history.png)
+
+#### Where did each user type lose conversion?
+
+Both rates below use viewed user-session-product-month units. Events must occur in strict chronological order for the same product and session within the same UTC month.
+
+| Funnel rate (approx.) | New, Nov | Returning, Nov | New, Feb | Returning, Feb |
+|:--|--:|--:|--:|--:|
+| View to later cart | 10.6% | 11.9% | 9.0% | 11.4% |
+| View to later cart to later purchase | 1.88% | 1.86% | 1.44% | 1.63% |
+
+Returning users added a viewed product to the cart more often than new users in every comparable month. The new-user pre-cart gap widened to about 2.4 percentage points by February. Both groups' final strict conversion fell; returning users were slightly below new users in November but ahead by February. The final conversion gap is much smaller than the pre-cart gap, so stronger addition-to-cart behavior is not equivalent to proportionally stronger purchase completion.
+
+![Strict same-product conversion rates by user type](assets/figures/14_funnel.png)
+
+Across all carted session-product-month units (including carts without a prior view), roughly 86–89% had no strictly later same-session purchase in the observed month. In February the incomplete shares were about 88% for new and 89% for returning users. Approximately 860,000 carted units remained incomplete, with returning users accounting for about 490,000 and new users for about 370,000. The high incomplete volume in the returning group is relevant even though its overall active-user buyer rate is much higher. This is observed cart non-completion, not permanent abandonment or a diagnosis of checkout failure; purchases after the month or in a different session may still occur.
+
+![Carted units without a later purchase and their shares](assets/figures/14_cart.png)
+
+#### Who returned in the following calendar month?
+
+| Base month | New next-month return (approx.) | Returning next-month return (approx.) |
+|:--|--:|--:|
+| October 2019 | 13.7% | — |
+| November 2019 | 10.9% | 40.8% |
+| December 2019 | 9.2% | 38.3% |
+| January 2020 | 10.1% | 38.0% |
+| February 2020 | Not observable | Not observable |
+
+Returning users had substantially higher next-month return rates. For the January cohort, their observed February return rate was approximately 3.8 times that of new users. About 64,000 users active in January were active again in February; the roughly 93,000 February returning users also include users last active before January. The denominator for next-month return is every active user in the base month, not only those who return. March is outside the dataset, so February follow-up is unavailable rather than zero. Prior activity selects a group that has already demonstrated return behavior: these gaps are descriptive, not a causal retention lift or proof of permanent churn.
+
+![Next-calendar-month return counts and rates by user type](assets/figures/14_retention.png)
+
+#### Did user mix explain the November to February decline?
+
+A midpoint decomposition separates the change in each overall rate into changes in user-type weights and changes in rates within user types.
+
+| Metric | November 2019 | February 2020 | Observed change | User-type mix | Within user type |
+|:--|--:|--:|--:|--:|--:|
+| Active-user buyer rate | 8.561% | 6.587% | −1.9739 pp | +1.1211 pp | −3.0950 pp |
+| Strict same-product conversion | 1.872% | 1.531% | −0.3406 pp | +0.0071 pp | −0.3477 pp |
+
+Both components add to the observed change at the displayed precision. Active-user weights are used for buyer rates; viewed-unit weights are used for strict conversion. The more favorable mix offset approximately 36% of the within-type buyer-rate decline (1.1211 / 3.0950). Its offset for strict conversion was only about 2% (0.0071 / 0.3477). The observed buyer rate fell approximately 23% relative to November and strict conversion fell approximately 18%.
+
+The main numerical explanation is weaker performance within the two broad user types. The contribution from changing user composition was positive rather than negative. This agrees in direction with earlier product-level findings, but Stage 14 clips session-product paths at calendar-month boundaries, whereas Stages 10–12 assign paths to the month of the first eligible event. Thus Stage 14's strict monthly rate and decomposition should not be equated with those earlier monthly figures. The decomposition is arithmetic, not a causal attribution of marketing, price, product or interface effects.
+
+![November to February decomposition of the buyer rate and same-product conversion](assets/figures/14_decomposition.png)
+
+#### What should the business investigate or test next?
+
+| Priority | Observed evidence | Proposed test or investigation | Success metric |
+|:--|:--|:--|:--|
+| Improve new-user activation | February new-user view-to-cart was about 9%, buyer rate about 4.2%, and January-to-February return about 10%. | Test product-page clarity and first-purchase assistance with a randomized holdout. | Incremental first observed buyers per eligible assigned user; view-to-cart and next-month return. |
+| Recover first purchases from returning non-buyers | February active returning non-buyers purchased at about 7.5%; Stage 13 identified recent multi-day cart activity as a more specific signal. | Test reminders among eligible high-intent non-buyers; exclude already purchased or removed products. | Incremental first observed buyer rate, not clicks alone. |
+| Retain prior buyers | February active prior buyers purchased at about 34.4%, down from about 46.4% in November. | Investigate availability, relevant product discovery and replenishment; test repeat-purchase messages against a holdout. | Incremental repeat buyers and recorded purchase value with coverage checks. |
+| Improve cart completion for both groups | February incomplete cart rates approached 90% for each type. | Review cart-to-purchase transitions and compare supported recovery windows before testing checkout or recovery changes. | Ordered conversion, cart non-completion and incremental recovered purchases. |
+
+These priorities are hypotheses for testing, not predicted uplifts. Analyze cohort age, changing product and price mix, session eligibility and seasonality before drawing causal conclusions. The real-data figures support the findings above; the underlying Stage 14 CSVs and real-data validation report were not supplied for independent verification. The supplied synthetic tests check the implementation but do not validate the actual dataset.
+
 ## Business questions
 
 ### Conversion and customer journeys
@@ -1622,6 +1745,8 @@ The matrix compares each segment’s February buyer rate with the pooled rate of
 - How does retention vary between cohorts with adequate follow-up time?
 - How do prior cart activity, purchase frequency and recorded value relate to February buying?
 - Which behavioral segments warrant further investigation or a controlled experiment?
+- How do new and returning users differ in engagement, first observed purchases, repeat buying, cart completion and following-month return?
+- Does the aggregate conversion change reflect the user-type mix or changing rates within each user type?
 
 ## Definitions and limitations
 
@@ -1634,6 +1759,8 @@ The source has an event-level grain. A single user can be associated with multip
 | Raw event | One source record (represented by `event_multiplicity`) | Activity counts and event mix |
 | Prepared record | Identical nine-field source group within one file | Quality flags and distinct-record sensitivity analysis |
 | User | `user_id` | Unique users, returning behavior and retention |
+| User-month | `(user_id, UTC month)` | Stage 14 active-user profiles, purchase history and return |
+| User-session-product-month | `(user_id, user_session, product_id, UTC month)` | Stage 14 strictly ordered monthly paths and cart outcomes |
 | Session | `(user_id, user_session)` with eligible observed activity | Session engagement and purchase presence |
 | Session-product | `(user_id, user_session, product_id)` | Product-specific purchase paths |
 | User-product | `(user_id, product_id)` using session-eligible events | Longitudinal same-product journeys and cross-session requirement |
@@ -1737,6 +1864,7 @@ Session purchase rate and overall funnel conversion answer different questions. 
 - Stage 08 ordered paths use the available observation window without a maximum time gap or removal-based termination. Same-product paths can span multiple sessions in the user-product analysis; the cross-session-required measure excludes events with invalid session identifiers and does not enumerate every possible cross-session path.
 - A session-product path is a qualifying sequence for a product, not a reconstruction of cart quantity or inventory, and a cross-session path is not a directly matched cart-recovery transaction.
 - Stage 09 allows one later purchase to match multiple earlier sessions. A matching purchase may come from a new cart. Missing UTC dates break follow-up, and shorter histories are excluded from windows they cannot cover.
+- Stage 14 classifies new and returning users based on first observed activity in the available history, not verified acquisition dates. Prior buyer status is fixed before the month; user-level purchase rates include all active users, and strict paths are clipped to each calendar month. March follow-up is unavailable. See the [stage 14 guide](docs/14_new_returning_users.md).
 - Stage 13 fixes segments before February. User rates include inactive profiles. Same-product paths require valid sessions. See the [segment definitions](docs/13_user_segmentation.md) for assignment order and thresholds.
 - Stage 12 assigns the first observed view price to each user-session-product unit. Tied first views with conflicting prices, invalid prices and zero prices are excluded from price comparisons. The November–February decomposition retains all viewed units. All price comparisons are observational.
 - Stage 11 uses a single category ID and normalized brand per product across eligible events. A single observed label fills gaps. Missing and conflicting labels remain separate in the totals and are excluded from named rankings. Category and brand rates pool session-product counts before division.
@@ -1833,6 +1961,9 @@ This diagram illustrates logical analytical relationships, not separate source t
 | [13_user_segmentation.sql](sql/13_user_segmentation.sql) | Build user histories and February outcomes | Prepared event partitions | User-level measures |
 | [13_analyze_user_segmentation.py](scripts/13_analyze_user_segmentation.py) | Assign segments and compare buyer rates | Prepared events | 13 CSV files |
 | [13_plot_user_segmentation.py](scripts/13_plot_user_segmentation.py) | Plot engagement, RFM, funnel and opportunity | Stage 13 tables | Ten PNG figures |
+| [14_new_returning_users.sql](sql/14_new_returning_users.sql) | Build monthly user profiles and strict same-product paths | Prepared event partitions | User-month measures |
+| [14_analyze_new_returning_users.py](scripts/14_analyze_new_returning_users.py) | Compare user types, purchase history, return and conversion mix | Prepared events | 11 CSV reports |
+| [14_plot_new_returning_users.py](scripts/14_plot_new_returning_users.py) | Plot monthly behavior and decomposition | Stage 14 tables | Nine PNG figures |
 
 ### Stage 01 — Data understanding output files
 
@@ -2118,6 +2249,36 @@ The figures supply the results above. Run the analysis locally to generate the a
 | [13_cart.png](assets/figures/13_cart.png) | Counts and shares of February carted products without a later same-session purchase |
 | [13_opportunity.png](assets/figures/13_opportunity.png) | Audience size and buyer-rate gaps for prior non-buyers and buyers |
 
+### Stage 14 — New vs returning users output files
+
+The nine figures supply the results above. Generate the 11 aggregate CSVs locally under `reports/tables/`. The real-data CSVs and validation report were not supplied for this README update.
+
+| Report | Contents |
+|---|---|
+| `14_coverage.csv` | Direct monthly source counts and date coverage |
+| `14_population.csv` | Unique users and buyers, active-user-months and buyer-months |
+| `14_monthly_totals.csv` | Monthly metrics pooled over both user types |
+| `14_monthly_users.csv` | Complete monthly group metrics and shares |
+| `14_buyer_history.csv` | Monthly new users and returning users by prior buyer status |
+| `14_gaps.csv` | Returning minus new rate gaps |
+| `14_funnel.csv` | Pooled strictly ordered view/cart/purchase paths |
+| `14_cart.csv` | Cart completion and non-completion |
+| `14_retention.csv` | Eligible users and following-month return |
+| `14_decomposition.csv` | Observed, mix and within-type changes in buyer and funnel rates |
+| `14_validation.csv` | Data coverage, key, reconciliation and arithmetic checks |
+
+| Figure under assets/figures | Contents |
+|---|---|
+| [14_population.png](assets/figures/14_population.png) | Active user count and share |
+| [14_engagement.png](assets/figures/14_engagement.png) | Active dates and sessions per active user |
+| [14_purchases.png](assets/figures/14_purchases.png) | Buyer rate and purchase event share |
+| [14_value.png](assets/figures/14_value.png) | Recorded value share and price coverage |
+| [14_buyer_history.png](assets/figures/14_buyer_history.png) | First observed purchases and prior buyer behavior |
+| [14_funnel.png](assets/figures/14_funnel.png) | View-to-cart and strict conversion |
+| [14_cart.png](assets/figures/14_cart.png) | Incomplete cart units and rates |
+| [14_retention.png](assets/figures/14_retention.png) | Following-month return counts and rates |
+| [14_decomposition.png](assets/figures/14_decomposition.png) | November–February changes and contributions |
+
 ## Run locally
 
 ### 1. Download the source files
@@ -2251,6 +2412,12 @@ Run [13_analyze_user_segmentation.py](scripts/13_analyze_user_segmentation.py) i
 
 See the [stage 13 guide](docs/13_user_segmentation.md) for profile rules and run [test_stage13.py](tests/test_stage13.py) for synthetic checks.
 
+### 17. Compare new and returning users
+
+Run [14_analyze_new_returning_users.py](scripts/14_analyze_new_returning_users.py) with the Stage 03 prepared dataset `dataset/processed/events.parquet`. Keep free space for temporary partitions and the DuckDB database. Confirm all rows in `reports/tables/14_validation.csv` show PASS before running [14_plot_new_returning_users.py](scripts/14_plot_new_returning_users.py).
+
+See the [stage 14 guide](docs/14_new_returning_users.md) for user-type definitions, month boundaries and midpoint decomposition. Run [test_stage14.py](tests/test_stage14.py) for synthetic checks. Use the corrected analyzer with connection-based `execute().fetchone()` scalar queries for DuckDB compatibility.
+
 ## Repository structure
 
 | Folder | Contents |
@@ -2261,9 +2428,9 @@ See the [stage 13 guide](docs/13_user_segmentation.md) for profile rules and run
 | `sql/` | Reproducible DuckDB inspection and analysis queries |
 | `reports/tables/` | Generated CSV summaries and analysis tables |
 | `reports/notes/` | Metric definitions and analysis notes |
-| `assets/figures/` | Data quality, event preparation, session features, product KPIs, event behavior, conversion funnels, cart recovery, product, category, brand, price and user segmentation figures |
-| `docs/` | Stages 10 through 13 setup and interpretation guides |
-| `tests/` | Stages 11 through 13 calculation tests |
+| `assets/figures/` | Data quality, event preparation, session features, product KPIs, event behavior, conversion funnels, cart recovery, product, category, brand, price, user segmentation and new-versus-returning figures |
+| `docs/` | Stages 10 through 14 setup and interpretation guides |
+| `tests/` | Stages 11 through 14 calculation tests |
 | `powerbi/` | Reserved for Power BI reports |
 | `requirements.txt` | Python project dependencies |
 | `.gitignore` | Rules for excluding local source data and development artifacts |

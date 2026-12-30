@@ -13,6 +13,8 @@ Merge the included folders into the existing project. Use the Python environment
 
 The analyzer reads `dataset/processed/events.parquet`. It requires `user_id`, `user_session`, `product_id`, `event_time`, `event_type`, `event_multiplicity`, `price`, `purchase_value_eligible`, `user_event_eligible` and `session_event_eligible`. DuckDB is configured for four threads and a 4 GB memory limit. Temporary partitioned Parquet files and a database are created beside the prepared data and removed on normal exit. Leave enough free disk space. Only aggregate CSVs are exported. The test uses a temporary directory and never modifies the real dataset.
 
+**DuckDB compatibility:** The analyzer uses connection-based scalar queries (`execute().fetchone()`), including in the validation checks. The pipeline is tested with DuckDB 1.4.4 and 2.0.1. No downgrade is required.
+
 ## User definitions and observation limits
 
 Use the distinct user and calendar month (UTC) as the primary grain. Include October 1, 2019 through February 29, 2020 inclusive, using eligible user activity.

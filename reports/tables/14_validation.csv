@@ -1,0 +1,19 @@
+check_name,status
+All five months and UTC dates present,PASS
+Eligible event keys and multiplicities,PASS
+Nonempty partition set,PASS
+Unique active user-months,PASS
+Source reconciliation: users,PASS
+Source reconciliation: buyers,PASS
+Source reconciliation: events,PASS
+Source reconciliation: purchase_events,PASS
+Source reconciliation: valued_events,PASS
+Source reconciliation: recorded_value,PASS
+History split reconciles,PASS
+Ordered funnel bounds,PASS
+Buyer and value bounds,PASS
+October is initial observation,PASS
+New users and first buyers counted once,PASS
+Prior purchase status,PASS
+Next-month coverage,PASS
+Conversion decomposition reconciles,PASS

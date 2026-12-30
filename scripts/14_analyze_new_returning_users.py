@@ -165,7 +165,8 @@ def make_reports(db, coverage):
     monthly = add_rates(complete_groups(aggregate(db,'user_type'),'user_type',TYPES))
     history = add_rates(complete_groups(aggregate(db,'buyer_history'),'buyer_history',HISTORY))
     totals = add_rates(monthly.groupby('month',as_index=False)[METRICS].sum())
-    validate('Unique active user-months', db.sql(
+    # Fetch scalar results from the connection for compatibility across DuckDB versions.
+    validate('Unique active user-months', db.execute(
         'SELECT count(*)=count(DISTINCT (month,user_id)) FROM monthly_users').fetchone()[0])
     for field in ['users','buyers','events','purchase_events','valued_events','recorded_value']:
         validate('Source reconciliation: '+field, np.allclose(totals[field],coverage[field],rtol=1e-12,atol=1e-6))
@@ -178,10 +179,10 @@ def make_reports(db, coverage):
         (monthly.valued_events<=monthly.purchase_events)).all())
     validate('October is initial observation', monthly.loc[(monthly.month=='2019-10')&
         (monthly.user_type=='Returning'),'users'].sum()==0)
-    distinct = db.sql("SELECT count(DISTINCT user_id),count(DISTINCT user_id) FILTER(WHERE buyer=1) FROM monthly_users").fetchone()
+    distinct = db.execute("SELECT count(DISTINCT user_id),count(DISTINCT user_id) FILTER(WHERE buyer=1) FROM monthly_users").fetchone()
     validate('New users and first buyers counted once', (int(monthly.loc[monthly.user_type=='New','users'].sum()),
         int(monthly.first_buyers.sum()))==distinct)
-    validate('Prior purchase status', db.sql("""SELECT count(*)=0 FROM monthly_users
+    validate('Prior purchase status', db.execute("""SELECT count(*)=0 FROM monthly_users
         WHERE (buyer_history='Returning / prior buyer' AND first_buyer=1)
            OR (buyer_history!='Returning / prior buyer' AND buyer!=first_buyer)""").fetchone()[0])
     validate('Next-month coverage', ((monthly.next_month_returned<=monthly.next_month_eligible)&

@@ -62,7 +62,7 @@ def test_pipeline():
         with duckdb.connect() as db:
             coverage=analysis['build_monthly_users'](db,work)
             reports=analysis['make_reports'](db,coverage)
-            q=lambda user,month,cols: db.sql(f"SELECT {cols} FROM monthly_users WHERE user_id='{user}' AND month=DATE '{month}-01'").fetchone()
+            q=lambda user,month,cols: db.execute(f"SELECT {cols} FROM monthly_users WHERE user_id='{user}' AND month=DATE '{month}-01'").fetchone()
             assert q('new','2020-02','user_type,first_buyer')==('New',1)
             assert q('repeat','2019-11','buyer_history,first_buyer,paths')==('Returning / prior buyer',0,1)
             assert q('repeat','2019-10','next_month_return,purchase_events')==(1,2)
@@ -87,6 +87,11 @@ def test_pipeline():
         d=d[(d.user_type=='Combined')&d.supported]
         assert len(d)>0 and np.allclose(d.total_pp,d.observed_change_pp)
         assert not reports['decomposition'].loc[reports['decomposition'].start_month=='2019-10','supported'].any()
+        # Exercise the disk-backed main entry point as well as the individual functions.
+        analysis['main']()
+        assert len(list(tables.glob('14_*.csv')))==11
+        assert pd.read_csv(tables/'14_validation.csv').status.eq('PASS').all()
+        assert not list(work.glob('stage14_*'))
         print('Stage 14 synthetic tests passed.')
 
 
