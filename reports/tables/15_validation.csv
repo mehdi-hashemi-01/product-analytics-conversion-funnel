@@ -1,0 +1,33 @@
+check_name,status
+All five full calendar months observed,PASS
+"Eligible keys, event types, multiplicities and value flags",PASS
+Nonempty user partitions,PASS
+Unique user profiles,PASS
+Unique active user-months,PASS
+Monthly first activity and purchase dates valid,PASS
+Exact source reconciliation: active_users,PASS
+Exact source reconciliation: buyers,PASS
+Exact source reconciliation: events,PASS
+Exact source reconciliation: purchase_events,PASS
+Exact source reconciliation: valued_events,PASS
+Recorded value reconciles,PASS
+Acquisition and purchase cohort totals,PASS
+Acquisition M0 retention and purchase M0 buying,PASS
+Activity cohort outcome bounds,PASS
+Purchase cohort outcome bounds,PASS
+Cumulative distinct outcomes nondecreasing,PASS
+Calendar cohort grids do not extend beyond February,PASS
+Acquisition cohort monthly counts reconcile,PASS
+First buyer counts reconcile,PASS
+Acquisition cohort purchase counts reconcile,PASS
+Acquisition cohort value reconciles,PASS
+Purchase cohort purchase counts reconcile,PASS
+Purchase cohort value reconciles,PASS
+Lifecycle components reconcile,PASS
+Consecutive users subset of prior active population,PASS
+Daily follow-up and return bounds,PASS
+February D30 has no full follow-up,PASS
+Daily horizon coverage declines with horizon,PASS
+Next-month denominator and censoring,PASS
+Adjacent-month return reconciliation,PASS
+First and repeat buyer day counts bounded,PASS
