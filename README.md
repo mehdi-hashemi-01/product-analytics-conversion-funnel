@@ -9,9 +9,9 @@
 ![DuckDB](https://img.shields.io/badge/DuckDB-SQL-FFF000?logo=duckdb&logoColor=black)
 ![Matplotlib](https://img.shields.io/badge/Matplotlib-Visualization-11557C)
 [![Dataset](https://img.shields.io/badge/Dataset-REES46-087E8B)](https://rees46.com/en/datasets)
-![Status](https://img.shields.io/badge/Analysis-Step_14_Completed-25665B)
+![Status](https://img.shields.io/badge/Analysis-Step_15_Completed-25665B)
 
-[Overview](#overview) · [Results](#results) · [Cart recovery](#cart-abandonment-and-recovery) · [Product performance](#product-performance-and-conversion) · [Categories and brands](#category-and-brand-performance) · [Price sensitivity](#price-sensitivity-and-conversion) · [User segmentation](#user-segmentation-and-behavioral-analysis) · [New vs returning users](#new-vs-returning-users) · [Business questions](#business-questions) · [Definitions and limitations](#definitions-and-limitations) · [Dataset](#dataset) · [Script guide](#script-guide) · [Run locally](#run-locally)
+[Overview](#overview) · [Results](#results) · [Cart recovery](#cart-abandonment-and-recovery) · [Product performance](#product-performance-and-conversion) · [Categories and brands](#category-and-brand-performance) · [Price sensitivity](#price-sensitivity-and-conversion) · [User segmentation](#user-segmentation-and-behavioral-analysis) · [New vs returning users](#new-vs-returning-users) · [Customer retention and cohorts](#customer-retention-and-cohort-analysis) · [Business questions](#business-questions) · [Definitions and limitations](#definitions-and-limitations) · [Dataset](#dataset) · [Script guide](#script-guide) · [Run locally](#run-locally)
 
 </div>
 
@@ -49,11 +49,13 @@ Stage 08 adds chronological ordering to the same three funnel populations. Stric
 
 [Stage 14](#new-vs-returning-users) compares new and returning users. Returning users represented roughly 24% of February active users, but generated about 61% of purchase events. From November to February, the active-user buyer rate fell from **8.561% to 6.587%**; user-type mix contributed **+1.1211 percentage points**, while changes within types contributed **−3.0950 points**. The increase in returning-user share partly offset, rather than explained, the decline.
 
-The results draw on the stage 02, 03, 04, 06, 07 and 08 exports and the figures from stages 09, 10, 11, 12, 13 and 14. Calculations from those figures use the displayed precision. The stage 09, 10, 11, 12, 13 and 14 validation counts are omitted because the reports were unavailable for review. All **142 stage 06 checks**, **179 stage 07 checks** and **437 stage 08 checks** pass with exact count reconciliation. Stage 07 also supplies monthly active-user counts and monthly user purchase rates; the dedicated stage 05 exports were not available, so DAU, stickiness and its validation results are not reproduced. Presence, strict chronology and inclusive sensitivity are reported separately.
+[Stage 15](#customer-retention-and-cohort-analysis) follows **1,639,358 first-observed users** and **110,518 first-observed buyers** in monthly cohorts. Weighted M1 activity retention was approximately **11.18%**, and M1 monthly purchase retention approximately **11.74%** among observable cohorts. At matched M2, cumulative repeat buying fell from 16.8% for November to 12.9% for December. First-week activation and second-purchase conversion are priorities for controlled tests.
+
+The results draw on the stage 02, 03, 04, 06, 07 and 08 exports and the figures from stages 09, 10, 11, 12, 13, 14 and 15. Calculations from those figures use the displayed precision. The stage 09, 10, 11, 12, 13, 14 and 15 validation counts are omitted because the reports were unavailable for review. All **142 stage 06 checks**, **179 stage 07 checks** and **437 stage 08 checks** pass with exact count reconciliation. Stage 07 also supplies monthly active-user counts and monthly user purchase rates; the dedicated stage 05 exports were not available, so DAU, stickiness and its validation results are not reproduced. Presence, strict chronology and inclusive sensitivity are reported separately.
 
 ## Results
 
-The quality assessment, event preparation, session feature engineering, event-behavior analysis, conversion funnels, cart recovery, product, category, brand, price, user segmentation and new-versus-returning analyses cover all five monthly source files. The table summarizes the observed data, validated analytical datasets and the main behavioral and conversion findings. Raw activity and distinct prepared records are reported separately throughout.
+The quality assessment, event preparation, session feature engineering, event-behavior analysis, conversion funnels, cart recovery, product, category, brand, price, user segmentation, new-versus-returning and customer retention analyses cover all five monthly source files. The table summarizes the observed data, validated analytical datasets and the main behavioral and conversion findings. Raw activity and distinct prepared records are reported separately throughout.
 
 | Business question | Result | Detail |
 |:--|:--|:--|
@@ -114,6 +116,10 @@ The quality assessment, event preparation, session feature engineering, event-be
 | How much do returning users contribute? | In February, roughly **24%** of active users produced **61%** of purchase events and **58%** of recorded purchase value. | [New vs returning users](#new-vs-returning-users) |
 | Does user mix explain the November–February buyer-rate decline? | Mix contributed **+1.1211 pp**, within-type changes **−3.0950 pp**, totaling **−1.9739 pp**. | [User-type decomposition](#did-user-mix-explain-the-november-to-february-decline) |
 | How does next-month return differ? | About **38%** of January returning users and **10%** of January new users returned in February. | [Next-month return](#who-returned-in-the-following-calendar-month) |
+| How quickly do newly observed users return? | Weighted M1 activity retention was approximately **11.18%** among observable cohorts. | [Activity cohorts](#how-quickly-do-newly-observed-users-return) |
+| How often do first-observed buyers buy again? | At matched M2, cumulative repeat buying was **16.8%** for November and **12.9%** for December. | [Purchase cohorts](#how-often-do-buyers-purchase-again) |
+| Are buyers more likely to return? | January buyers returned in February at about **41.3%**, versus **13.7%** for active non-buyers. | [Buyer status](#are-active-buyers-more-likely-to-return-in-the-following-month) |
+| Did returning-user composition and retention move together? | Returning share grew to about **23.8%** in February; previous-month return was about **15.6%**. | [Lifecycle and reactivation](#does-a-growing-returning-user-share-mean-stronger-retention) |
 
 ### Source coverage and initial inspection
 
@@ -1713,6 +1719,139 @@ The main numerical explanation is weaker performance within the two broad user t
 
 These priorities are hypotheses for testing, not predicted uplifts. Analyze cohort age, changing product and price mix, session eligibility and seasonality before drawing causal conclusions. The real-data figures support the findings above; the underlying Stage 14 CSVs and real-data validation report were not supplied for independent verification. The supplied synthetic tests check the implementation but do not validate the actual dataset.
 
+### Customer retention and cohort analysis
+
+Stage 15 measures retention, first observed buying, repeat purchasing, reactivation and cumulative recorded purchase value across October 2019–February 2020. It uses two distinct cohorts: first observed eligible activity month (acquisition cohort) and first observed purchase month (purchase cohort). Monthly cohort age M0 is the anchor month; M1 is the next calendar month, not a fixed 30-day interval. Fixed-day measures use UTC dates and complete follow-up windows. See the [stage 15 guide](docs/15_customer_retention.md) for definitions and execution.
+
+The nine supplied real-data figures cover **1,639,358 distinct observed users** and **110,518 distinct observed buyers** across the mutually exclusive acquisition and purchase cohorts, respectively. Rates below use the displayed precision; axis-derived amounts are approximate. October is the initial observation month, so users and buyers may have earlier unobserved history. The later cohorts are not necessarily verified first-ever customers either.
+
+#### How quickly do newly observed users return?
+
+| First observed activity month | Original users | M1 activity | M2 activity | M3 activity | M4 activity |
+|:--|--:|--:|--:|--:|--:|
+| 2019-10 | 399,664 | 13.7% | 9.1% | 7.9% | 6.7% |
+| 2019-11 | 313,436 | 11.0% | 7.0% | 5.6% | — |
+| 2019-12 | 299,461 | 9.2% | 5.2% | — | — |
+| 2020-01 | 328,938 | 10.1% | — | — | — |
+| 2020-02 | 297,859 | — | — | — | — |
+
+![Activity cohorts: active users and buyers relative to original cohort size](assets/figures/15_activity_cohorts.png)
+
+Activity retention uses the original cohort size at every observable monthly age. M0 equals 100% by definition. November's 11.0% M1 retention fell to 9.2% for December, then recovered to 10.1% for January. At M2, December also lagged November (5.2% vs 7.0%). October's stronger observed retention requires particular caution because the observation window begins in that month. These results identify a substantial early-engagement gap, not permanent churn.
+
+The right panel measures monthly buyers relative to all original acquisition users, including inactive users. The M0 buyer rate decreased from 6.3% in November to 4.2% in February (−2.1 percentage points based on rounded labels). It is not the buyer rate conditional on remaining active at each later age.
+
+#### How many acquired users make a first observed purchase?
+
+| Acquisition month | M0 | M1 | M2 | M3 | M4 |
+|:--|--:|--:|--:|--:|--:|
+| 2019-10 | 6.4% | 8.2% | 8.8% | 9.3% | 9.6% |
+| 2019-11 | 6.3% | 7.2% | 7.7% | 8.0% | — |
+| 2019-12 | 4.8% | 5.5% | 5.8% | — | — |
+| 2020-01 | 4.5% | 5.2% | — | — | — |
+| 2020-02 | 4.2% | — | — | — | — |
+
+![Cumulative first observed buyers by acquisition cohort](assets/figures/15_first_purchase.png)
+
+The cumulative rate counts each user once when their first observed purchase occurs. At M1, November reached 7.2%, compared with 5.5% for December and 5.2% for January. October reached 9.6% by M4 versus 6.4% in M0, a 3.2-point increase after the anchor month. Later purchases therefore matter, but newer cohorts also lag on a matched-age basis. February has no subsequent calendar-month follow-up. The eventual first-purchase rate is unknown.
+
+#### How often do buyers purchase again?
+
+| First observed purchase month | Original buyers | M1 purchase | M1 cumulative repeat | M2 cumulative repeat | M3 cumulative repeat | M4 cumulative repeat |
+|:--|--:|--:|--:|--:|--:|--:|
+| 2019-10 | 25,762 | 18.5% | 18.5% | 24.6% | 28.7% | 30.8% |
+| 2019-11 | 26,761 | 9.8% | 9.8% | 16.8% | 20.4% | — |
+| 2019-12 | 19,702 | 8.5% | 8.5% | 12.9% | — | — |
+| 2020-01 | 20,427 | 8.9% | 8.9% | — | — | — |
+| 2020-02 | 17,866 | — | — | — | — | — |
+
+![Purchase cohorts: monthly repurchasing and cumulative repeat buying](assets/figures/15_purchase_cohorts.png)
+
+Monthly purchase retention measures users who purchased at the specified age, regardless of earlier inactivity. Cumulative repeat buying measures users with at least one purchase in a later calendar month by the stated age. It excludes purchases in the anchor month (M0 cumulative repeat is zero by definition). It is not the sum of monthly purchase rates: a user can buy in multiple months. At matched M2, December's cumulative repeat rate was 12.9% against November's 16.8% (−3.9 pp). January recovered modestly at M1. October's 30.8% through M4 is informative for the available history, but its longer follow-up and initial-window bias limit comparisons against newer cohorts.
+
+#### What happens in the first 1, 7 and 30 days?
+
+Exact-day retention measures activity on the specified UTC date after the anchor. Within-window retention measures at least one return on a later date through that horizon, excluding the anchor date. For repeat purchases the anchor is the first observed purchase date; a repeat purchase on a later date in the same calendar month qualifies here, unlike monthly repeat buying.
+
+| Acquisition cohort | Exact D1 | Exact D7 | Exact D30 | Within D7 | Within D30 | Eligible D30 users |
+|:--|--:|--:|--:|--:|--:|--:|
+| 2019-10 | 6.6% | 2.1% | 1.2% | 14.5% | 22.0% | 399,664 |
+| 2019-11 | 6.4% | 1.7% | 0.6% | 14.1% | 21.3% | 313,436 |
+| 2019-12 | 5.8% | 1.3% | 0.5% | 12.3% | 18.2% | 299,461 |
+| 2020-01 | 6.2% | 1.6% | 0.6% | 13.6% | 20.5% | 317,010 |
+| 2020-02 | 6.0% | 1.5% | — | 12.8% | — | — |
+
+![Fixed-day activity retention and return within each window](assets/figures/15_daily_activity.png)
+
+| Purchase cohort | Exact D1 | Exact D7 | Exact D30 | Repeat within D7 | Repeat within D30 | Eligible D30 buyers |
+|:--|--:|--:|--:|--:|--:|--:|
+| 2019-10 | 1.2% | 0.9% | 0.9% | 4.8% | 17.0% | 25,762 |
+| 2019-11 | 1.2% | 0.7% | 0.4% | 4.7% | 13.6% | 26,761 |
+| 2019-12 | 1.1% | 0.4% | 0.3% | 3.6% | 9.2% | 19,702 |
+| 2020-01 | 1.1% | 0.5% | 0.4% | 3.9% | 11.3% | 19,754 |
+| 2020-02 | 1.0% | 0.5% | — | 3.8% | — | — |
+
+![Fixed-day repeat purchasing and repeat purchase within each window](assets/figures/15_daily_purchase.png)
+
+D1 exact-day and within-window rates coincide by definition. For December, only 5.8% of newly observed users returned on D1; 12.3% returned within seven days and 18.2% within 30 days. Among December first observed buyers, just 9.2% repurchased within 30 days versus 13.6% in November. January improved to 20.5% activity return and 11.3% repeat purchase within 30 days among eligible users.
+
+Each horizon excludes users without complete follow-up for that horizon, even if they returned early. In February the D1 and D7 activity denominators were 287,293 and 227,886; the corresponding purchase denominators were 17,347 and 13,757. January D30 denominators are also smaller than their original cohorts. February D30 is unavailable, not zero. Calendar-month M1 and fixed-day D30 are different measures.
+
+#### Does a growing returning-user share mean stronger retention?
+
+![Monthly lifecycle and reactivation](assets/figures/15_lifecycle.png)
+
+New users are first observed in the current month; consecutive users were also active in the preceding month; reactivated users had earlier observed activity but were not active in the preceding month. The latter two groups together form returning users. Reactivation first becomes observable in December because October is the initial month.
+
+The returning share among current active users increased from about **14.9% in November to 23.8% in February**. In contrast, the fraction of the previous month's active users who returned rose from 13.7% to about 15.6% over that interval, with fluctuations between months. February had roughly 64,000 consecutive and 29,000 reactivated users (about 31% of returning users were reactivated, based on the plotted counts). The denominators differ: returning share describes current-month composition, while consecutive return rate measures the previous month's active population. As observable history expands, the returning pool can grow even without a comparable improvement in consecutive retention. Reactivation counts alone do not measure campaign impact.
+
+#### Are active buyers more likely to return in the following month?
+
+![Next-month return by current buyer status](assets/figures/15_buyer_status.png)
+
+| Base month | Buyers: next-month activity | Non-buyers: next-month activity |
+|:--|--:|--:|
+| 2019-10 | ~39.8% | ~11.9% |
+| 2019-11 | ~38.7% | ~13.2% |
+| 2019-12 | ~36.1% | ~13.1% |
+| 2020-01 | ~41.3% | ~13.7% |
+
+In January, the subsequent return rate of active buyers was roughly three times the rate of active non-buyers. Buyer status is assigned from purchase activity within the base month only. The much larger non-buyer population can still produce more returning users in absolute terms and offers scale for first-purchase experiments. Buying is associated with later engagement; this comparison does not establish that buying causes retention. March is outside the dataset, so February is omitted.
+
+#### How much of the original cohort remains observable at each age?
+
+| Age | Original activity users with observable age | Weighted activity retention | Original purchase users with observable age | Weighted monthly purchase retention |
+|:--|--:|--:|--:|--:|
+| M0 | 1,639,358 | 100% | 110,518 | 100% |
+| M1 | 1,341,499 | ~11.18% | 92,652 | ~11.74% |
+| M2 | 1,012,561 | ~7.30% | 72,225 | ~10.08% |
+| M3 | 713,100 | ~6.89% | 52,523 | ~10.50% |
+| M4 | 399,664 | 6.7% | 25,762 | 10.4% |
+
+![Weighted retention and available cohort support by age](assets/figures/15_age_summary.png)
+
+Weighted rates are reconstructed using original cohort sizes and displayed one-decimal cohort rates, so additional digits are approximate. The age-specific pool includes only observable cohorts. At M4 it consists solely of October, whereas at M1 four cohorts contribute. Thus the series is neither a fixed-cohort survival curve nor a measure of continuous activity. The pool of observable original users decreases with age because of the finite data window, not because of churn.
+
+#### How does cumulative recorded purchase value vary by cohort?
+
+![Cumulative recorded value per original member of each acquisition and purchase cohort](assets/figures/15_cohort_value.png)
+
+At matched age M2, the November acquisition cohort generated approximately 3.8 recorded price units per original user, versus 2.5 for December. The corresponding first-purchase cohorts accumulated approximately 55.5 and 46 units per original buyer. October reaches about 7.5 per acquired user and 82 per first-purchase cohort member by M4; initial-window bias and different follow-up constrain comparisons across final endpoints. The matched-age gaps are consistent with weaker observed conversion and repeat buying for some later cohorts, but do not isolate shopping frequency, basket composition or price effects.
+
+Recorded value sums eligible recorded purchase-event prices multiplied by event multiplicity. Cohort denominators remain the original users or buyers, including those who never return. This is not verified revenue, order value, margin, customer lifetime value (CLV), or a prediction of future value. Currency is not inferred, repeated events may inflate value, and no transaction or refund reconciliation is available.
+
+#### What should the business investigate or test next?
+
+| Priority | Observed evidence | Proposed test or investigation | Success metric |
+|:--|:--|:--|:--|
+| Improve first-week activation | D1 activity 5.8–6.4% and within D7 12.3–14.1% for November–January | Randomize first-visit assistance, relevant product discovery or consented reminders versus a holdout. | Incremental D7 activity and first observed buyers per eligible assigned user. |
+| Improve second-purchase conversion | November–January D30 repeat purchasing 9.2–13.6% | Test relevant replenishment or post-purchase recommendations against a holdout. | Incremental 30-day repeat buyers, recorded value with coverage checks, opt-outs. |
+| Reactivate high-intent users | February included about 29,000 reactivated users; Stage 13 identified recent multi-day cart activity as a signal. | Test targeted reminders for eligible inactive prior cart users, excluding already purchased or removed products. | Incremental reactivation and first observed purchase rates, not clicks alone. |
+| Monitor matched-age cohort quality | November M1 cumulative first purchasing 7.2% vs January 5.2%; December M2 cumulative repeat 12.9% vs November 16.8%. | Review product and price mix and calendar effects; monitor equal-age cohorts and complete follow-up. | M1/M2 first observed buying, repeat purchasing and recorded value with denominator coverage. |
+
+These observations are descriptive; no intervention uplift is estimated. Missing follow-up is not zero, and disappearance from the data is not proof of permanent churn. The nine real-data figures support the findings above. The underlying Stage 15 CSVs and real-data validation report were not provided for independent review; the status reflects completion of the figure-based analysis and documentation, not verification of the full validation run.
+
+
 ## Business questions
 
 ### Conversion and customer journeys
@@ -1747,6 +1886,9 @@ These priorities are hypotheses for testing, not predicted uplifts. Analyze coho
 - Which behavioral segments warrant further investigation or a controlled experiment?
 - How do new and returning users differ in engagement, first observed purchases, repeat buying, cart completion and following-month return?
 - Does the aggregate conversion change reflect the user-type mix or changing rates within each user type?
+- How do equal-age acquisition and purchase cohorts differ in monthly retention, first observed buying and cumulative repeat buying?
+- How many users return or repurchase on exact UTC days and within complete D1, D7 and D30 windows?
+- How much current activity comes from consecutive and reactivated users, and how does recorded value accumulate at equal cohort ages?
 
 ## Definitions and limitations
 
@@ -1759,13 +1901,14 @@ The source has an event-level grain. A single user can be associated with multip
 | Raw event | One source record (represented by `event_multiplicity`) | Activity counts and event mix |
 | Prepared record | Identical nine-field source group within one file | Quality flags and distinct-record sensitivity analysis |
 | User | `user_id` | Unique users, returning behavior and retention |
-| User-month | `(user_id, UTC month)` | Stage 14 active-user profiles, purchase history and return |
+| User-day | `(user_id, UTC date)` | Stage 15 fixed-day activity and repeat-purchase retention |
+| User-month | `(user_id, UTC month)` | Stages 14–15 active-user profiles, purchase history, lifecycle and return |
 | User-session-product-month | `(user_id, user_session, product_id, UTC month)` | Stage 14 strictly ordered monthly paths and cart outcomes |
 | Session | `(user_id, user_session)` with eligible observed activity | Session engagement and purchase presence |
 | Session-product | `(user_id, user_session, product_id)` | Product-specific purchase paths |
 | User-product | `(user_id, product_id)` using session-eligible events | Longitudinal same-product journeys and cross-session requirement |
 | Product | `product_id` | Product performance and demand |
-| Cohort | First observed period of activity | Retention and repeat behavior over time |
+| Cohort | First observed activity or purchase month | Stage 15 acquisition and purchase cohorts, retention and recorded value by age |
 
 Using the correct grain is especially important when comparing a monthly event count with a distinct count or joining product information to session-level summaries. On the prepared data, raw frequencies use `SUM(event_multiplicity)`, whereas distinct prepared-record frequencies use `COUNT(*)`. Session and user denominators use distinct eligible keys, not event weights. On the session dataset, `COUNT(*)` counts sessions and `SUM(raw_events)` counts the eligible weighted raw events represented by those sessions.
 
@@ -1844,6 +1987,11 @@ The following definitions establish the denominators and scope for the reported 
 | Time to purchase | Elapsed time between the specified qualifying event and subsequent purchase | Ordered session / product |
 | Repeat purchase rate | Users purchasing in at least two distinct sessions divided by observed buyers | User |
 | Retention rate | Users from a cohort active in a later period divided by the original eligible cohort size | User cohort |
+| Monthly purchase retention | Buyers purchasing at a specified calendar-month age / original purchase cohort | Purchase cohort |
+| Cumulative first observed purchase | Users with an observed first purchase by the stated age / original acquisition cohort | Acquisition cohort |
+| Cumulative later-month repeat | Users with at least one purchase in a later calendar month by that age / original purchase cohort | Purchase cohort |
+| Exact-day / within-window retention | Activity or purchase exactly D days after the anchor date / at least once on days 1 through D, using only users with complete D-day follow-up | Eligible user cohort |
+| Consecutive / reactivated users | Current active users also active in the preceding month / earlier observed active users absent in the preceding month | User-month |
 
 Session purchase rate and overall funnel conversion answer different questions. A purchase may be recorded without a preceding view or cart event in the same session and still count toward the former.
 
@@ -1864,6 +2012,7 @@ Session purchase rate and overall funnel conversion answer different questions. 
 - Stage 08 ordered paths use the available observation window without a maximum time gap or removal-based termination. Same-product paths can span multiple sessions in the user-product analysis; the cross-session-required measure excludes events with invalid session identifiers and does not enumerate every possible cross-session path.
 - A session-product path is a qualifying sequence for a product, not a reconstruction of cart quantity or inventory, and a cross-session path is not a directly matched cart-recovery transaction.
 - Stage 09 allows one later purchase to match multiple earlier sessions. A matching purchase may come from a new cart. Missing UTC dates break follow-up, and shorter histories are excluded from windows they cannot cover.
+- Stage 15 uses separate first-observed activity and first-observed purchase cohorts. Monthly cohort cells outside the dataset and fixed-day horizons without complete follow-up are unavailable, not zero. Compare equal ages; weighted age summaries change their eligible cohort composition. Exact-day and within-window measures use UTC dates and exclude the anchor date. Monthly repeat buying excludes the anchor month. Recorded cohort value is not verified revenue or CLV. Associations are descriptive. See the [stage 15 guide](docs/15_customer_retention.md).
 - Stage 14 classifies new and returning users based on first observed activity in the available history, not verified acquisition dates. Prior buyer status is fixed before the month; user-level purchase rates include all active users, and strict paths are clipped to each calendar month. March follow-up is unavailable. See the [stage 14 guide](docs/14_new_returning_users.md).
 - Stage 13 fixes segments before February. User rates include inactive profiles. Same-product paths require valid sessions. See the [segment definitions](docs/13_user_segmentation.md) for assignment order and thresholds.
 - Stage 12 assigns the first observed view price to each user-session-product unit. Tied first views with conflicting prices, invalid prices and zero prices are excluded from price comparisons. The November–February decomposition retains all viewed units. All price comparisons are observational.
@@ -1964,6 +2113,9 @@ This diagram illustrates logical analytical relationships, not separate source t
 | [14_new_returning_users.sql](sql/14_new_returning_users.sql) | Build monthly user profiles and strict same-product paths | Prepared event partitions | User-month measures |
 | [14_analyze_new_returning_users.py](scripts/14_analyze_new_returning_users.py) | Compare user types, purchase history, return and conversion mix | Prepared events | 11 CSV reports |
 | [14_plot_new_returning_users.py](scripts/14_plot_new_returning_users.py) | Plot monthly behavior and decomposition | Stage 14 tables | Nine PNG figures |
+| [15_customer_retention.sql](sql/15_customer_retention.sql) | Build user histories and cohort retention measures | Prepared event partitions | User-day and user-month measures |
+| [15_analyze_customer_retention.py](scripts/15_analyze_customer_retention.py) | Analyze acquisition, purchase and fixed-day cohorts, lifecycle and value | Prepared events | Eight CSV reports |
+| [15_plot_customer_retention.py](scripts/15_plot_customer_retention.py) | Plot monthly and fixed-day cohorts, lifecycle and value | Stage 15 tables | Nine PNG figures |
 
 ### Stage 01 — Data understanding output files
 
@@ -2279,6 +2431,33 @@ The nine figures supply the results above. Generate the 11 aggregate CSVs locall
 | [14_retention.png](assets/figures/14_retention.png) | Following-month return counts and rates |
 | [14_decomposition.png](assets/figures/14_decomposition.png) | November–February changes and contributions |
 
+### Stage 15 — Customer retention and cohort analysis output files
+
+The nine supplied figures support the results above. Generate the eight aggregate CSVs locally under `reports/tables/`. The real-data CSVs and validation report were not supplied for this README update.
+
+| Report | Contents |
+|---|---|
+| `15_coverage.csv` | Source counts and observation coverage |
+| `15_acquisition_cohorts.csv` | Activity cohorts, buyer rates, cumulative first observed purchases and recorded value |
+| `15_purchase_cohorts.csv` | Purchase cohorts, monthly purchase retention, cumulative repeat purchasing and recorded value |
+| `15_daily_retention.csv` | Exact and within-window D1/D7/D30 activity and repeat-purchase rates with eligible denominators |
+| `15_monthly_lifecycle.csv` | New, consecutive and reactivated users; returning share and previous-month return |
+| `15_retention_by_buyer_status.csv` | Next-month activity by current-month buyer status |
+| `15_age_summary.csv` | Weighted cohort-age rates and observable support |
+| `15_validation.csv` | Coverage, key, eligibility, reconciliation and arithmetic checks |
+
+| Figure under assets/figures | Contents |
+|---|---|
+| [15_activity_cohorts.png](assets/figures/15_activity_cohorts.png) | Activity and monthly buyer rates per original acquisition cohort |
+| [15_purchase_cohorts.png](assets/figures/15_purchase_cohorts.png) | Monthly and cumulative later-month purchase retention |
+| [15_first_purchase.png](assets/figures/15_first_purchase.png) | Cumulative first observed buyer rates |
+| [15_daily_activity.png](assets/figures/15_daily_activity.png) | Exact-day and within-window activity retention |
+| [15_daily_purchase.png](assets/figures/15_daily_purchase.png) | Exact-day and within-window repeat purchasing |
+| [15_lifecycle.png](assets/figures/15_lifecycle.png) | Monthly lifecycle and reactivation |
+| [15_buyer_status.png](assets/figures/15_buyer_status.png) | Following-month return by buyer status |
+| [15_age_summary.png](assets/figures/15_age_summary.png) | Weighted retention and eligible cohort support |
+| [15_cohort_value.png](assets/figures/15_cohort_value.png) | Cumulative recorded purchase value per original cohort member |
+
 ## Run locally
 
 ### 1. Download the source files
@@ -2418,6 +2597,12 @@ Run [14_analyze_new_returning_users.py](scripts/14_analyze_new_returning_users.p
 
 See the [stage 14 guide](docs/14_new_returning_users.md) for user-type definitions, month boundaries and midpoint decomposition. Run [test_stage14.py](tests/test_stage14.py) for synthetic checks. Use the corrected analyzer with connection-based `execute().fetchone()` scalar queries for DuckDB compatibility.
 
+### 18. Analyze customer retention and cohorts
+
+Run [15_analyze_customer_retention.py](scripts/15_analyze_customer_retention.py) with the Stage 03 prepared dataset `dataset/processed/events.parquet`. Keep free space for temporary user partitions and the DuckDB database. Confirm all rows in `reports/tables/15_validation.csv` show PASS before running [15_plot_customer_retention.py](scripts/15_plot_customer_retention.py).
+
+See the [stage 15 guide](docs/15_customer_retention.md) for cohort anchors, complete follow-up, lifecycle and recorded value definitions. Run [test_stage15.py](tests/test_stage15.py) for synthetic checks of cohort assignment, repeat purchases, censoring and reconciliations.
+
 ## Repository structure
 
 | Folder | Contents |
@@ -2428,9 +2613,9 @@ See the [stage 14 guide](docs/14_new_returning_users.md) for user-type definitio
 | `sql/` | Reproducible DuckDB inspection and analysis queries |
 | `reports/tables/` | Generated CSV summaries and analysis tables |
 | `reports/notes/` | Metric definitions and analysis notes |
-| `assets/figures/` | Data quality, event preparation, session features, product KPIs, event behavior, conversion funnels, cart recovery, product, category, brand, price, user segmentation and new-versus-returning figures |
-| `docs/` | Stages 10 through 14 setup and interpretation guides |
-| `tests/` | Stages 11 through 14 calculation tests |
+| `assets/figures/` | Data quality, event preparation, session features, product KPIs, event behavior, conversion funnels, cart recovery, product, category, brand, price, user segmentation, new-versus-returning and customer retention figures |
+| `docs/` | Stages 10 through 15 setup and interpretation guides |
+| `tests/` | Stages 11 through 15 calculation tests |
 | `powerbi/` | Reserved for Power BI reports |
 | `requirements.txt` | Python project dependencies |
 | `.gitignore` | Rules for excluding local source data and development artifacts |
