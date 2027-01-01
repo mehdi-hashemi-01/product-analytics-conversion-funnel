@@ -11,7 +11,7 @@
 [![Dataset](https://img.shields.io/badge/Dataset-REES46-087E8B)](https://rees46.com/en/datasets)
 ![Status](https://img.shields.io/badge/Analysis-Step_15_Completed-25665B)
 
-[Overview](#overview) · [Results](#results) · [Cart recovery](#cart-abandonment-and-recovery) · [Product performance](#product-performance-and-conversion) · [Categories and brands](#category-and-brand-performance) · [Price sensitivity](#price-sensitivity-and-conversion) · [User segmentation](#user-segmentation-and-behavioral-analysis) · [New vs returning users](#new-vs-returning-users) · [Customer retention and cohorts](#customer-retention-and-cohort-analysis) · [Business questions](#business-questions) · [Definitions and limitations](#definitions-and-limitations) · [Dataset](#dataset) · [Script guide](#script-guide) · [Run locally](#run-locally)
+[Overview](#overview) · [Results](#results) · [Cart recovery](#cart-abandonment-and-recovery) · [Product performance](#product-performance-and-conversion) · [Categories and brands](#category-and-brand-performance) · [Price sensitivity](#price-sensitivity-and-conversion) · [User segmentation](#user-segmentation-and-behavioral-analysis) · [New vs returning users](#new-vs-returning-users) · [Customer retention and cohorts](#customer-retention-and-cohort-analysis) · [Customer value](#customer-lifetime-value-analysis) · [Business questions](#business-questions) · [Definitions and limitations](#definitions-and-limitations) · [Dataset](#dataset) · [Script guide](#script-guide) · [Run locally](#run-locally)
 
 </div>
 
@@ -1852,6 +1852,18 @@ Recorded value sums eligible recorded purchase-event prices multiplied by event 
 These observations are descriptive; no intervention uplift is estimated. Missing follow-up is not zero, and disappearance from the data is not proof of permanent churn. The nine real-data figures support the findings above. The underlying Stage 15 CSVs and real-data validation report were not provided for independent review; the status reflects completion of the figure-based analysis and documentation, not verification of the full validation run.
 
 
+### Customer lifetime value analysis
+
+Stage 16 extends the observed cohort-value analysis to buyer-level historical recorded value, frequency, price coverage, value segmentation and concentration. It also introduces a fixed 28-day estimate of future recorded purchase-event value for customers with an observed purchase in the preceding 60 days.
+
+The historical analysis preserves event multiplicity and uses distinct UTC purchase days as the frequency measure. Complete positive-value buyers are segmented using P50 and P90, keeping ties together. Partial, zero and no eligible recorded value are shown separately. The concentration report includes all observed buyers ranked by recorded value.
+
+For the future-value estimate, December 1 and January 1 snapshots provide training observations, February 1 is the chronological holdout, and March 1 is the scoring cutoff. Features use only the preceding 60 days; outcomes use the following 28 days. Training-only thresholds and a supported RFM/RF/recency/global hierarchy define empirical estimates, with a global training mean as the holdout baseline. March outcomes are unavailable. The opportunity analysis compares an illustrative one-percentage-point improvement in buyer rate at fixed conditional observed value, not causal campaign impact.
+
+The event data do not establish order counts, verified revenue, margin, permanent churn or lifetime profit. The model estimates a finite-horizon **recorded-value proxy**, not true lifetime value or AOV. See the [stage 16 guide](docs/16_customer_lifetime_value.md) for formulas, cutoff dates, denominators, evaluation and output filenames.
+
+**Status:** implementation and synthetic tests are available. Real-data results and validation remain pending; the project status remains Step 15 Completed until the new outputs have been reviewed.
+
 ## Business questions
 
 ### Conversion and customer journeys
@@ -1889,6 +1901,8 @@ These observations are descriptive; no intervention uplift is estimated. Missing
 - How do equal-age acquisition and purchase cohorts differ in monthly retention, first observed buying and cumulative repeat buying?
 - How many users return or repurchase on exact UTC days and within complete D1, D7 and D30 windows?
 - How much current activity comes from consecutive and reactivated users, and how does recorded value accumulate at equal cohort ages?
+- How concentrated is observed purchase-event value, and which historical buyer groups contribute most?
+- How accurately can recent buyer history estimate recorded purchase-event value in the next 28 days versus a global baseline?
 
 ## Definitions and limitations
 
@@ -2116,6 +2130,9 @@ This diagram illustrates logical analytical relationships, not separate source t
 | [15_customer_retention.sql](sql/15_customer_retention.sql) | Build user histories and cohort retention measures | Prepared event partitions | User-day and user-month measures |
 | [15_analyze_customer_retention.py](scripts/15_analyze_customer_retention.py) | Analyze acquisition, purchase and fixed-day cohorts, lifecycle and value | Prepared events | Eight CSV reports |
 | [15_plot_customer_retention.py](scripts/15_plot_customer_retention.py) | Plot monthly and fixed-day cohorts, lifecycle and value | Stage 15 tables | Nine PNG figures |
+| [16_customer_lifetime_value.sql](sql/16_customer_lifetime_value.sql) | Build purchase-day histories and chronological snapshots | Prepared events | Historical buyer and snapshot aggregates |
+| [16_analyze_customer_lifetime_value.py](scripts/16_analyze_customer_lifetime_value.py) | Historical value, frequency, concentration, finite-horizon estimate and opportunity | Prepared events | Thirteen CSV reports |
+| [16_plot_customer_lifetime_value.py](scripts/16_plot_customer_lifetime_value.py) | Plot historical value, segmentation, forecast evaluation and scenario | Stage 16 tables | Nine PNG figures |
 
 ### Stage 01 — Data understanding output files
 
@@ -2458,6 +2475,10 @@ The nine supplied figures support the results above. Generate the eight aggregat
 | [15_age_summary.png](assets/figures/15_age_summary.png) | Weighted retention and eligible cohort support |
 | [15_cohort_value.png](assets/figures/15_cohort_value.png) | Cumulative recorded purchase value per original cohort member |
 
+### Stage 16 — Customer lifetime value analysis output files
+
+Generate thirteen aggregate CSV reports and nine PNG figures locally. The complete file list and definitions are in the [stage 16 guide](docs/16_customer_lifetime_value.md). No Stage 16 real-data results have been supplied yet.
+
 ## Run locally
 
 ### 1. Download the source files
@@ -2603,6 +2624,10 @@ Run [15_analyze_customer_retention.py](scripts/15_analyze_customer_retention.py)
 
 See the [stage 15 guide](docs/15_customer_retention.md) for cohort anchors, complete follow-up, lifecycle and recorded value definitions. Run [test_stage15.py](tests/test_stage15.py) for synthetic checks of cohort assignment, repeat purchases, censoring and reconciliations.
 
+### 19. Analyze historical customer value and estimate finite-horizon value
+
+Run [16_analyze_customer_lifetime_value.py](scripts/16_analyze_customer_lifetime_value.py) with the Stage 03 prepared dataset `dataset/processed/events.parquet`. Confirm that all checks in `reports/tables/16_validation.csv` show PASS before running [16_plot_customer_lifetime_value.py](scripts/16_plot_customer_lifetime_value.py). Review `16_forecast_validation.csv` against the global baseline before interpreting future estimates. See the [stage 16 guide](docs/16_customer_lifetime_value.md) and run [test_stage16.py](tests/test_stage16.py) for synthetic checks.
+
 ## Repository structure
 
 | Folder | Contents |
@@ -2614,8 +2639,8 @@ See the [stage 15 guide](docs/15_customer_retention.md) for cohort anchors, comp
 | `reports/tables/` | Generated CSV summaries and analysis tables |
 | `reports/notes/` | Metric definitions and analysis notes |
 | `assets/figures/` | Data quality, event preparation, session features, product KPIs, event behavior, conversion funnels, cart recovery, product, category, brand, price, user segmentation, new-versus-returning and customer retention figures |
-| `docs/` | Stages 10 through 15 setup and interpretation guides |
-| `tests/` | Stages 11 through 15 calculation tests |
+| `docs/` | Stages 10 through 16 setup and interpretation guides |
+| `tests/` | Stages 11 through 16 calculation tests |
 | `powerbi/` | Reserved for Power BI reports |
 | `requirements.txt` | Python project dependencies |
 | `.gitignore` | Rules for excluding local source data and development artifacts |
